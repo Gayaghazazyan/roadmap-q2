@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MyTour · Hot Offers — Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --brand:#0b69ff;--brand-dark:#0050e5;--brand-50:#e7f0ff;--brand-100:#cee1ff;--brand-200:#9dc3ff;
+  --green-50:#e5f9f0;--green-500:#05ca6c;--green-700:#009435;
+  --red-50:#ffe9ed;--red-500:#ff254c;--red-700:#b20000;
+  --gray-50:#f7fafc;--gray-100:#edf2f7;--gray-200:#e2e8f0;--gray-300:#cbd5e0;
+  --gray-400:#a0aec0;--gray-500:#718096;--gray-600:#4a5568;--gray-700:#2d3748;
+  --gray-800:#1a202c;--gray-900:#171923;
+  --sh-sm:0 1px 2px 0 rgba(0,0,0,.05);
+  --sh-md:0 2px 4px -1px rgba(0,0,0,.06),0 4px 6px -1px rgba(0,0,0,.1);
+  --font:'Noto Sans Armenian','Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height:100vh;padding-bottom:60px;}
+.site-header{background:#fff;border-bottom:1px solid var(--gray-200);height:56px;display:flex;align-items:center;padding:0 24px;gap:12px;position:sticky;top:0;z-index:30;box-shadow:var(--sh-sm);}
+.hd-logo{display:flex;align-items:center;gap:8px;text-decoration:none;}
+.hd-logo-circle{width:30px;height:30px;border-radius:50%;background:linear-gradient(178deg,#017bfe 0%,#00cfff 100%);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;}
+.hd-logo-text{font-size:13px;font-weight:900;color:var(--gray-800);letter-spacing:.08em;text-transform:uppercase;}
+.hd-spacer{flex:1;}
+.hd-right{display:flex;align-items:center;gap:14px;}
+.hd-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;}
+.search-bar{background:#fff;border-bottom:1px solid var(--gray-200);padding:12px 24px;display:flex;align-items:center;gap:10px;}
+.sb-pill{display:flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--gray-300);border-radius:8px;background:#fff;font-size:13px;color:var(--gray-700);cursor:pointer;min-width:180px;box-shadow:var(--sh-sm);}
+.sb-arrow{margin-left:auto;color:var(--gray-400);font-size:11px;}
+.sb-search-btn{background:var(--brand);color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);}
+.page{display:flex;max-width:1280px;margin:0 auto;padding:24px;gap:20px;}
+.sidebar{width:260px;min-width:260px;background:#fff;border-radius:12px;border:1px solid var(--gray-200);padding:18px;box-shadow:var(--sh-sm);align-self:flex-start;position:sticky;top:80px;}
+.sidebar-title{font-size:14px;font-weight:700;color:var(--gray-800);margin-bottom:14px;}
+.filter-group{margin-bottom:16px;}
+.fg-label{font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
+.fg-input{width:100%;padding:7px 10px;border:1px solid var(--gray-300);border-radius:8px;font-size:13px;font-family:var(--font);color:var(--gray-700);outline:none;}
+.price-inputs{display:flex;gap:6px;}
+.price-inputs .fg-input{width:50%;}
+.check-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-700);margin-bottom:6px;cursor:pointer;}
+.check-item input{accent-color:var(--brand);}
+.results{flex:1;}
+.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.results-title{font-size:18px;font-weight:700;color:var(--gray-800);}
+.results-sub{font-size:13px;color:var(--gray-500);margin-top:2px;}
+.results-sort{padding:6px 10px;border:1px solid var(--gray-300);border-radius:8px;font-size:12px;font-family:var(--font);outline:none;}
+.hotel-list{display:flex;flex-direction:column;gap:12px;}
+.hotel-card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;display:flex;overflow:hidden;box-shadow:var(--sh-sm);transition:box-shadow .15s,border-color .15s;position:relative;}
+.hotel-card:hover{box-shadow:var(--sh-md);border-color:var(--brand-200);}
+.hotel-card.hot{border:1.5px solid #ffa0b0;}
+.hc-img{width:210px;min-width:210px;height:168px;position:relative;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:44px;}
+.hc-img-count{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;}
+.hc-star-badge{position:absolute;bottom:8px;right:8px;background:#f59e0b;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;}
+.hc-special-tag{position:absolute;top:10px;left:10px;background:var(--red-500);color:#fff;font-size:11px;font-weight:700;padding:4px 11px;border-radius:99px;letter-spacing:.02em;box-shadow:0 2px 8px rgba(255,37,76,.4);z-index:2;}
+.hc-body{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:5px;}
+.hc-name{font-size:15px;font-weight:700;color:var(--gray-800);}
+.hc-loc{font-size:12px;color:var(--gray-500);}
+.hc-meal{font-size:12px;color:var(--green-700);font-weight:500;}
+.hc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px;}
+.hc-tag{background:var(--gray-100);color:var(--gray-600);font-size:10px;padding:2px 7px;border-radius:99px;border:1px solid var(--gray-200);}
+.hc-right{padding:14px 16px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;min-width:190px;flex-shrink:0;border-left:1px solid var(--gray-100);}
+.hc-dates{font-size:11px;color:var(--brand);font-weight:600;}
+.hc-pax{font-size:11px;color:var(--gray-500);}
+.hc-price-wrap{text-align:right;}
+.hc-price-old{font-size:13px;color:var(--gray-400);text-decoration:line-through;margin-bottom:1px;}
+.hc-price-new{font-size:19px;font-weight:700;color:var(--red-700);}
+.hc-price-save{font-size:10px;font-weight:700;background:var(--red-50);color:var(--red-700);border:1px solid #ff7c94;padding:1px 7px;border-radius:99px;margin-bottom:4px;display:inline-block;}
+.hc-price-normal{font-size:18px;font-weight:700;color:var(--gray-800);}
+.hc-price-eur{font-size:11px;color:var(--gray-400);margin-top:1px;}
+.hc-btn{display:block;width:100%;background:var(--brand);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);text-align:center;transition:background .15s;}
+.hc-btn:hover{background:var(--brand-dark);}
+.proto-banner{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--gray-900);border-top:1px solid rgba(255,255,255,.08);padding:8px 20px;display:flex;align-items:center;gap:12px;}
+.proto-badge{background:rgba(11,105,255,.3);color:#7bb3ff;border:1px solid rgba(11,105,255,.4);font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.04em;}
+.proto-text{font-size:12px;color:rgba(255,255,255,.5);}
+.proto-text strong{color:rgba(255,255,255,.8);}
+.proto-spacer{flex:1;}
+.proto-link{font-size:11px;font-weight:600;color:#7bb3ff;text-decoration:none;padding:4px 10px;border-radius:6px;border:1px solid rgba(11,105,255,.3);}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="hd-logo" href="#">
+    <div class="hd-logo-circle">M</div>
+    <span class="hd-logo-text">MyTour</span>
+  </a>
+  <div class="hd-spacer"></div>
+  <div class="hd-right">
+    <span style="font-size:17px;">🇦🇲</span>
+    <span style="font-size:20px;color:var(--gray-500);cursor:pointer;">☰</span>
+    <div class="hd-avatar">GG</div>
+  </div>
+</header>
+
+<div class="search-bar">
+  <div class="sb-pill">📍 Ayia Napa <span class="sb-arrow">▾</span></div>
+  <div class="sb-pill">📅 Jul 5 – Jul 8 <span class="sb-arrow">▾</span></div>
+  <div class="sb-pill">👥 2 guests <span class="sb-arrow">▾</span></div>
+  <button class="sb-search-btn">Search</button>
+</div>
+
+<div class="page">
+
+  <aside class="sidebar">
+    <div class="sidebar-title">Filters</div>
+    <div class="filter-group">
+      <div class="fg-label">Hotel</div>
+      <select class="fg-input"><option>Select hotel</option></select>
+    </div>
+    <div class="filter-group">
+      <div class="fg-label">Price range (֏)</div>
+      <div class="price-inputs">
+        <input class="fg-input" value="139,345"/>
+        <input class="fg-input" value="381,176"/>
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="fg-label">Stars</div>
+      <label class="check-item"><input type="checkbox"/> ★★★★★ 5 stars</label>
+      <label class="check-item"><input type="checkbox" checked/> ★★★★☆ 4 stars</label>
+      <label class="check-item"><input type="checkbox"/> ★★★☆☆ 3 stars</label>
+    </div>
+  </aside>
+
+  <main class="results">
+    <div class="results-header">
+      <div>
+        <div class="results-title">Hotels in Ayia Napa</div>
+        <div class="results-sub">14 results found · 3 special price offers</div>
+      </div>
+      <select class="results-sort">
+        <option>Recommended</option>
+        <option>Price: low to high</option>
+        <option>Stars</option>
+      </select>
+    </div>
+
+    <div class="hotel-list">
+
+      <!-- Card 1 – SPECIAL PRICE -->
+      <div class="hotel-card hot">
+        <div class="hc-img" style="background:linear-gradient(135deg,#667eea,#764ba2);">
+          🌊
+          <span class="hc-special-tag">Special Price</span>
+          <span class="hc-img-count">1/15</span>
+          <span class="hc-star-badge">★4</span>
+        </div>
+        <div class="hc-body">
+          <div class="hc-name">Limanaki Beach Hotel</div>
+          <div class="hc-loc">📍 Ayia Napa, Cyprus</div>
+          <div class="hc-meal">✅ Half Board</div>
+          <div class="hc-tags">
+            <span class="hc-tag">Sandy beach</span>
+            <span class="hc-tag">Free WiFi</span>
+            <span class="hc-tag">Spa</span>
+          </div>
+        </div>
+        <div class="hc-right">
+          <div>
+            <div class="hc-dates">Jul 5 – Jul 8</div>
+            <div class="hc-pax">2 adults · 3 nights</div>
+          </div>
+          <div class="hc-price-wrap">
+            <div class="hc-price-old">215,760 ֏</div>
+            <div class="hc-price-save">−10%</div>
+            <div class="hc-price-new">194,184 ֏</div>
+            <div class="hc-price-eur">≈ 432 €</div>
+          </div>
+          <button class="hc-btn">Book</button>
+        </div>
+      </div>
+
+      <!-- Card 2 – SPECIAL PRICE -->
+      <div class="hotel-card hot">
+        <div class="hc-img" style="background:linear-gradient(135deg,#f093fb,#f5576c);">
+          🏖
+          <span class="hc-special-tag">Special Price</span>
+          <span class="hc-img-count">1/22</span>
+          <span class="hc-star-badge">★5</span>
+        </div>
+        <div class="hc-body">
+          <div class="hc-name">Karpaz Gate Marina Hotel</div>
+          <div class="hc-loc">📍 Ayia Napa, Cyprus</div>
+          <div class="hc-meal">✅ All Inclusive</div>
+          <div class="hc-tags">
+            <span class="hc-tag">Beachfront</span>
+            <span class="hc-tag">Free WiFi</span>
+            <span class="hc-tag">Heated pool</span>
+          </div>
+        </div>
+        <div class="hc-right">
+          <div>
+            <div class="hc-dates">Jul 5 – Jul 8</div>
+            <div class="hc-pax">2 adults · 3 nights</div>
+          </div>
+          <div class="hc-price-wrap">
+            <div class="hc-price-old">423,000 ֏</div>
+            <div class="hc-price-save">−10%</div>
+            <div class="hc-price-new">380,700 ֏</div>
+            <div class="hc-price-eur">≈ 847 €</div>
+          </div>
+          <button class="hc-btn">Book</button>
+        </div>
+      </div>
+
+      <!-- Card 3 – SPECIAL PRICE -->
+      <div class="hotel-card hot">
+        <div class="hc-img" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">
+          🌅
+          <span class="hc-special-tag">Special Price</span>
+          <span class="hc-img-count">1/19</span>
+          <span class="hc-star-badge">★4</span>
+        </div>
+        <div class="hc-body">
+          <div class="hc-name">Sunrise Pearl Hotel</div>
+          <div class="hc-loc">📍 Ayia Napa, Cyprus</div>
+          <div class="hc-meal">✅ Half Board</div>
+          <div class="hc-tags">
+            <span class="hc-tag">Sandy beach</span>
+            <span class="hc-tag">Honeymoon</span>
+            <span class="hc-tag">Free WiFi</span>
+          </div>
+        </div>
+        <div class="hc-right">
+          <div>
+            <div class="hc-dates">Jul 5 – Jul 8</div>
+            <div class="hc-pax">2 adults · 3 nights</div>
+          </div>
+          <div class="hc-price-wrap">
+            <div class="hc-price-old">235,800 ֏</div>
+            <div class="hc-price-save">−10%</div>
+            <div class="hc-price-new">212,220 ֏</div>
+            <div class="hc-price-eur">≈ 472 €</div>
+          </div>
+          <button class="hc-btn">Book</button>
+        </div>
+      </div>
+
+      <!-- Card 4 – Regular -->
+      <div class="hotel-card">
+        <div class="hc-img" style="background:linear-gradient(135deg,#ffecd2,#fcb69f);">
+          🏨
+          <span class="hc-img-count">1/17</span>
+          <span class="hc-star-badge">★3</span>
+        </div>
+        <div class="hc-body">
+          <div class="hc-name">Euronapa Hotel Apartments</div>
+          <div class="hc-loc">📍 Ayia Napa, Cyprus</div>
+          <div class="hc-meal">✅ All Inclusive</div>
+          <div class="hc-tags"><span class="hc-tag">Free WiFi</span></div>
+        </div>
+        <div class="hc-right">
+          <div>
+            <div class="hc-dates">Jul 5 – Jul 8</div>
+            <div class="hc-pax">2 adults · 3 nights</div>
+          </div>
+          <div class="hc-price-wrap">
+            <div class="hc-price-normal">139,345 ֏</div>
+            <div class="hc-price-eur">≈ 310 €</div>
+          </div>
+          <button class="hc-btn">Book</button>
+        </div>
+      </div>
+
+      <!-- Card 5 – Regular -->
+      <div class="hotel-card">
+        <div class="hc-img" style="background:linear-gradient(135deg,#a8edea,#fed6e3);">
+          🏩
+          <span class="hc-img-count">1/18</span>
+          <span class="hc-star-badge">★4</span>
+        </div>
+        <div class="hc-body">
+          <div class="hc-name">Nicholas Colors Hotel</div>
+          <div class="hc-loc">📍 Ayia Napa, Cyprus</div>
+          <div class="hc-meal">✅ Half Board</div>
+          <div class="hc-tags"><span class="hc-tag">Free WiFi</span><span class="hc-tag">Beachfront</span></div>
+        </div>
+        <div class="hc-right">
+          <div>
+            <div class="hc-dates">Jul 5 – Jul 8</div>
+            <div class="hc-pax">2 adults · 3 nights</div>
+          </div>
+          <div class="hc-price-wrap">
+            <div class="hc-price-normal">170,360 ֏</div>
+            <div class="hc-price-eur">≈ 379 €</div>
+          </div>
+          <button class="hc-btn">Book</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="proto-banner">
+  <span class="proto-badge">PROTOTYPE</span>
+  <span class="proto-text"><strong>Hot / Limited Offers</strong> — "Special Price" tag + original price crossed out + 10% discount</span>
+  <div class="proto-spacer"></div>
+  <a class="proto-link" href="mytour-q2-roadmap.html">← Roadmap</a>
+</div>
+</body>
+</html>

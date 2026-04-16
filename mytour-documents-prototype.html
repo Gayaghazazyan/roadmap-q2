@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MyTour · Document Submission — Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --brand:#0b69ff;--brand-dark:#0050e5;--brand-50:#e7f0ff;--brand-100:#cee1ff;--brand-200:#9dc3ff;
+  --green-50:#e5f9f0;--green-500:#05ca6c;--green-700:#009435;
+  --orange-50:#fff4e9;--orange-500:#ff8f27;
+  --red-50:#ffe9ed;--red-500:#ff254c;--red-700:#b20000;
+  --gray-50:#f7fafc;--gray-100:#edf2f7;--gray-200:#e2e8f0;--gray-300:#cbd5e0;
+  --gray-400:#a0aec0;--gray-500:#718096;--gray-600:#4a5568;--gray-700:#2d3748;
+  --gray-800:#1a202c;--gray-900:#171923;
+  --sh-sm:0 1px 2px 0 rgba(0,0,0,.05);
+  --sh-md:0 2px 4px -1px rgba(0,0,0,.06),0 4px 6px -1px rgba(0,0,0,.1);
+  --font:'Noto Sans Armenian','Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height:100vh;padding-bottom:64px;}
+.site-header{background:#fff;border-bottom:1px solid var(--gray-200);height:56px;display:flex;align-items:center;padding:0 24px;gap:12px;position:sticky;top:0;z-index:30;box-shadow:var(--sh-sm);}
+.hd-logo{display:flex;align-items:center;gap:8px;text-decoration:none;}
+.hd-logo-circle{width:30px;height:30px;border-radius:50%;background:linear-gradient(178deg,#017bfe 0%,#00cfff 100%);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;}
+.hd-logo-text{font-size:13px;font-weight:900;color:var(--gray-800);letter-spacing:.08em;text-transform:uppercase;}
+.hd-spacer{flex:1;}
+.hd-right{display:flex;align-items:center;gap:14px;}
+.hd-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;}
+.page{max-width:1000px;margin:0 auto;padding:28px 24px;display:flex;gap:24px;}
+.profile-nav{width:220px;min-width:220px;background:#fff;border-radius:12px;border:1px solid var(--gray-200);padding:16px 12px;box-shadow:var(--sh-sm);align-self:flex-start;position:sticky;top:80px;}
+.pnav-user{display:flex;align-items:center;gap:10px;padding:8px 8px 16px;border-bottom:1px solid var(--gray-100);margin-bottom:8px;}
+.pnav-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.pnav-name{font-size:13px;font-weight:700;color:var(--gray-800);}
+.pnav-email{font-size:11px;color:var(--gray-500);}
+.pnav-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;font-size:13px;color:var(--gray-600);cursor:pointer;text-decoration:none;transition:all .15s;margin-bottom:2px;}
+.pnav-item:hover{background:var(--gray-100);color:var(--gray-800);}
+.pnav-item.active{background:var(--brand-50);color:var(--brand);font-weight:600;}
+.pnav-icon{font-size:15px;width:20px;text-align:center;}
+.main{flex:1;min-width:0;}
+.page-title{font-size:20px;font-weight:700;color:var(--gray-800);margin-bottom:4px;}
+.page-sub{font-size:13px;color:var(--gray-500);margin-bottom:20px;}
+.tab-row{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.tab-pill{padding:7px 18px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);transition:all .15s;font-family:var(--font);}
+.tab-pill:hover{border-color:var(--brand-200);color:var(--brand);}
+.tab-pill.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.docs-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.docs-count{font-size:14px;font-weight:700;color:var(--gray-700);}
+.btn-add{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);transition:background .15s;}
+.btn-add:hover{background:var(--brand-dark);}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
+.doc-card{background:#fff;border:1.5px solid var(--gray-200);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--sh-sm);transition:border-color .15s;}
+.doc-card:hover{border-color:var(--brand-200);}
+.doc-card.expiring{border-color:#fcd34d;background:#fffbeb;}
+.doc-icon{width:40px;height:40px;border-radius:10px;background:var(--brand-50);border:1px solid var(--brand-100);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.doc-info{flex:1;}
+.doc-type{font-size:10px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+.doc-name{font-size:13px;font-weight:700;color:var(--gray-800);margin-bottom:2px;}
+.doc-num{font-size:11px;color:var(--gray-500);font-family:'Inter',sans-serif;margin-bottom:6px;}
+.doc-expiry{font-size:11px;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-weight:600;}
+.doc-expiry.ok{background:var(--green-50);color:var(--green-700);border:1px solid #b2eed2;}
+.doc-expiry.warn{background:#fffbeb;color:#b45309;border:1px solid #fcd34d;}
+.doc-actions{display:flex;gap:6px;margin-top:8px;}
+.doc-btn{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;cursor:pointer;font-family:var(--font);border:1px solid var(--gray-300);background:#fff;color:var(--gray-600);transition:all .15s;}
+.doc-btn:hover{border-color:var(--brand);color:var(--brand);}
+.doc-btn.danger:hover{border-color:var(--red-500);color:var(--red-700);}
+.upload-zone{border:2px dashed var(--gray-300);border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:all .15s;background:#fff;margin-bottom:24px;}
+.upload-zone:hover{border-color:var(--brand);background:var(--brand-50);}
+.upload-icon{font-size:32px;margin-bottom:8px;}
+.upload-text{font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:4px;}
+.upload-sub{font-size:11px;color:var(--gray-500);}
+.upload-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--brand-50);color:var(--brand);border:1px solid var(--brand-200);border-radius:7px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);}
+.travelers-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.traveler-list{display:flex;flex-direction:column;gap:10px;}
+.traveler-card{background:#fff;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden;box-shadow:var(--sh-sm);}
+.traveler-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;transition:background .15s;}
+.traveler-head:hover{background:var(--gray-50);}
+.traveler-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.traveler-name-block{flex:1;}
+.traveler-name{font-size:14px;font-weight:700;color:var(--gray-800);}
+.traveler-meta{font-size:11px;color:var(--gray-500);}
+.traveler-doc-count{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--brand-50);color:var(--brand);border:1px solid var(--brand-100);}
+.traveler-doc-count.missing{background:var(--red-50);color:var(--red-700);border-color:#ff7c94;}
+.traveler-chevron{font-size:13px;color:var(--gray-400);transition:transform .2s;}
+.traveler-card.open .traveler-chevron{transform:rotate(180deg);}
+.traveler-docs{border-top:1px solid var(--gray-100);padding:14px 16px;display:none;flex-direction:column;gap:8px;background:var(--gray-50);}
+.traveler-card.open .traveler-docs{display:flex;}
+.td-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border:1px solid var(--gray-200);border-radius:9px;}
+.td-icon{font-size:18px;flex-shrink:0;}
+.td-info{flex:1;}
+.td-type{font-size:10px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.04em;}
+.td-name{font-size:12px;font-weight:700;color:var(--gray-800);}
+.td-num{font-size:11px;color:var(--gray-500);font-family:'Inter',sans-serif;}
+.td-status{font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;flex-shrink:0;}
+.td-status.ok{background:var(--green-50);color:var(--green-700);}
+.td-status.warn{background:#fffbeb;color:#b45309;}
+.td-add-btn{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1.5px dashed var(--gray-300);border-radius:9px;cursor:pointer;font-size:12px;color:var(--gray-500);background:none;font-family:var(--font);transition:all .15s;width:100%;text-align:left;}
+.td-add-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-50);}
+.modal-overlay{position:fixed;inset:0;background:rgba(23,25,35,.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.hidden{display:none;}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:460px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.modal-title{font-size:16px;font-weight:700;color:var(--gray-800);}
+.modal-close{width:28px;height:28px;border-radius:50%;background:var(--gray-100);border:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.form-row{margin-bottom:14px;}
+.form-lbl{font-size:12px;font-weight:700;color:var(--gray-600);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em;display:block;}
+.form-input,.form-select{width:100%;padding:9px 12px;border:1.5px solid var(--gray-300);border-radius:8px;font-size:13px;font-family:var(--font);color:var(--gray-800);outline:none;transition:border-color .15s;}
+.form-input:focus,.form-select:focus{border-color:var(--brand);}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.modal-footer{display:flex;gap:10px;margin-top:20px;}
+.btn-cancel{flex:1;padding:10px;border:1.5px solid var(--gray-300);background:#fff;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);color:var(--gray-600);}
+.btn-save{flex:2;padding:10px;background:var(--brand);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);}
+.btn-save:hover{background:var(--brand-dark);}
+.proto-banner{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--gray-900);border-top:1px solid rgba(255,255,255,.08);padding:8px 20px;display:flex;align-items:center;gap:12px;}
+.proto-badge{background:rgba(11,105,255,.3);color:#7bb3ff;border:1px solid rgba(11,105,255,.4);font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.04em;}
+.proto-text{font-size:12px;color:rgba(255,255,255,.5);}
+.proto-text strong{color:rgba(255,255,255,.8);}
+.proto-spacer{flex:1;}
+.proto-link{font-size:11px;font-weight:600;color:#7bb3ff;text-decoration:none;padding:4px 10px;border-radius:6px;border:1px solid rgba(11,105,255,.3);}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="hd-logo" href="#">
+    <div class="hd-logo-circle">M</div>
+    <span class="hd-logo-text">MyTour</span>
+  </a>
+  <div class="hd-spacer"></div>
+  <div class="hd-right">
+    <span style="font-size:17px;">🇦🇲</span>
+    <span style="font-size:20px;color:var(--gray-500);cursor:pointer;">☰</span>
+    <div class="hd-avatar">GG</div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- Profile sidebar nav -->
+  <aside class="profile-nav">
+    <div class="pnav-user">
+      <div class="pnav-avatar">GG</div>
+      <div>
+        <div class="pnav-name">Gayane G.</div>
+        <div class="pnav-email">gayane@dinno.am</div>
+      </div>
+    </div>
+    <a class="pnav-item" href="#"><span class="pnav-icon">📦</span>My Packages</a>
+    <a class="pnav-item" href="#"><span class="pnav-icon">⭐</span>My Bookings</a>
+    <a class="pnav-item active" href="#"><span class="pnav-icon">📄</span>My Documents</a>
+    <a class="pnav-item" href="#"><span class="pnav-icon">👥</span>Travelers</a>
+    <a class="pnav-item" href="#"><span class="pnav-icon">🎯</span>MyTour Points</a>
+    <a class="pnav-item" href="#"><span class="pnav-icon">⚙️</span>Settings</a>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+    <div class="page-title">My Documents</div>
+    <div class="page-sub">Store travel documents for all travelers · reuse at checkout automatically</div>
+
+    <div class="tab-row">
+      <button class="tab-pill active" onclick="switchTab('docs',this)">📄 My Documents</button>
+      <button class="tab-pill" onclick="switchTab('travelers',this)">👥 Travelers' Documents</button>
+    </div>
+
+    <!-- MY DOCUMENTS tab -->
+    <div class="tab-panel active" id="tab-docs">
+      <div class="docs-header">
+        <div class="docs-count">Saved documents (3)</div>
+        <button class="btn-add" onclick="openModal()">+ Add document</button>
+      </div>
+
+      <div class="doc-grid">
+
+        <div class="doc-card">
+          <div class="doc-icon">🛂</div>
+          <div class="doc-info">
+            <div class="doc-type">International Passport</div>
+            <div class="doc-name">Gayane Ghazazyan</div>
+            <div class="doc-num">AN 4521903</div>
+            <span class="doc-expiry ok">✅ Valid until 2028</span>
+            <div class="doc-actions">
+              <button class="doc-btn">✏️ Edit</button>
+              <button class="doc-btn danger">🗑 Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-icon">🪪</div>
+          <div class="doc-info">
+            <div class="doc-type">ID Card</div>
+            <div class="doc-name">Gayane Ghazazyan</div>
+            <div class="doc-num">AN 1234567</div>
+            <span class="doc-expiry ok">✅ Valid until 2029</span>
+            <div class="doc-actions">
+              <button class="doc-btn">✏️ Edit</button>
+              <button class="doc-btn danger">🗑 Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-card expiring">
+          <div class="doc-icon">✈️</div>
+          <div class="doc-info">
+            <div class="doc-type">Visa</div>
+            <div class="doc-name">Türkiye e-Visa</div>
+            <div class="doc-num">TR-2026-4492</div>
+            <span class="doc-expiry warn">⚠️ Expires in 3 months</span>
+            <div class="doc-actions">
+              <button class="doc-btn">✏️ Edit</button>
+              <button class="doc-btn danger">🗑 Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-zone" onclick="openModal()">
+          <div class="upload-icon">📎</div>
+          <div class="upload-text">Add new document</div>
+          <div class="upload-sub">Passport, visa, insurance, medical certificate</div>
+          <button class="upload-btn">+ Add document</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TRAVELERS tab -->
+    <div class="tab-panel" id="tab-travelers">
+      <div class="travelers-header">
+        <div style="font-size:14px;font-weight:700;color:var(--gray-700);">Travelers' documents (3 travelers)</div>
+        <button class="btn-add" onclick="openModal()">+ Add traveler</button>
+      </div>
+
+      <div class="traveler-list">
+
+        <!-- Traveler 1 -->
+        <div class="traveler-card open" id="tc1">
+          <div class="traveler-head" onclick="toggleTraveler('tc1')">
+            <div class="traveler-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2);">GG</div>
+            <div class="traveler-name-block">
+              <div class="traveler-name">Gayane Ghazazyan</div>
+              <div class="traveler-meta">Female · Account holder</div>
+            </div>
+            <span class="traveler-doc-count">2 documents</span>
+            <span class="traveler-chevron">▾</span>
+          </div>
+          <div class="traveler-docs">
+            <div class="td-row">
+              <span class="td-icon">🛂</span>
+              <div class="td-info">
+                <div class="td-type">International Passport</div>
+                <div class="td-name">Gayane Ghazazyan</div>
+                <div class="td-num">AN 4521903</div>
+              </div>
+              <span class="td-status ok">✅ Valid</span>
+            </div>
+            <div class="td-row">
+              <span class="td-icon">🪪</span>
+              <div class="td-info">
+                <div class="td-type">ID Card</div>
+                <div class="td-name">Gayane Ghazazyan</div>
+                <div class="td-num">AN 1234567</div>
+              </div>
+              <span class="td-status ok">✅ Valid</span>
+            </div>
+            <button class="td-add-btn" onclick="openModal()">+ Add document for Gayane</button>
+          </div>
+        </div>
+
+        <!-- Traveler 2 -->
+        <div class="traveler-card" id="tc2">
+          <div class="traveler-head" onclick="toggleTraveler('tc2')">
+            <div class="traveler-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c);">AM</div>
+            <div class="traveler-name-block">
+              <div class="traveler-name">Ani Mkrtyan</div>
+              <div class="traveler-meta">Female · Family member</div>
+            </div>
+            <span class="traveler-doc-count">1 document</span>
+            <span class="traveler-chevron">▾</span>
+          </div>
+          <div class="traveler-docs">
+            <div class="td-row">
+              <span class="td-icon">🛂</span>
+              <div class="td-info">
+                <div class="td-type">International Passport</div>
+                <div class="td-name">Ani Mkrtyan</div>
+                <div class="td-num">AM 9913201</div>
+              </div>
+              <span class="td-status warn">⚠️ Expiring soon</span>
+            </div>
+            <button class="td-add-btn" onclick="openModal()">+ Add document for Ani</button>
+          </div>
+        </div>
+
+        <!-- Traveler 3 -->
+        <div class="traveler-card" id="tc3">
+          <div class="traveler-head" onclick="toggleTraveler('tc3')">
+            <div class="traveler-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">NG</div>
+            <div class="traveler-name-block">
+              <div class="traveler-name">Narek Grigoryan</div>
+              <div class="traveler-meta">Male · Family member</div>
+            </div>
+            <span class="traveler-doc-count missing">0 documents</span>
+            <span class="traveler-chevron">▾</span>
+          </div>
+          <div class="traveler-docs">
+            <div style="text-align:center;padding:12px;font-size:12px;color:var(--gray-500);">
+              No documents added for Narek yet
+            </div>
+            <button class="td-add-btn" onclick="openModal()">+ Add passport / ID for Narek</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Add Document Modal -->
+<div class="modal-overlay hidden" id="add-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Add new document</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-row">
+      <label class="form-lbl">Document type</label>
+      <select class="form-select">
+        <option>International Passport</option>
+        <option>ID Card</option>
+        <option>Visa</option>
+        <option>Travel Insurance</option>
+        <option>Medical Certificate</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label class="form-lbl">Traveler</label>
+      <select class="form-select">
+        <option>Gayane Ghazazyan (myself)</option>
+        <option>Ani Mkrtyan</option>
+        <option>Narek Grigoryan</option>
+      </select>
+    </div>
+    <div class="form-row-2">
+      <div class="form-row" style="margin-bottom:0;">
+        <label class="form-lbl">Document number</label>
+        <input class="form-input" placeholder="e.g. AB 1234567"/>
+      </div>
+      <div class="form-row" style="margin-bottom:0;">
+        <label class="form-lbl">Expiry date</label>
+        <input class="form-input" type="date"/>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="closeModal()">Save document</button>
+    </div>
+  </div>
+</div>
+
+<div class="proto-banner">
+  <span class="proto-badge">PROTOTYPE</span>
+  <span class="proto-text"><strong>Document Submission</strong> — My Documents tab + Travelers list with per-traveler document management</span>
+  <div class="proto-spacer"></div>
+  <a class="proto-link" href="mytour-q2-roadmap.html">← Roadmap</a>
+</div>
+
+<script>
+function switchTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-pill').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleTraveler(id){ document.getElementById(id).classList.toggle('open'); }
+function openModal(){ document.getElementById('add-modal').classList.remove('hidden'); }
+function closeModal(){ document.getElementById('add-modal').classList.add('hidden'); }
+</script>
+</body>
+</html>

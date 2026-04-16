@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MyTour · Advanced Filters — Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --brand:#0b69ff;--brand-dark:#0050e5;--brand-50:#e7f0ff;--brand-100:#cee1ff;
+  --green:#009435;--green-bg:#e5f9f0;
+  --orange:#f59e0b;
+  --gray-50:#f8f9fb;--gray-100:#f0f2f5;--gray-200:#e5e7eb;--gray-300:#d1d5db;
+  --gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;
+  --gray-800:#1f2937;--gray-900:#111827;
+  --font:'Noto Sans Armenian','Inter',sans-serif;
+  --radius:12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:var(--gray-50);color:var(--gray-900);min-height:100vh;padding-bottom:60px;}
+
+/* HEADER */
+.header{background:#fff;border-bottom:1px solid var(--gray-200);height:56px;display:flex;align-items:center;padding:0 32px;gap:16px;position:sticky;top:0;z-index:40;}
+.logo{display:flex;align-items:center;gap:6px;text-decoration:none;}
+.logo-icon{width:28px;height:28px;}
+.logo-text{font-size:15px;font-weight:900;color:var(--gray-900);letter-spacing:.05em;}
+.hd-space{flex:1;}
+.hd-right{display:flex;align-items:center;gap:16px;}
+.hd-flag{font-size:18px;}
+.hd-menu{font-size:20px;color:var(--gray-500);cursor:pointer;line-height:1;}
+.hd-avatar{width:32px;height:32px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;cursor:pointer;}
+
+/* SEARCH BAR */
+.search-bar{background:#fff;border-bottom:1px solid var(--gray-200);padding:12px 32px;display:flex;align-items:center;gap:10px;}
+.sb-pill{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--gray-300);border-radius:8px;background:#fff;font-size:13px;color:var(--gray-700);cursor:pointer;min-width:200px;user-select:none;}
+.sb-pill-icon{color:var(--gray-400);font-size:14px;}
+.sb-pill-text{flex:1;}
+.sb-pill-arrow{color:var(--gray-400);font-size:10px;margin-left:auto;}
+.sb-btn{background:var(--brand);color:#fff;border:none;border-radius:8px;padding:10px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);transition:background .15s;}
+.sb-btn:hover{background:var(--brand-dark);}
+
+/* LAYOUT */
+.page{display:flex;max-width:1280px;margin:0 auto;padding:24px 32px;gap:24px;}
+
+/* SIDEBAR */
+.sidebar{width:260px;min-width:260px;background:#fff;border-radius:var(--radius);padding:20px;align-self:flex-start;position:sticky;top:80px;}
+.sf-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.sf-title{font-size:17px;font-weight:700;color:var(--gray-900);}
+.sf-clear{font-size:13px;color:var(--brand);font-weight:500;background:none;border:none;cursor:pointer;font-family:var(--font);}
+.sf-clear:hover{text-decoration:underline;}
+.sf-section{padding:16px 0;border-top:1px solid var(--gray-200);}
+.sf-label{font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:10px;}
+.sf-select{width:100%;padding:9px 12px;border:1px solid var(--gray-300);border-radius:8px;font-size:13px;font-family:var(--font);color:var(--gray-600);background:#fff;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;outline:none;cursor:pointer;}
+.sf-select:focus{border-color:var(--brand);}
+.sf-price-row{display:flex;align-items:center;gap:8px;}
+.sf-price-input{flex:1;padding:9px 12px;border:1px solid var(--gray-300);border-radius:8px;font-size:13px;font-family:var(--font);color:var(--gray-700);outline:none;text-align:center;}
+.sf-price-input:focus{border-color:var(--brand);}
+.sf-price-sep{color:var(--gray-400);font-size:14px;}
+.sf-stars{display:flex;flex-direction:column;gap:9px;}
+.sf-check{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--gray-700);}
+.sf-check input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);flex-shrink:0;cursor:pointer;border-radius:4px;}
+.sf-star{color:var(--orange);}
+
+/* NEW FEATURE sections */
+.sf-section.new{background:var(--brand-50);border-radius:8px;padding:12px;margin:0 -4px;border-top:none;margin-top:16px;position:relative;}
+.sf-section.new + .sf-section.new{margin-top:8px;}
+.new-badge{position:absolute;top:10px;right:10px;background:var(--brand);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:99px;letter-spacing:.04em;}
+
+/* RESULTS */
+.results{flex:1;min-width:0;}
+.results-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.results-count{font-size:14px;color:var(--gray-600);}
+.results-count strong{color:var(--gray-900);}
+.sort-select{padding:7px 12px;border:1px solid var(--gray-300);border-radius:8px;font-size:13px;font-family:var(--font);color:var(--gray-700);outline:none;cursor:pointer;background:#fff;}
+
+/* ACTIVE CHIPS */
+.chips-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:4px;}
+.chip{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--brand-100);color:var(--brand);font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;}
+.chip-x{cursor:pointer;font-size:14px;line-height:1;margin-left:1px;}
+.chip-x:hover{color:var(--brand-dark);}
+
+/* HOTEL CARDS */
+.hotel-list{display:flex;flex-direction:column;gap:12px;}
+.hotel-card{background:#fff;border-radius:var(--radius);display:flex;overflow:hidden;transition:box-shadow .15s;cursor:pointer;}
+.hotel-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);}
+.hc-img{width:240px;min-width:240px;height:168px;position:relative;flex-shrink:0;overflow:hidden;}
+.hc-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.hc-photo-count{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;}
+.hc-star{position:absolute;bottom:8px;right:8px;background:var(--orange);color:#fff;font-size:10px;font-weight:700;padding:2px 9px;border-radius:99px;}
+.hc-body{flex:1;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:5px;}
+.hc-name{font-size:16px;font-weight:700;color:var(--gray-900);}
+.hc-loc{font-size:13px;color:var(--gray-500);display:flex;align-items:center;gap:4px;}
+.hc-meal{font-size:13px;color:var(--green);font-weight:500;display:flex;align-items:center;gap:5px;}
+.hc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.hc-tag{background:var(--gray-100);color:var(--gray-600);font-size:11px;padding:3px 9px;border-radius:99px;}
+.hc-right{padding:16px 20px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;min-width:190px;flex-shrink:0;border-left:1px solid var(--gray-100);}
+.hc-dates{font-size:13px;color:var(--green);font-weight:600;}
+.hc-pax{font-size:12px;color:var(--gray-500);}
+.hc-price-wrap{text-align:right;}
+.hc-price-from{font-size:11px;color:var(--gray-500);}
+.hc-price{font-size:20px;font-weight:700;color:var(--gray-900);}
+.hc-price-eur{font-size:12px;color:var(--gray-400);}
+.hc-btn{background:var(--brand);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap;transition:background .15s;}
+.hc-btn:hover{background:var(--brand-dark);}
+
+/* PROTO BANNER */
+.proto-banner{position:fixed;bottom:0;left:0;right:0;z-index:200;background:#111827;border-top:1px solid rgba(255,255,255,.08);padding:8px 24px;display:flex;align-items:center;gap:12px;}
+.proto-badge{background:rgba(11,105,255,.3);color:#7bb3ff;border:1px solid rgba(11,105,255,.4);font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.04em;}
+.proto-text{font-size:12px;color:rgba(255,255,255,.5);}
+.proto-text strong{color:rgba(255,255,255,.85);}
+.proto-space{flex:1;}
+.proto-link{font-size:11px;font-weight:600;color:#7bb3ff;text-decoration:none;padding:4px 10px;border-radius:6px;border:1px solid rgba(11,105,255,.3);transition:all .15s;}
+.proto-link:hover{background:rgba(11,105,255,.15);}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a class="logo" href="#">
+    <img class="logo-icon" src="https://mytour.am/assets/logo-BxjnElYh.svg" onerror="this.style.display='none'"/>
+    <span class="logo-text">MYTOUR</span>
+  </a>
+  <div class="hd-space"></div>
+  <div class="hd-right">
+    <span class="hd-flag">🇦🇲</span>
+    <span class="hd-menu">☰</span>
+    <div class="hd-avatar">GG</div>
+  </div>
+</header>
+
+<!-- SEARCH BAR -->
+<div class="search-bar">
+  <div class="sb-pill">
+    <span class="sb-pill-icon">📍</span>
+    <span class="sb-pill-text">Ayia Napa</span>
+    <span class="sb-pill-arrow">▾</span>
+  </div>
+  <div class="sb-pill">
+    <span class="sb-pill-icon">📅</span>
+    <span class="sb-pill-text">Jul 5 – Jul 8</span>
+    <span class="sb-pill-arrow">▾</span>
+  </div>
+  <div class="sb-pill">
+    <span class="sb-pill-icon">👥</span>
+    <span class="sb-pill-text">2 travelers</span>
+    <span class="sb-pill-arrow">▾</span>
+  </div>
+  <button class="sb-btn">Search</button>
+</div>
+
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sf-header">
+      <span class="sf-title">Filters</span>
+      <button class="sf-clear" onclick="clearAll()">Clear</button>
+    </div>
+
+    <div class="sf-section">
+      <div class="sf-label">Filter by hotel</div>
+      <select class="sf-select">
+        <option value="">Select hotel</option>
+        <option>Euronapa Hotel Apartments</option>
+        <option>Nicholas Colors Hotel</option>
+        <option>Limanaki Beach Hotel</option>
+        <option>River Rock Hotel</option>
+      </select>
+    </div>
+
+    <div class="sf-section">
+      <div class="sf-label">Prices</div>
+      <div class="sf-price-row">
+        <input class="sf-price-input" type="number" value="139345"/>
+        <span class="sf-price-sep">—</span>
+        <input class="sf-price-input" type="number" value="381176"/>
+      </div>
+    </div>
+
+    <div class="sf-section">
+      <div class="sf-label">Hotel stars</div>
+      <div class="sf-stars">
+        <label class="sf-check">
+          <input type="checkbox" id="s5" onchange="updateChips()"/>
+          <span class="sf-star">★★★★★</span> 5 stars
+        </label>
+        <label class="sf-check">
+          <input type="checkbox" id="s4" onchange="updateChips()"/>
+          <span class="sf-star">★★★★☆</span> 4 stars
+        </label>
+        <label class="sf-check">
+          <input type="checkbox" id="s3" onchange="updateChips()"/>
+          <span class="sf-star">★★★☆☆</span> 3 stars
+        </label>
+      </div>
+    </div>
+
+    <!-- NEW: Preferences -->
+    <div class="sf-section new">
+      <div class="new-badge">NEW</div>
+      <div class="sf-label">Preferences</div>
+      <div class="sf-stars">
+        <label class="sf-check"><input type="checkbox" id="pref-beach" onchange="updateChips()"/> 🏖 Beachfront</label>
+        <label class="sf-check"><input type="checkbox" id="pref-wifi" onchange="updateChips()"/> 📶 Free WiFi</label>
+        <label class="sf-check"><input type="checkbox" id="pref-sandy" onchange="updateChips()"/> 🏝 Sandy beach</label>
+        <label class="sf-check"><input type="checkbox" id="pref-metro" onchange="updateChips()"/> 🚇 Near metro</label>
+      </div>
+    </div>
+
+    <!-- NEW: Travel type -->
+    <div class="sf-section new">
+      <div class="new-badge">NEW</div>
+      <div class="sf-label">Travel type</div>
+      <div class="sf-stars">
+        <label class="sf-check"><input type="checkbox" id="tt-solo" onchange="updateChips()"/> 👤 Solo</label>
+        <label class="sf-check"><input type="checkbox" id="tt-couple" onchange="updateChips()"/> 👫 Couple</label>
+        <label class="sf-check"><input type="checkbox" id="tt-honey" onchange="updateChips()"/> 💍 Honeymoon</label>
+        <label class="sf-check"><input type="checkbox" id="tt-family" onchange="updateChips()"/> 👨‍👩‍👧 Family vacation</label>
+        <label class="sf-check"><input type="checkbox" id="tt-kids" onchange="updateChips()"/> 🧒 Vacation with kids</label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RESULTS -->
+  <main class="results">
+    <div class="results-top">
+      <div class="results-count">Found <strong>14</strong> results</div>
+      <select class="sort-select">
+        <option>Recommended</option>
+        <option>Price: low to high</option>
+        <option>Stars: high to low</option>
+      </select>
+    </div>
+
+    <div class="chips-row" id="chips"></div>
+
+    <div class="hotel-list">
+
+      <div class="hotel-card">
+        <div class="hc-img">
+          <img src="https://dinnotravel.blob.core.windows.net/euronapa-hotel-apartments-ayia-napa-images/euronapa-hotel-apartments_5420.jpg" alt="Euronapa"/>
+          <span class="hc-photo-count">1/17</span>
+          <span class="hc-star">★3</span>
+        </div>
+        <div class="hc-body">
+          <div class="hc-name">Euronapa Hotel Apartments</div>
+          <div class="hc-loc">📍 Ayia Napa, Cyprus</div>
+          <div class="hc-meal">✅ All Inclusive</div>
+          <div class="hc-tags">
+            <span class="hc-tag">Free WiFi</span>
+            <span class="hc-tag">Sandy beach</span>
+          </div>
+        </div>
+        <div class="hc-right">
+          <div>
+            <div class="hc-dates">Jul 5 – Jul 8</div>
+            <div class="hc-pax">2 adults · 3 nights</div>
+          </div>
+          <div class="hc-price-wrap">
+            <div class="hc-price-from">from</div>
+            <div class="hc-price">139,345 ֏</div>
+            <div class="hc-price-eur">≈ 310 €</div>
+          </div>
+          <button class="hc-btn">Book</button>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hc-img">
+          <img src="https://dinnotravel.blob.core.windows.net/nicholas-colors-hotel-ayia-napa-images/nicholas-colors-hotel_1792.jpg" alt="Nicholas Colors"/>
+          <span class="hc-photo-count">1/18</span>
+          <span class="hc-star">★4</span>
+        </div>
+        <div class="hc-body">
+          <div class="hc-name">Nicholas Colors Hotel</div>
+          <div class="hc-loc">📍 Ayia Napa, Cyprus</div>
+          <div class="hc-meal">✅ Half Board</div>
+          <div class="hc-tags">
+            <span class="hc-tag">Free WiFi</span>
+            <span class="hc-tag">Beachfront</span>
+            <span class="hc-tag">Pool</span>
+          </div>
+        </div>
+        <div class="hc-right">
+          <div>
+            <div class="hc-dates">Jul 5 – Jul 8</div>
+            <div class="hc-pax">2 adults · 3 nights</div>
+          </div>
+          <div class="hc-price-wrap">
+            <div class="hc-price-from">from</div>
+            <div class="hc-price">170,360 ֏</div>
+            <div class="hc-price-eur">≈ 379 €</div>
+          </div>
+          <button class="hc-btn">Book</button>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hc-img">
+          <img src="https://dinnotravel.blob.core.windows.net/limanaki-beach-hotel-ayia-napa-images/limanaki-beach-hotel_7628.jpg" alt="Limanaki"/>
+          <span class="hc-photo-count">1/15</span>
+          <span class="hc-star">★4</span>
+        </div>
+        <div class="hc-body">
+          <div class="hc-name">Limanaki Beach Hotel</div>
+          <div class="hc-loc">📍 Ayia Napa, Cyprus</div>
+          <div class="hc-meal">✅ Half Board</div>
+          <div class="hc-tags">
+            <span class="hc-tag">Sandy beach</span>
+            <span class="hc-tag">Free WiFi</span>
+            <span class="hc-tag">Spa</span>
+          </div>
+        </div>
+        <div class="hc-right">
+          <div>
+            <div class="hc-dates">Jul 5 – Jul 8</div>
+            <div class="hc-pax">2 adults · 3 nights</div>
+          </div>
+          <div class="hc-price-wrap">
+            <div class="hc-price-from">from</div>
+            <div class="hc-price">194,184 ֏</div>
+            <div class="hc-price-eur">≈ 432 €</div>
+          </div>
+          <button class="hc-btn">Book</button>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hc-img">
+          <img src="https://dinnotravel.blob.core.windows.net/river-rock-hotel-ayia-napa-images/river-rock-hotel_9168.jpg" alt="River Rock"/>
+          <span class="hc-photo-count">1/12</span>
+          <span class="hc-star">★3</span>
+        </div>
+        <div class="hc-body">
+          <div class="hc-name">River Rock Hotel</div>
+          <div class="hc-loc">📍 Ayia Napa, Cyprus</div>
+          <div class="hc-meal">✅ All Inclusive</div>
+          <div class="hc-tags">
+            <span class="hc-tag">Free WiFi</span>
+            <span class="hc-tag">Pool</span>
+          </div>
+        </div>
+        <div class="hc-right">
+          <div>
+            <div class="hc-dates">Jul 5 – Jul 8</div>
+            <div class="hc-pax">2 adults · 3 nights</div>
+          </div>
+          <div class="hc-price-wrap">
+            <div class="hc-price-from">from</div>
+            <div class="hc-price">151,200 ֏</div>
+            <div class="hc-price-eur">≈ 336 €</div>
+          </div>
+          <button class="hc-btn">Book</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="proto-banner">
+  <span class="proto-badge">PROTOTYPE</span>
+  <span class="proto-text"><strong>Advanced Filters</strong> — Preferences + Travel Type added to left sidebar</span>
+  <div class="proto-space"></div>
+  <a class="proto-link" href="mytour-q2-roadmap.html">← Roadmap</a>
+</div>
+
+<script>
+const labels={
+  s5:'★★★★★ 5 stars',s4:'★★★★ 4 stars',s3:'★★★ 3 stars',
+  'pref-beach':'Beachfront','pref-wifi':'Free WiFi','pref-sandy':'Sandy beach','pref-metro':'Near metro',
+  'tt-solo':'Solo','tt-couple':'Couple','tt-honey':'Honeymoon','tt-family':'Family vacation','tt-kids':'Vacation with kids'
+};
+function updateChips(){
+  const c=document.getElementById('chips');
+  c.innerHTML='';
+  Object.keys(labels).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.checked){
+      const d=document.createElement('div');
+      d.className='chip';
+      d.innerHTML=`${labels[id]} <span class="chip-x" onclick="removeChip('${id}')">✕</span>`;
+      c.appendChild(d);
+    }
+  });
+}
+function removeChip(id){const el=document.getElementById(id);if(el){el.checked=false;updateChips();}}
+function clearAll(){document.querySelectorAll('.sidebar input[type=checkbox]').forEach(e=>e.checked=false);updateChips();}
+</script>
+</body>
+</html>

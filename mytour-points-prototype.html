@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MyTour Points · Loyalty Program · Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --blue:#0b69ff; --blue-dark:#0050e5; --blue-50:#e7f0ff; --blue-100:#cee1ff; --blue-200:#9dc3ff;
+  --green-50:#e5f9f0; --green-500:#05ca6c; --green-600:#00ae4e; --green-700:#009435;
+  --orange-50:#fff4e9; --orange-500:#ff8f27; --orange-700:#cc5c00;
+  --red-500:#ff254c; --purple-500:#805ad5;
+  --gray-50:#f7fafc; --gray-100:#edf2f7; --gray-200:#e2e8f0;
+  --gray-300:#cbd5e0; --gray-400:#a0aec0; --gray-500:#718096;
+  --gray-600:#4a5568; --gray-700:#2d3748; --gray-800:#1a202c;
+  --page-bg:#f2f5f8;
+  --font:'Noto Sans Armenian','Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--page-bg);color:var(--gray-800);min-height:100vh;}
+
+/* ── HEADER — mirrors mytour.am ── */
+.site-header {
+  background:#fff; border-bottom:1px solid var(--gray-200);
+  height:60px; display:flex; align-items:center; padding:0 32px;
+  position:sticky; top:0; z-index:100;
+}
+.header-logo { display:flex; align-items:center; gap:7px; text-decoration:none; }
+.logo-text { font-size:16px; font-weight:900; color:var(--gray-800); letter-spacing:-.3px; }
+.header-right { margin-left:auto; display:flex; align-items:center; gap:12px; }
+.proto-badge {
+  background:var(--blue-50); color:var(--blue); border:1px solid var(--blue-200);
+  font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px;
+}
+.hamburger { font-size:18px; color:var(--gray-500); cursor:pointer; padding:4px; }
+.avatar {
+  width:36px; height:36px; border-radius:50%; background:var(--blue);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; color:#fff; cursor:pointer;
+}
+
+/* ── PAGE ── */
+.page { max-width:920px; margin:0 auto; padding:36px 24px 80px; }
+.page-title { font-size:22px; font-weight:700; color:var(--gray-800); margin-bottom:4px; }
+.page-sub { font-size:14px; color:var(--gray-500); margin-bottom:24px; }
+
+/* ── PILL TABS — mirrors my-packages style exactly ── */
+.pill-tabs { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
+.pill-tab {
+  padding:8px 20px; border-radius:99px; font-size:14px; font-weight:500;
+  cursor:pointer; border:1.5px solid var(--gray-300); background:#fff; color:var(--gray-600);
+  transition:all .15s; white-space:nowrap;
+}
+.pill-tab:hover { border-color:var(--blue); color:var(--blue); }
+.pill-tab.active { background:var(--blue); color:#fff; border-color:var(--blue); }
+
+/* ── SCREENS ── */
+.screen { display:none; }
+.screen.active { display:block; }
+
+/* ── PROGRAM DESCRIPTION CARD ── */
+.program-desc {
+  background:#fff; border:1px solid var(--gray-200); border-radius:14px;
+  padding:20px 24px; margin-bottom:16px;
+  display:flex; gap:18px; align-items:flex-start;
+}
+.pd-icon { font-size:30px; flex-shrink:0; margin-top:2px; }
+.pd-title { font-size:15px; font-weight:700; color:var(--gray-800); margin-bottom:6px; }
+.pd-text { font-size:13px; color:var(--gray-600); line-height:1.7; margin-bottom:12px; }
+.pd-rules { display:flex; flex-wrap:wrap; gap:8px; }
+.pd-rule-chip {
+  display:inline-flex; align-items:center; gap:5px;
+  background:var(--gray-50); border:1px solid var(--gray-200);
+  border-radius:99px; padding:4px 12px; font-size:12px; color:var(--gray-700);
+}
+.pd-rule-chip strong { color:var(--blue); }
+
+/* ── BALANCE CARD ── */
+.balance-card {
+  background:var(--blue); border-radius:16px; padding:24px 28px;
+  color:#fff; margin-bottom:16px; position:relative; overflow:hidden;
+}
+.balance-card::before {
+  content:''; position:absolute; right:-40px; top:-40px;
+  width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.07);
+}
+.bc-row { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:16px; }
+.bc-label { font-size:12px; opacity:.7; margin-bottom:6px; }
+.bc-balance { font-size:40px; font-weight:900; letter-spacing:-.5px; line-height:1; }
+.bc-balance span { font-size:16px; font-weight:500; opacity:.75; margin-left:5px; }
+.bc-expiry { font-size:11px; opacity:.5; margin-top:5px; }
+.bc-actions { display:flex; gap:10px; position:relative; z-index:1; }
+.bc-btn {
+  flex:1; padding:10px; border-radius:99px; font-size:13px; font-weight:600;
+  cursor:pointer; border:none; font-family:var(--font); transition:all .15s; text-align:center;
+}
+.bc-btn.primary { background:rgba(255,255,255,.95); color:var(--blue-dark); }
+.bc-btn.primary:hover { background:#fff; }
+.bc-btn.ghost { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); }
+.bc-btn.ghost:hover { background:rgba(255,255,255,.2); }
+
+/* ── STATS ── */
+.stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:16px; }
+.stat-card {
+  background:#fff; border:1px solid var(--gray-200); border-radius:12px;
+  padding:16px 18px; text-align:center;
+}
+.stat-val { font-size:22px; font-weight:700; color:var(--gray-800); }
+.stat-lbl { font-size:11px; color:var(--gray-400); margin-top:3px; }
+.stat-note { font-size:11px; color:var(--green-700); font-weight:600; margin-top:3px; }
+
+/* ── EARN LIST ── */
+.earn-list { display:flex; flex-direction:column; gap:8px; }
+.earn-row {
+  background:#fff; border:1px solid var(--gray-200); border-radius:12px;
+  padding:14px 18px; display:flex; align-items:center; gap:14px;
+}
+.er-icon { font-size:22px; width:36px; text-align:center; flex-shrink:0; }
+.er-name { font-size:14px; font-weight:600; color:var(--gray-800); }
+.er-desc { font-size:12px; color:var(--gray-500); margin-top:2px; }
+.er-rate { margin-left:auto; text-align:right; white-space:nowrap; }
+.er-val { font-size:16px; font-weight:700; color:var(--blue); }
+.er-sub { font-size:11px; color:var(--gray-400); }
+
+/* ── HISTORY ── */
+.history-month { font-size:11px; font-weight:700; color:var(--gray-400); text-transform:uppercase; letter-spacing:.08em; margin:16px 0 8px; }
+.history-row {
+  background:#fff; border:1px solid var(--gray-200); border-radius:12px;
+  padding:13px 18px; display:flex; align-items:center; gap:12px; margin-bottom:6px;
+}
+.hr-dot { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+.hr-dot.earn { background:var(--green-50); }
+.hr-dot.spend { background:var(--blue-50); }
+.hr-dot.expire { background:#fff0f2; }
+.hr-info { flex:1; }
+.hr-title { font-size:13px; font-weight:500; color:var(--gray-800); }
+.hr-sub { font-size:11px; color:var(--gray-400); margin-top:2px; }
+.hr-amount { text-align:right; }
+.hr-pts { font-size:15px; font-weight:700; }
+.hr-pts.earn { color:var(--green-700); }
+.hr-pts.spend { color:var(--blue); }
+.hr-pts.expire { color:var(--red-500); }
+.hr-date { font-size:11px; color:var(--gray-400); margin-top:2px; }
+
+/* ── CHECKOUT — 2-col layout matching mytour.am booking style ── */
+.checkout-layout { display:grid; grid-template-columns:1fr 360px; gap:20px; align-items:start; }
+.checkout-note {
+  background:var(--blue-50); border:1.5px solid var(--blue-200); border-radius:10px;
+  padding:11px 16px; margin-bottom:18px; font-size:13px; color:var(--gray-700);
+  display:flex; align-items:center; gap:9px;
+}
+.form-card {
+  background:#fff; border:1px solid var(--gray-200); border-radius:14px; overflow:hidden; margin-bottom:12px;
+}
+.fc-head { padding:15px 20px; border-bottom:1px solid var(--gray-100); font-size:14px; font-weight:700; color:var(--gray-800); }
+.fc-body { padding:18px 20px; }
+.field-g { margin-bottom:14px; }
+.field-g:last-child { margin-bottom:0; }
+.field-lbl { font-size:12px; font-weight:600; color:var(--gray-600); margin-bottom:5px; }
+.field-in {
+  width:100%; padding:10px 13px; border:1.5px solid var(--gray-300); border-radius:8px;
+  font-size:14px; font-family:var(--font); color:var(--gray-800); outline:none; transition:border .15s;
+}
+.field-in:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(11,105,255,.1); }
+.field-row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.pay-opt {
+  border:1.5px solid var(--gray-200); background:#fff; border-radius:9px;
+  padding:11px 14px; display:flex; align-items:center; gap:10px; cursor:pointer; margin-bottom:8px;
+}
+.pay-opt.selected { border-color:var(--blue); background:var(--blue-50); }
+.pay-opt:last-child { margin-bottom:0; }
+.pay-radio { width:18px; height:18px; border-radius:50%; border:1.5px solid var(--gray-300); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.pay-opt.selected .pay-radio { background:var(--blue); border-color:var(--blue); }
+.pay-opt.selected .pay-radio::after { content:''; width:7px; height:7px; background:#fff; border-radius:50%; }
+.pay-lbl { font-size:13px; font-weight:500; color:var(--gray-800); }
+
+/* ── ORDER SUMMARY CARD ── */
+.order-card {
+  background:#fff; border:1px solid var(--gray-200); border-radius:14px;
+  overflow:hidden; position:sticky; top:76px;
+}
+.oc-head { padding:14px 18px; border-bottom:1px solid var(--gray-100); font-size:14px; font-weight:700; color:var(--gray-800); }
+.oc-hotel { padding:14px 18px; display:flex; gap:12px; border-bottom:1px solid var(--gray-100); }
+.oc-img {
+  width:52px; height:42px; border-radius:9px; flex-shrink:0;
+  background:linear-gradient(135deg,#8408ff 0%,#93c5ff 100%);
+  display:flex; align-items:center; justify-content:center; font-size:20px;
+}
+.oc-hotel-name { font-size:13px; font-weight:600; color:var(--gray-800); margin-bottom:2px; }
+.oc-hotel-sub { font-size:11px; color:var(--gray-400); }
+.oc-lines { padding:12px 18px; border-bottom:1px solid var(--gray-100); }
+.oc-line { display:flex; justify-content:space-between; font-size:13px; padding:5px 0; }
+.oc-line .lbl { color:var(--gray-600); }
+.oc-line .val { font-weight:500; color:var(--gray-800); }
+.oc-line .val.green { color:var(--green-700); font-weight:700; }
+
+/* ── POINTS REDEEM PANEL ── */
+.pts-panel {
+  margin:12px; background:var(--blue-50); border:1.5px solid var(--blue-200); border-radius:10px; padding:14px;
+}
+.pp-hd { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.pp-icon { font-size:18px; }
+.pp-title { font-size:13px; font-weight:700; color:var(--blue-dark); flex:1; }
+.pp-bal { font-size:11px; color:var(--blue); font-weight:600; }
+.pp-toggle { display:flex; background:#fff; border:1.5px solid var(--blue-200); border-radius:8px; overflow:hidden; margin-bottom:10px; }
+.pp-opt {
+  flex:1; padding:7px 0; text-align:center; font-size:12px; font-weight:600;
+  cursor:pointer; background:transparent; color:var(--blue); border:none;
+  font-family:var(--font); transition:all .15s;
+}
+.pp-opt.active { background:var(--blue); color:#fff; }
+.pp-slider { width:100%; accent-color:var(--blue); cursor:pointer; margin-bottom:6px; display:block; }
+.pp-meta { display:flex; justify-content:space-between; font-size:12px; }
+.pp-pts-lbl { font-weight:700; color:var(--blue-dark); }
+.pp-save-lbl { color:var(--green-700); font-weight:600; }
+.pp-hint { font-size:10px; color:var(--gray-400); margin-top:5px; }
+
+.oc-total { padding:12px 18px 8px; display:flex; justify-content:space-between; align-items:center; border-top:2px solid var(--gray-100); }
+.oc-total-lbl { font-size:14px; font-weight:700; color:var(--gray-800); }
+.oc-total-val { font-size:22px; font-weight:900; color:var(--gray-900); }
+.btn-book {
+  display:block; width:calc(100% - 24px); margin:8px 12px 12px;
+  padding:13px; background:var(--blue); color:#fff;
+  border:none; border-radius:99px; font-size:14px; font-weight:700;
+  cursor:pointer; transition:all .15s; font-family:var(--font); text-align:center;
+}
+.btn-book:hover { background:var(--blue-dark); }
+.pts-earn-note { text-align:center; font-size:11px; color:var(--gray-500); margin-bottom:12px; }
+.pts-earn-note strong { color:var(--green-700); }
+
+/* ── REFERRAL ── */
+.ref-hero {
+  background:#fff; border:1px solid var(--gray-200); border-radius:14px;
+  padding:24px 28px; margin-bottom:16px; text-align:center;
+}
+.ref-hero-icon { font-size:52px; margin-bottom:14px; }
+.ref-hero-title { font-size:19px; font-weight:700; color:var(--gray-800); margin-bottom:8px; }
+.ref-hero-desc { font-size:13px; color:var(--gray-600); line-height:1.7; max-width:500px; margin:0 auto 20px; }
+.ref-link-box {
+  background:var(--blue-50); border:1.5px solid var(--blue-200); border-radius:10px;
+  padding:12px 16px; display:flex; align-items:center; gap:10px; max-width:500px; margin:0 auto 14px;
+}
+.ref-link-val { flex:1; font-size:13px; font-weight:600; color:var(--blue-dark); }
+.ref-copy-btn {
+  padding:7px 14px; background:var(--blue); color:#fff; border:none;
+  border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; font-family:var(--font);
+}
+.ref-copy-btn:hover { background:var(--blue-dark); }
+.ref-share { display:flex; justify-content:center; gap:8px; }
+.ref-share-btn {
+  padding:8px 20px; border-radius:99px; font-size:12px; font-weight:600;
+  cursor:pointer; font-family:var(--font); border:none;
+}
+.ref-share-btn.tg { background:#229ED9; color:#fff; }
+.ref-share-btn.wa { background:#25D366; color:#fff; }
+.ref-share-btn.cp { background:#fff; color:var(--gray-700); border:1.5px solid var(--gray-300); }
+
+.ref-success-banner {
+  background:var(--green-50); border:1.5px solid var(--green-500); border-radius:12px;
+  padding:13px 18px; display:flex; align-items:center; gap:12px; margin-bottom:16px;
+}
+
+.sec-label { font-size:13px; font-weight:700; color:var(--gray-700); margin-bottom:10px; }
+.ref-users-card {
+  background:#fff; border:1px solid var(--gray-200); border-radius:12px; overflow:hidden; margin-bottom:16px;
+}
+.ref-user-row {
+  display:flex; align-items:center; gap:12px; padding:13px 18px;
+  border-bottom:1px solid var(--gray-100);
+}
+.ref-user-row:last-child { border-bottom:none; }
+.rur-av {
+  width:38px; height:38px; border-radius:50%; color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; flex-shrink:0;
+}
+.rur-name { font-size:13px; font-weight:600; color:var(--gray-800); }
+.rur-meta { font-size:11px; color:var(--gray-400); margin-top:2px; }
+.rur-right { text-align:right; margin-left:auto; }
+.rur-pts { font-size:14px; font-weight:700; }
+.rur-pts.done { color:var(--green-700); }
+.rur-pts.pend { color:var(--orange-700); }
+.rur-badge {
+  display:inline-block; font-size:10px; font-weight:700;
+  padding:2px 7px; border-radius:20px; margin-top:3px;
+}
+.badge-done { background:var(--green-50); color:var(--green-700); border:1px solid var(--green-500); }
+.badge-wait { background:#fff4e9; color:var(--orange-700); border:1px solid var(--orange-500); }
+.badge-reg  { background:var(--blue-50); color:var(--blue-dark); border:1px solid var(--blue-200); }
+
+.hiw-steps { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+.hiw-step {
+  background:#fff; border:1px solid var(--gray-200); border-radius:12px;
+  padding:14px 18px; display:flex; gap:14px; align-items:flex-start;
+}
+.hiw-num {
+  width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0;
+}
+.hiw-title { font-size:13px; font-weight:600; color:var(--gray-800); margin-bottom:3px; }
+.hiw-desc { font-size:12px; color:var(--gray-500); line-height:1.6; }
+
+/* ── CONFIRMED ── */
+.confirmed-center { max-width:460px; margin:0 auto; text-align:center; padding-top:40px; }
+.conf-icon { font-size:56px; margin-bottom:16px; }
+.conf-title { font-size:20px; font-weight:700; color:var(--gray-800); margin-bottom:6px; }
+.conf-sub { font-size:14px; color:var(--gray-500); margin-bottom:22px; }
+.conf-pts-card {
+  background:#fff; border:1px solid var(--gray-200); border-radius:14px;
+  padding:18px 22px; text-align:left; margin-bottom:14px;
+}
+.conf-row { display:flex; justify-content:space-between; font-size:13px; padding:5px 0; border-bottom:1px solid var(--gray-100); }
+.conf-row:last-child { border-bottom:none; }
+.conf-row .lbl { color:var(--gray-600); }
+.conf-row .val { font-weight:700; }
+.conf-row .val.g { color:var(--green-700); }
+.conf-row .val.b { color:var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- HEADER — mirrors mytour.am exactly -->
+<header class="site-header">
+  <a class="header-logo" href="#">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="14" fill="#0b69ff"/>
+      <path d="M10 22c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="16" cy="11.5" r="2.5" fill="#fff"/>
+    </svg>
+    <span class="logo-text">MYTOUR</span>
+  </a>
+  <div class="header-right">
+    <span class="proto-badge">Prototype</span>
+    <span style="font-size:18px;">🇦🇲</span>
+    <span class="hamburger">☰</span>
+    <div class="avatar">GG</div>
+  </div>
+</header>
+
+<div class="page">
+  <div class="page-title">MyTour Points</div>
+  <div class="page-sub">Earn points on every booking · Redeem for discounts</div>
+
+  <!-- PILL TABS — mirrors my-packages filter style -->
+  <div class="pill-tabs">
+    <div class="pill-tab active" id="tab-overview" onclick="showTab('overview')">My Points</div>
+    <div class="pill-tab" id="tab-earn" onclick="showTab('earn')">How to Earn</div>
+    <div class="pill-tab" id="tab-history" onclick="showTab('history')">History</div>
+    <div class="pill-tab" id="tab-checkout" onclick="showTab('checkout')">At Checkout</div>
+    <div class="pill-tab" id="tab-referral" onclick="showTab('referral')">Referral 🔗</div>
+  </div>
+
+  <!-- ══════════ SCREEN: OVERVIEW ══════════ -->
+  <div class="screen active" id="screen-overview">
+
+    <!-- Program description — inline brief -->
+    <div class="program-desc">
+      <div class="pd-icon">⭐</div>
+      <div>
+        <div class="pd-title">What is MyTour Points?</div>
+        <div class="pd-text">
+          MyTour Points is a loyalty program that automatically rewards every confirmed booking.
+          You earn <strong>1% of your booking price in points</strong> — so a 400,000 ֏ trip earns you 4,000 pts.
+          You also earn 5,000 pts for every friend you refer who makes their first booking.
+          Redeem points as a cash discount: <strong>100 pts = 1,000 ֏ off</strong>.
+          Points are valid for 12 months.
+        </div>
+        <div class="pd-rules">
+          <span class="pd-rule-chip">✈️ Any booking → <strong>1% of price in pts</strong></span>
+          <span class="pd-rule-chip">👥 Refer a friend → <strong>+5,000 pts</strong></span>
+          <span class="pd-rule-chip">🎁 Redeem → <strong>100 pts = 1,000 ֏</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Balance -->
+    <div class="balance-card">
+      <div class="bc-row">
+        <div>
+          <div class="bc-label">Your balance</div>
+          <div class="bc-balance">3,850 <span>pts</span></div>
+          <div class="bc-expiry">Valid until Dec 31, 2026 · 1,200 pts expire Jul 1</div>
+        </div>
+      </div>
+      <div class="bc-actions">
+        <button class="bc-btn primary" onclick="showTab('checkout')">🎁 Redeem points</button>
+        <button class="bc-btn ghost" onclick="showTab('history')">📋 History</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val">3,850</div>
+        <div class="stat-lbl">Available points</div>
+        <div class="stat-note">+350 this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">7,200</div>
+        <div class="stat-lbl">Total earned (lifetime)</div>
+        <div class="stat-note">22 bookings</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">3,350</div>
+        <div class="stat-lbl">Total redeemed</div>
+        <div class="stat-note">≈ 33,500 ֏ saved</div>
+      </div>
+    </div>
+
+    <!-- Referral teaser -->
+    <div style="background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-top:4px;">
+      <div style="font-size:28px;">👥</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;color:var(--gray-800);margin-bottom:3px;">Refer a friend — get 5,000 points</div>
+        <div style="font-size:12px;color:var(--gray-500);">Share your referral link. When your friend registers and completes their first booking, you receive 5,000 MyTour Points (= 50,000 ֏ value).</div>
+      </div>
+      <button style="padding:9px 20px;background:var(--blue);color:#fff;border:none;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap;" onclick="showTab('referral')">See Referral →</button>
+    </div>
+
+  </div>
+
+  <!-- ══════════ SCREEN: HOW TO EARN ══════════ -->
+  <div class="screen" id="screen-earn">
+    <div class="program-desc">
+      <div class="pd-icon">💡</div>
+      <div>
+        <div class="pd-title">How to earn points</div>
+        <div class="pd-text">Points are credited within 24 hours of booking confirmation. Referral points are credited when your friend completes their first booking. Points are valid for 12 months from the earning date.</div>
+      </div>
+    </div>
+    <!-- Earn calculator -->
+    <div style="background:var(--blue-50);border:1.5px solid var(--blue-200);border-radius:14px;padding:20px 22px;margin-bottom:14px;">
+      <div style="font-size:14px;font-weight:700;color:var(--blue-dark);margin-bottom:14px;">💰 Earning calculator</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <span style="font-size:13px;color:var(--gray-700);white-space:nowrap;">Booking price:</span>
+        <input type="range" id="calc-slider" min="50000" max="1000000" step="10000" value="400000" oninput="calcEarn(this.value)" style="flex:1;accent-color:var(--blue);cursor:pointer;"/>
+        <span style="font-size:14px;font-weight:700;color:var(--gray-800);white-space:nowrap;min-width:80px;text-align:right;" id="calc-price">400,000 ֏</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:12px 16px;">
+        <div>
+          <div style="font-size:11px;color:var(--gray-400);">Points earned (1%)</div>
+          <div style="font-size:22px;font-weight:900;color:var(--blue);" id="calc-pts">4,000 pts</div>
+        </div>
+        <div style="font-size:20px;">→</div>
+        <div>
+          <div style="font-size:11px;color:var(--gray-400);">Cash value (100 pts = 1,000 ֏)</div>
+          <div style="font-size:22px;font-weight:900;color:var(--green-700);" id="calc-amd">40,000 ֏</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="earn-list">
+      <div class="earn-row" style="border-color:var(--blue-200);background:var(--blue-50);">
+        <div class="er-icon">✈️</div>
+        <div>
+          <div class="er-name">Any booking (hotel, package, tour)</div>
+          <div class="er-desc">Earn 1% of the booking price as points — credited 24h after confirmation</div>
+        </div>
+        <div class="er-rate">
+          <div class="er-val">1%</div>
+          <div class="er-sub">of booking price</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:2px;">e.g. 400,000 ֏ → 4,000 pts</div>
+        </div>
+      </div>
+      <div class="earn-row" style="border-color:var(--purple-500);background:#faf5ff;">
+        <div class="er-icon">👥</div>
+        <div>
+          <div class="er-name">Refer a friend</div>
+          <div class="er-desc">Friend must register via your referral link AND complete their first booking</div>
+        </div>
+        <div class="er-rate"><div class="er-val" style="color:var(--purple-500);">5,000 pts</div><div class="er-sub">per referral</div></div>
+      </div>
+    </div>
+    <div style="margin-top:16px;background:#fff;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden;">
+      <div style="padding:12px 18px;background:var(--gray-50);border-bottom:1px solid var(--gray-200);font-size:12px;font-weight:700;color:var(--gray-600);">Redemption · 100 pts = 1,000 ֏</div>
+      <table style="width:100%;border-collapse:collapse;">
+        <tr style="border-bottom:1px solid var(--gray-100);">
+          <td style="padding:9px 18px;font-size:13px;color:var(--gray-600);">500 pts</td>
+          <td style="padding:9px 18px;font-size:13px;font-weight:700;color:var(--blue);">5,000 ֏ off</td>
+          <td style="padding:9px 18px;font-size:11px;color:var(--gray-400);">Earned from ≈ 500,000 ֏ booking</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--gray-100);">
+          <td style="padding:9px 18px;font-size:13px;color:var(--gray-600);">1,000 pts</td>
+          <td style="padding:9px 18px;font-size:13px;font-weight:700;color:var(--blue);">10,000 ֏ off</td>
+          <td style="padding:9px 18px;font-size:11px;color:var(--gray-400);">Earned from ≈ 1,000,000 ֏ in bookings</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--gray-100);">
+          <td style="padding:9px 18px;font-size:13px;color:var(--gray-600);">5,000 pts</td>
+          <td style="padding:9px 18px;font-size:13px;font-weight:700;color:var(--blue);">50,000 ֏ off</td>
+          <td style="padding:9px 18px;font-size:11px;color:var(--gray-400);">One referral = 5,000 pts instantly</td>
+        </tr>
+        <tr>
+          <td colspan="3" style="padding:9px 18px;font-size:11px;color:var(--gray-400);">Max redemption: 50% of booking total · Points expire 12 months after earning</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN: HISTORY ══════════ -->
+  <div class="screen" id="screen-history">
+    <div class="history-month">April 2026</div>
+    <div class="history-row">
+      <div class="hr-dot earn">✈️</div>
+      <div class="hr-info"><div class="hr-title">Booking · Larnaca, Cyprus · 5 nights</div><div class="hr-sub">Hotel Atlantis Beach · 350,000 ֏ · 1% → Apr 12, 2026</div></div>
+      <div class="hr-amount"><div class="hr-pts earn">+3,500</div><div class="hr-date">Apr 12</div></div>
+    </div>
+    <div class="history-month">March 2026</div>
+    <div class="history-row">
+      <div class="hr-dot spend">🎁</div>
+      <div class="hr-info"><div class="hr-title">Redeemed · Dubai package booking</div><div class="hr-sub">3,000 pts applied → −30,000 ֏ discount</div></div>
+      <div class="hr-amount"><div class="hr-pts spend">−3,000</div><div class="hr-date">Mar 28</div></div>
+    </div>
+    <div class="history-row">
+      <div class="hr-dot earn">🏨</div>
+      <div class="hr-info"><div class="hr-title">Booking · Dubai Package · 7 nights (hotel + flights)</div><div class="hr-sub">470,000 ֏ · 1% → Mar 28, 2026</div></div>
+      <div class="hr-amount"><div class="hr-pts earn">+4,700</div><div class="hr-date">Mar 28</div></div>
+    </div>
+    <div class="history-row">
+      <div class="hr-dot earn">👥</div>
+      <div class="hr-info"><div class="hr-title">Referral bonus · Nare Hovhannisyan</div><div class="hr-sub">Friend completed their first booking</div></div>
+      <div class="hr-amount"><div class="hr-pts earn">+5,000</div><div class="hr-date">Mar 15</div></div>
+    </div>
+    <div class="history-month">February 2026</div>
+    <div class="history-row">
+      <div class="hr-dot earn">✈️</div>
+      <div class="hr-info"><div class="hr-title">Booking · Antalya, Turkey · 4 nights</div><div class="hr-sub">Hotel Rixos Premium · 280,000 ֏ · 1% → Feb 18, 2026</div></div>
+      <div class="hr-amount"><div class="hr-pts earn">+2,800</div><div class="hr-date">Feb 18</div></div>
+    </div>
+    <div class="history-row">
+      <div class="hr-dot expire">⏰</div>
+      <div class="hr-info"><div class="hr-title">Points expired — 12 months inactive</div><div class="hr-sub">Points earned before Feb 2025 expired</div></div>
+      <div class="hr-amount"><div class="hr-pts expire">−180</div><div class="hr-date">Feb 1</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN: AT CHECKOUT ══════════ -->
+  <div class="screen" id="screen-checkout">
+    <div class="checkout-note">
+      <span style="font-size:18px;">💡</span>
+      <span>This shows <strong>Step 3 · Payment</strong> of the actual mytour.am booking checkout — with MyTour Points redemption panel embedded in the order summary card.</span>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- LEFT -->
+      <div>
+        <!-- Steps bar (matching mytour.am style) -->
+        <div style="display:flex;align-items:center;margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--green-500);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">✓</div>
+            <span style="font-size:12px;font-weight:600;color:var(--green-700);">Hotel</span>
+          </div>
+          <div style="flex:1;height:2px;background:var(--green-500);margin:0 10px;min-width:20px;max-width:40px;"></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--green-500);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">✓</div>
+            <span style="font-size:12px;font-weight:600;color:var(--green-700);">Room & Extras</span>
+          </div>
+          <div style="flex:1;height:2px;background:var(--blue);margin:0 10px;min-width:20px;max-width:40px;"></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">3</div>
+            <span style="font-size:12px;font-weight:700;color:var(--blue);">Payment</span>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="fc-head">👤 Contact details</div>
+          <div class="fc-body">
+            <div class="field-row2">
+              <div class="field-g"><div class="field-lbl">Full name</div><input class="field-in" type="text" value="Gayane Ghazaryan"/></div>
+              <div class="field-g"><div class="field-lbl">Phone</div><input class="field-in" type="text" value="+374 99 123 456"/></div>
+            </div>
+            <div class="field-g"><div class="field-lbl">Email</div><input class="field-in" type="email" value="gayane@mytour.am"/></div>
+            <div class="field-g"><div class="field-lbl">Special request (optional)</div><input class="field-in" type="text" placeholder="e.g. high floor, sea view..."/></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="fc-head">💳 Payment method</div>
+          <div class="fc-body">
+            <div class="pay-opt selected">
+              <div class="pay-radio"></div>
+              <span class="pay-lbl">MyAmeria / Ameriabank</span>
+              <span style="margin-left:auto;font-size:11px;color:var(--blue);">0% installment available</span>
+            </div>
+            <div class="pay-opt" onclick="selectPay(this)">
+              <div class="pay-radio"></div>
+              <span class="pay-lbl">Bank transfer</span>
+            </div>
+            <div class="pay-opt" onclick="selectPay(this)">
+              <div class="pay-radio"></div>
+              <span class="pay-lbl">Cash at office</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Order summary with Points panel -->
+      <div>
+        <div class="order-card">
+          <div class="oc-head">📋 Order summary</div>
+          <div class="oc-hotel">
+            <div class="oc-img">🏖️</div>
+            <div>
+              <div class="oc-hotel-name">Hotel Atlantis Beach</div>
+              <div class="oc-hotel-sub">Larnaca · May 10–17 · 7 nights</div>
+              <div class="oc-hotel-sub">Superior Double · 2 guests</div>
+            </div>
+          </div>
+          <div class="oc-lines">
+            <div class="oc-line"><span class="lbl">Hotel (7 nights)</span><span class="val">380,000 ֏</span></div>
+            <div class="oc-line"><span class="lbl">Breakfast</span><span class="val">8,000 ֏</span></div>
+            <div class="oc-line"><span class="lbl">Transfer ↔ LCA</span><span class="val">12,000 ֏</span></div>
+            <div class="oc-line"><span class="lbl">Points discount</span><span class="val green" id="pts-discount">−0 ֏</span></div>
+          </div>
+
+          <!-- ⭐ MyTour Points panel — NEW feature embedded in checkout -->
+          <div class="pts-panel">
+            <div class="pp-hd">
+              <span class="pp-icon">⭐</span>
+              <span class="pp-title">MyTour Points</span>
+              <span class="pp-bal">3,850 pts</span>
+            </div>
+            <div class="pp-toggle">
+              <button class="pp-opt" id="pp-off" onclick="togglePts(false)">Don't use</button>
+              <button class="pp-opt active" id="pp-on" onclick="togglePts(true)">Apply points</button>
+            </div>
+            <div id="pts-slider-wrap">
+              <input type="range" class="pp-slider" id="pts-slider" min="0" max="3850" step="100" value="2000" oninput="updatePts(this.value)"/>
+              <div class="pp-meta">
+                <span class="pp-pts-lbl"><span id="pts-used">2,000</span> pts</span>
+                <span class="pp-save-lbl">saving <span id="pts-saving">20,000</span> ֏</span>
+              </div>
+              <div class="pp-hint">100 pts = 1,000 ֏ · Max 3,850 pts (your full balance) · up to 50% of total</div>
+            </div>
+          </div>
+
+          <div class="oc-total">
+            <span class="oc-total-lbl">Total</span>
+            <span class="oc-total-val" id="pts-total">397,000 ֏</span>
+          </div>
+          <button class="btn-book" onclick="showTab('confirmed')">Book & Pay <span id="pts-pay">397,000</span> ֏</button>
+          <div class="pts-earn-note">You'll earn <strong>+4,000 pts</strong> from this booking (1% of 400,000 ֏) 🎉</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN: REFERRAL ══════════ -->
+  <div class="screen" id="screen-referral">
+
+    <div class="ref-hero">
+      <div class="ref-hero-icon">🔗</div>
+      <div class="ref-hero-title">Refer a Friend — Get 5,000 Points</div>
+      <div class="ref-hero-desc">
+        Share your personal referral link. When your friend <strong>registers via your link</strong> and
+        <strong>completes their first booking</strong>, you automatically receive
+        <strong>5,000 MyTour Points</strong> — worth 50,000 ֏ towards your next trip.
+        No limit on referrals.
+      </div>
+      <div class="ref-link-box">
+        <div class="ref-link-val">mytour.am/ref/<strong>GG2026</strong></div>
+        <button class="ref-copy-btn" onclick="this.textContent='✓ Copied!'">Copy link</button>
+      </div>
+      <div class="ref-share">
+        <button class="ref-share-btn tg">📨 Telegram</button>
+        <button class="ref-share-btn wa">💬 WhatsApp</button>
+        <button class="ref-share-btn cp">🔗 Copy</button>
+      </div>
+    </div>
+
+    <!-- Success banner -->
+    <div class="ref-success-banner">
+      <span style="font-size:24px;">🎉</span>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--green-700);">+5,000 pts credited — Nare Hovhannisyan</div>
+        <div style="font-size:12px;color:var(--gray-600);margin-top:2px;">Your friend completed their first booking on Mar 15 · Points added to your balance</div>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="sec-label">How it works</div>
+    <div class="hiw-steps">
+      <div class="hiw-step"><div class="hiw-num">1</div><div><div class="hiw-title">Copy your personal referral link</div><div class="hiw-desc">Found in your profile. Each user has a unique link: mytour.am/ref/[YOUR_CODE]. Every registration through your link is tracked to your account.</div></div></div>
+      <div class="hiw-step"><div class="hiw-num">2</div><div><div class="hiw-title">Friend registers via your link</div><div class="hiw-desc">They sign up at mytour.am using your referral link. They appear in your referral list with status "Registered" immediately.</div></div></div>
+      <div class="hiw-step"><div class="hiw-num">3</div><div><div class="hiw-title">Friend completes first booking</div><div class="hiw-desc">The referral reward is only unlocked when your friend completes (pays for) their first booking — not just registration.</div></div></div>
+      <div class="hiw-step"><div class="hiw-num">4</div><div><div class="hiw-title">You receive 5,000 points automatically</div><div class="hiw-desc">Points are credited within 24h of their booking confirmation. You'll receive a notification. No manual claim needed.</div></div></div>
+    </div>
+
+    <!-- Referred users list (per-user registry) -->
+    <div class="sec-label" style="margin-top:4px;">People you referred (3)</div>
+    <div class="ref-users-card">
+      <div class="ref-user-row">
+        <div class="rur-av" style="background:var(--purple-500);">NH</div>
+        <div style="flex:1;">
+          <div class="rur-name">Nare Hovhannisyan</div>
+          <div class="rur-meta">Registered Mar 5 · First booking Mar 15, 2026</div>
+        </div>
+        <div class="rur-right">
+          <div class="rur-pts done">+5,000</div>
+          <div class="rur-badge badge-done">✓ Points credited</div>
+        </div>
+      </div>
+      <div class="ref-user-row">
+        <div class="rur-av" style="background:var(--orange-500);">AH</div>
+        <div style="flex:1;">
+          <div class="rur-name">Arman Hakobyan</div>
+          <div class="rur-meta">Registered Apr 2, 2026 · No booking yet</div>
+        </div>
+        <div class="rur-right">
+          <div class="rur-pts pend">+5,000</div>
+          <div class="rur-badge badge-wait">⏳ Awaiting booking</div>
+        </div>
+      </div>
+      <div class="ref-user-row">
+        <div class="rur-av" style="background:var(--green-600);">SA</div>
+        <div style="flex:1;">
+          <div class="rur-name">Sona Avetisyan</div>
+          <div class="rur-meta">Registered Apr 10, 2026 · No booking yet</div>
+        </div>
+        <div class="rur-right">
+          <div class="rur-pts pend">+5,000</div>
+          <div class="rur-badge badge-reg">📋 Registered</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--gray-400);text-align:center;margin-top:8px;">Points are credited only after referred user's first booking is confirmed. Referral rewards cannot be used on the same booking that triggered them.</div>
+  </div>
+
+  <!-- ══════════ SCREEN: CONFIRMED ══════════ -->
+  <div class="screen" id="screen-confirmed">
+    <div class="confirmed-center">
+      <div class="conf-icon">🎉</div>
+      <div class="conf-title">Booking Confirmed!</div>
+      <div class="conf-sub">Larnaca, Cyprus · May 10–17, 2026</div>
+      <div class="conf-pts-card">
+        <div style="font-size:13px;font-weight:700;color:var(--gray-700);margin-bottom:8px;">MyTour Points summary</div>
+        <div class="conf-row"><span class="lbl">Points used</span><span class="val b">−300 pts</span></div>
+        <div class="conf-row"><span class="lbl">Points earned from booking</span><span class="val g">+380 pts</span></div>
+        <div class="conf-row"><span class="lbl">New balance</span><span class="val" style="font-size:16px;color:var(--gray-900);">3,930 pts</span></div>
+      </div>
+      <div style="background:var(--blue-50);border:1px solid var(--blue-200);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--gray-700);">
+        💡 Know someone who'd love to travel? <strong>Refer them</strong> and earn <strong>+5,000 pts</strong> when they book their first trip.
+      </div>
+      <button style="width:100%;padding:13px;background:var(--blue);color:#fff;border:none;border-radius:99px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);margin-bottom:10px;" onclick="showTab('overview')">⭐ View my points</button>
+      <div style="font-size:13px;color:var(--blue);cursor:pointer;" onclick="showTab('referral')">👥 Refer a friend →</div>
+    </div>
+  </div>
+
+</div><!-- end .page -->
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.pill-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + id)?.classList.add('active');
+  const tabMap = { overview:'tab-overview', earn:'tab-earn', history:'tab-history', checkout:'tab-checkout', referral:'tab-referral' };
+  if (tabMap[id]) document.getElementById(tabMap[id])?.classList.add('active');
+  window.scrollTo?.(0, 0);
+}
+function selectPay(el) {
+  document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+let ptsOn = true;
+function togglePts(on) {
+  ptsOn = on;
+  document.getElementById('pp-on').classList.toggle('active', on);
+  document.getElementById('pp-off').classList.toggle('active', !on);
+  document.getElementById('pts-slider-wrap').style.display = on ? 'block' : 'none';
+  if (!on) {
+    document.getElementById('pts-discount').textContent = '−0 ֏';
+    document.getElementById('pts-total').textContent = '400,000 ֏';
+    document.getElementById('pts-pay').textContent = '400,000';
+  } else {
+    updatePts(document.getElementById('pts-slider').value);
+  }
+}
+function updatePts(v) {
+  v = parseInt(v);
+  const disc = v * 10; // 100 pts = 1,000 AMD
+  const base = 400000;
+  const capped = Math.min(disc, base * 0.5); // max 50%
+  const total = base - capped;
+  const actualPts = Math.round(capped / 10);
+  document.getElementById('pts-used').textContent = actualPts.toLocaleString();
+  document.getElementById('pts-saving').textContent = capped.toLocaleString();
+  document.getElementById('pts-discount').textContent = '−' + capped.toLocaleString() + ' ֏';
+  document.getElementById('pts-total').textContent = total.toLocaleString() + ' ֏';
+  document.getElementById('pts-pay').textContent = total.toLocaleString();
+}
+// add calc slider function
+function calcEarn(v) {
+  v = parseInt(v);
+  const pts = Math.round(v * 0.01);
+  const amd = pts * 10;
+  document.getElementById('calc-price').textContent = v.toLocaleString() + ' ֏';
+  document.getElementById('calc-pts').textContent = pts.toLocaleString() + ' pts';
+  document.getElementById('calc-amd').textContent = amd.toLocaleString() + ' ֏';
+}
+updatePts(2000);
+</script>
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MyTour · Transfer — Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --brand:#0b69ff; --brand-dark:#0050e5; --brand-darker:#0036cc;
+  --brand-50:#e7f0ff; --brand-100:#cee1ff; --brand-200:#9dc3ff;
+  --green-50:#e5f9f0; --green-500:#05ca6c; --green-700:#009435;
+  --orange-50:#fff4e9; --orange-500:#ff8f27; --orange-700:#cc5c00;
+  --red-50:#ffe9ed; --red-500:#ff254c; --red-700:#b20000;
+  --gray-50:#f7fafc; --gray-100:#edf2f7; --gray-200:#e2e8f0;
+  --gray-300:#cbd5e0; --gray-400:#a0aec0; --gray-500:#718096;
+  --gray-600:#4a5568; --gray-700:#2d3748; --gray-800:#1a202c; --gray-900:#171923;
+  --sh-sm:0 1px 2px 0 rgba(0,0,0,.05);
+  --sh-base:0 1px 2px 0 rgba(0,0,0,.06),0 1px 3px 0 rgba(0,0,0,.1);
+  --sh-md:0 2px 4px -1px rgba(0,0,0,.06),0 4px 6px -1px rgba(0,0,0,.1);
+  --sh-lg:0 4px 6px -2px rgba(0,0,0,.05),0 10px 15px -3px rgba(0,0,0,.1);
+  --sh-xl:0 10px 10px -5px rgba(0,0,0,.04),0 20px 25px -5px rgba(0,0,0,.1);
+  --font:'Noto Sans Armenian','Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height:100vh;overflow-x:hidden;}
+
+/* ─── SITE HEADER ─── */
+.site-header {
+  background:#fff;
+  border-bottom:1px solid var(--gray-200);
+  height:60px;display:flex;align-items:center;padding:0 24px;
+  gap:16px;position:sticky;top:0;z-index:20;
+  box-shadow:var(--sh-sm);
+}
+.hd-logo {display:flex;align-items:center;gap:8px;text-decoration:none;}
+.hd-logo-img {height:28px;display:block;}
+.hd-spacer{flex:1;}
+.hd-right{display:flex;align-items:center;gap:16px;}
+.hd-flag{font-size:18px;}
+.hd-menu{font-size:20px;color:var(--gray-600);cursor:pointer;}
+.hd-avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:#fff;flex-shrink:0;
+}
+
+/* ─── PAGE LAYOUT ─── */
+.page{max-width:1100px;margin:0 auto;padding:24px 24px 80px;}
+
+/* ─── BREADCRUMB ─── */
+.breadcrumb{font-size:12px;color:var(--gray-500);margin-bottom:16px;display:flex;align-items:center;gap:6px;}
+.breadcrumb a{color:var(--brand);text-decoration:none;}
+.breadcrumb a:hover{text-decoration:underline;}
+.breadcrumb-sep{color:var(--gray-300);}
+
+/* ─── HOTEL HEADER ─── */
+.hotel-header{
+  background:#fff;border-radius:14px;border:1px solid var(--gray-200);
+  overflow:hidden;margin-bottom:16px;box-shadow:var(--sh-sm);
+}
+.hotel-photos{display:grid;grid-template-columns:3fr 1fr 1fr;grid-template-rows:1fr 1fr;height:280px;gap:3px;background:#e2e8f0;}
+.photo-main{grid-row:1/3;grid-column:1;position:relative;overflow:hidden;}
+.photo-main img,.photo-sm img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo-sm{overflow:hidden;position:relative;}
+.photo-count-btn{
+  position:absolute;bottom:12px;right:12px;
+  background:rgba(0,0,0,.55);color:#fff;
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;
+  display:flex;align-items:center;gap:5px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.2);
+}
+
+.hotel-info-row{
+  padding:18px 24px 20px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+}
+.hotel-info-left{}
+.star-badge{
+  background:#f59e0b;color:#fff;font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:99px;display:inline-flex;align-items:center;
+  gap:3px;margin-bottom:6px;
+}
+.hotel-name{font-size:20px;font-weight:700;color:var(--gray-800);margin-bottom:3px;}
+.hotel-loc{font-size:13px;color:var(--gray-500);margin-bottom:10px;}
+.hotel-meta{display:flex;flex-wrap:wrap;gap:8px;}
+.meta-pill{
+  background:var(--gray-100);border:1px solid var(--gray-200);
+  border-radius:99px;padding:3px 10px;
+  font-size:11px;color:var(--gray-600);font-weight:500;
+  display:flex;align-items:center;gap:4px;
+}
+.hotel-info-right{text-align:right;flex-shrink:0;}
+.price-from{font-size:11px;color:var(--gray-500);margin-bottom:2px;}
+.price-main{font-size:22px;font-weight:700;color:var(--gray-800);}
+.price-sub{font-size:11px;color:var(--gray-400);margin-bottom:12px;}
+.btn-select{
+  background:var(--brand);color:#fff;border:none;border-radius:10px;
+  padding:11px 24px;font-size:13px;font-weight:700;cursor:pointer;
+  font-family:var(--font);transition:background .15s;white-space:nowrap;
+}
+.btn-select:hover{background:var(--brand-dark);}
+.btn-select.active{background:var(--brand-dark);}
+
+/* ─── TABS ROW ─── */
+.hotel-tabs{
+  border-top:1px solid var(--gray-100);
+  padding:0 24px;display:flex;gap:0;
+}
+.tab-item{
+  padding:11px 18px;font-size:13px;font-weight:600;
+  color:var(--gray-500);cursor:pointer;border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.tab-item.active{color:var(--brand);border-bottom-color:var(--brand);}
+
+/* ─── ABOUT SECTION (background content) ─── */
+.about-section{
+  background:#fff;border-radius:14px;border:1px solid var(--gray-200);
+  padding:20px 24px;margin-bottom:16px;box-shadow:var(--sh-sm);
+}
+.about-title{font-size:15px;font-weight:700;color:var(--gray-800);margin-bottom:10px;}
+.about-text{font-size:13px;color:var(--gray-500);line-height:1.7;}
+.amenities-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
+.amenity-item{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;color:var(--gray-600);
+}
+
+/* ═══════════════════════════════════════
+   RIGHT-SIDE DRAWER OVERLAY
+═══════════════════════════════════════ */
+.drawer-overlay{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,.45);
+  display:flex;justify-content:flex-end;
+  backdrop-filter:blur(1px);
+}
+.drawer-panel{
+  width:56%;max-width:680px;min-width:520px;
+  background:#fff;
+  box-shadow:-8px 0 40px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;
+  height:100%;
+  animation:slideIn .25s ease;
+}
+@keyframes slideIn{
+  from{transform:translateX(100%);}
+  to{transform:translateX(0);}
+}
+
+/* Drawer header */
+.drawer-header{
+  padding:16px 20px;
+  border-bottom:1px solid var(--gray-200);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+  background:#fff;
+}
+.drawer-title{font-size:16px;font-weight:700;color:var(--gray-800);}
+.drawer-hotel-sub{font-size:12px;color:var(--gray-500);margin-top:1px;}
+.drawer-close{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--gray-100);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:var(--gray-600);transition:background .15s;
+  flex-shrink:0;
+}
+.drawer-close:hover{background:var(--gray-200);}
+
+/* Booking bar inside drawer */
+.drawer-booking-bar{
+  padding:10px 20px;
+  background:var(--gray-50);
+  border-bottom:1px solid var(--gray-200);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  flex-shrink:0;
+}
+.booking-detail{display:flex;align-items:center;gap:5px;font-size:12px;}
+.booking-detail-lbl{color:var(--gray-400);font-weight:500;}
+.booking-detail-val{color:var(--gray-700);font-weight:600;}
+.booking-detail-sep{width:1px;height:16px;background:var(--gray-200);}
+
+/* Pill tabs */
+.drawer-tabs{
+  padding:12px 20px 0;flex-shrink:0;
+  border-bottom:1px solid var(--gray-200);
+}
+.pill-tabs{display:flex;gap:6px;padding-bottom:12px;}
+.pill-tab{
+  padding:7px 20px;border-radius:99px;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .15s;font-family:var(--font);
+  border:2px solid var(--brand);
+}
+.pill-tab.active{background:var(--brand);color:#fff;}
+.pill-tab:not(.active){background:#fff;color:var(--brand);}
+.pill-tab:not(.active):hover{background:var(--brand-50);}
+
+/* Drawer scrollable body */
+.drawer-body{
+  flex:1;overflow-y:auto;padding:0 0 20px;
+}
+.drawer-body::-webkit-scrollbar{width:4px;}
+.drawer-body::-webkit-scrollbar-track{background:transparent;}
+.drawer-body::-webkit-scrollbar-thumb{background:var(--gray-200);border-radius:99px;}
+
+/* Room type group */
+.room-group{padding:16px 20px 0;}
+.room-group-title{
+  font-size:13px;font-weight:700;color:var(--gray-700);
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+.room-group-title::before{content:'🛏';}
+
+/* Room option card */
+.room-card{
+  border:1px solid var(--gray-200);border-radius:12px;
+  overflow:hidden;margin-bottom:10px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.room-card:hover{border-color:var(--brand-200);box-shadow:var(--sh-md);}
+.room-card-top{padding:12px 14px 0;}
+.room-card-provider{
+  display:flex;align-items:center;gap:6px;margin-bottom:8px;
+}
+.provider-logo{
+  width:22px;height:22px;border-radius:5px;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:900;color:#fff;flex-shrink:0;
+}
+.provider-name{font-size:12px;font-weight:600;color:var(--gray-600);}
+.provider-tag{
+  margin-left:auto;background:var(--green-50);color:var(--green-700);
+  border:1px solid #b2eed2;border-radius:99px;
+  font-size:10px;font-weight:700;padding:1px 7px;
+}
+.room-card-features{
+  display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;
+}
+.room-feat{
+  background:var(--gray-100);border-radius:99px;
+  padding:2px 8px;font-size:11px;color:var(--gray-600);font-weight:500;
+}
+.room-card-footer{
+  padding:10px 14px;
+  border-top:1px solid var(--gray-100);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;
+}
+.room-price-block{}
+.room-price{font-size:17px;font-weight:700;color:var(--gray-800);}
+.room-price-eur{font-size:11px;color:var(--gray-400);}
+.room-pay-note{font-size:11px;color:var(--brand);font-weight:500;margin-top:1px;}
+.btn-book-room{
+  background:var(--brand);color:#fff;border:none;border-radius:9px;
+  padding:9px 22px;font-size:13px;font-weight:700;cursor:pointer;
+  font-family:var(--font);transition:background .15s;flex-shrink:0;
+}
+.btn-book-room:hover{background:var(--brand-dark);}
+
+/* Room image strip */
+.room-img-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  height:90px;overflow:hidden;border-radius:8px;margin-bottom:8px;
+}
+.room-img-strip img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* ─── DIVIDER / MORE ROOMS ─── */
+.more-rooms-row{
+  padding:4px 20px 14px;
+  display:flex;align-items:center;gap:8px;
+}
+.more-rooms-btn{
+  font-size:12px;font-weight:600;color:var(--brand);
+  background:none;border:none;cursor:pointer;font-family:var(--font);
+  text-decoration:underline;
+}
+
+/* ═══════════════════════════════════════
+   TRANSFER SECTION (NEW FEATURE)
+═══════════════════════════════════════ */
+.transfer-section{
+  margin:4px 20px 0;
+  background:var(--brand-50);
+  border:1.5px solid var(--brand-100);
+  border-radius:14px;
+  padding:16px;
+}
+.transfer-section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:12px;
+}
+.transfer-section-title{
+  font-size:14px;font-weight:700;color:var(--gray-800);
+  display:flex;align-items:center;gap:7px;
+}
+.new-badge{
+  background:var(--brand);color:#fff;
+  font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.transfer-toggle-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:12px;
+}
+.toggle-label{font-size:13px;color:var(--gray-700);font-weight:500;}
+/* Toggle switch */
+.toggle-switch{position:relative;display:inline-block;width:42px;height:24px;}
+.toggle-switch input{opacity:0;width:0;height:0;}
+.toggle-slider{
+  position:absolute;inset:0;border-radius:99px;
+  background:var(--gray-300);cursor:pointer;transition:.2s;
+}
+.toggle-slider::before{
+  content:'';position:absolute;height:18px;width:18px;
+  left:3px;bottom:3px;background:#fff;border-radius:50%;
+  transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+.toggle-switch input:checked + .toggle-slider{background:var(--brand);}
+.toggle-switch input:checked + .toggle-slider::before{transform:translateX(18px);}
+
+/* Transfer type pills */
+.transfer-type-row{
+  display:flex;gap:8px;margin-bottom:12px;
+}
+.transfer-type-pill{
+  flex:1;padding:8px 10px;border-radius:10px;
+  border:2px solid var(--gray-200);background:#fff;
+  font-size:12px;font-weight:600;color:var(--gray-600);
+  cursor:pointer;text-align:center;font-family:var(--font);
+  transition:all .15s;
+}
+.transfer-type-pill.active{
+  border-color:var(--brand);background:var(--brand-50);color:var(--brand);
+}
+.transfer-type-pill:hover:not(.active){border-color:var(--brand-100);}
+.transfer-pill-icon{font-size:16px;display:block;margin-bottom:2px;}
+
+/* Airport/route row */
+.transfer-route-row{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:8px;margin-bottom:12px;
+}
+.transfer-select{
+  background:#fff;border:1.5px solid var(--gray-200);border-radius:9px;
+  padding:9px 10px;font-size:12px;font-weight:600;color:var(--gray-700);
+  font-family:var(--font);cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23718096' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;
+  padding-right:28px;
+}
+.transfer-select:focus{outline:none;border-color:var(--brand);}
+.transfer-arrow{font-size:16px;color:var(--gray-400);}
+
+/* Price row */
+.transfer-price-row{
+  background:#fff;border-radius:10px;border:1px solid var(--gray-200);
+  padding:10px 14px;display:flex;align-items:center;justify-content:space-between;
+}
+.transfer-price-info{}
+.transfer-price-title{font-size:12px;font-weight:600;color:var(--gray-700);}
+.transfer-price-sub{font-size:11px;color:var(--gray-400);margin-top:1px;}
+.transfer-price-val{font-size:16px;font-weight:700;color:var(--brand);}
+
+/* Divider */
+.transfer-divider{
+  height:1px;background:var(--brand-100);margin:12px 0;
+}
+
+/* Add transfer to booking CTA */
+.transfer-add-row{display:flex;gap:8px;margin-top:12px;}
+.btn-add-transfer{
+  flex:1;background:var(--brand);color:#fff;border:none;border-radius:10px;
+  padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;
+  font-family:var(--font);transition:background .15s;display:flex;
+  align-items:center;justify-content:center;gap:6px;
+}
+.btn-add-transfer:hover{background:var(--brand-dark);}
+.btn-skip-transfer{
+  background:#fff;color:var(--gray-600);border:1.5px solid var(--gray-200);
+  border-radius:10px;padding:11px 14px;font-size:12px;font-weight:600;
+  cursor:pointer;font-family:var(--font);transition:all .15s;
+}
+.btn-skip-transfer:hover{border-color:var(--gray-300);color:var(--gray-700);}
+
+/* Info note */
+.transfer-note{
+  margin-top:10px;padding:8px 12px;background:rgba(11,105,255,.06);
+  border-radius:8px;border-left:3px solid var(--brand);
+  font-size:11px;color:var(--gray-600);line-height:1.6;
+}
+
+/* ─── PROTOTYPE BANNER ─── */
+.proto-banner{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:var(--gray-900);border-top:1px solid rgba(255,255,255,.08);
+  padding:8px 20px;display:flex;align-items:center;gap:12px;
+}
+.proto-badge{
+  background:rgba(11,105,255,.3);color:#7bb3ff;
+  border:1px solid rgba(11,105,255,.4);
+  font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.04em;
+}
+.proto-text{font-size:12px;color:rgba(255,255,255,.5);}
+.proto-text strong{color:rgba(255,255,255,.8);}
+.proto-spacer{flex:1;}
+.proto-link{
+  font-size:11px;font-weight:600;color:#7bb3ff;text-decoration:none;
+  padding:4px 10px;border-radius:6px;border:1px solid rgba(11,105,255,.3);
+}
+</style>
+</head>
+<body>
+
+<!-- ─── SITE HEADER ─── -->
+<header class="site-header">
+  <a class="hd-logo" href="#">
+    <img class="hd-logo-img" src="https://mytour.am/assets/logo-BxjnElYh.svg" alt="MyTour"
+         onerror="this.style.display='none';document.getElementById('logo-fb').style.display='flex'"/>
+    <span id="logo-fb" style="display:none;align-items:center;gap:6px;">
+      <span style="width:30px;height:30px;border-radius:50%;background:linear-gradient(178deg,#017bfe,#00cfff);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;">M</span>
+      <span style="font-size:13px;font-weight:900;color:#1a202c;letter-spacing:.08em;text-transform:uppercase;">MYTOUR</span>
+    </span>
+  </a>
+  <div class="hd-spacer"></div>
+  <div class="hd-right">
+    <span class="hd-flag">🇦🇲</span>
+    <span class="hd-menu">☰</span>
+    <div class="hd-avatar">GG</div>
+  </div>
+</header>
+
+<!-- ─── MAIN PAGE (dimmed background) ─── -->
+<div class="page" id="bg-page">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="#">Hotels</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="#">Cyprus</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="#">Ayia Napa</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>Limanaki Beach Hotel</span>
+  </div>
+
+  <!-- Hotel header -->
+  <div class="hotel-header">
+    <div class="hotel-photos">
+      <div class="photo-main">
+        <img src="https://dinnotravel.blob.core.windows.net/limanaki-beach-hotel-ayia-napa-images/limanaki-beach-hotel_7628.jpg"
+             alt="Limanaki Beach Hotel"
+             onerror="this.style.background='linear-gradient(135deg,#89f7fe,#66a6ff)';this.style.display='block';"/>
+        <div class="photo-count-btn">📷 1 / 47</div>
+      </div>
+      <div class="photo-sm">
+        <img src="https://dinnotravel.blob.core.windows.net/limanaki-beach-hotel-ayia-napa-images/limanaki-beach-hotel_5646.jpg"
+             alt="Room" onerror="this.parentElement.style.background='linear-gradient(135deg,#a1c4fd,#c2e9fb)'"/>
+      </div>
+      <div class="photo-sm">
+        <img src="https://dinnotravel.blob.core.windows.net/limanaki-beach-hotel-ayia-napa-images/limanaki-beach-hotel_5640.jpg"
+             alt="Pool" onerror="this.parentElement.style.background='linear-gradient(135deg,#f093fb,#f5576c)'"/>
+      </div>
+      <div class="photo-sm">
+        <img src="https://dinnotravel.blob.core.windows.net/limanaki-beach-hotel-ayia-napa-images/limanaki-beach-hotel_7632.jpg"
+             alt="View" onerror="this.parentElement.style.background='linear-gradient(135deg,#4facfe,#00f2fe)'"/>
+      </div>
+      <div class="photo-sm">
+        <img src="https://dinnotravel.blob.core.windows.net/limanaki-beach-hotel-ayia-napa-images/limanaki-beach-hotel_5648.jpg"
+             alt="Beach" onerror="this.parentElement.style.background='linear-gradient(135deg,#43e97b,#38f9d7)'"/>
+      </div>
+    </div>
+
+    <div class="hotel-info-row">
+      <div class="hotel-info-left">
+        <span class="star-badge">★ 4</span>
+        <div class="hotel-name">Limanaki Beach Hotel</div>
+        <div class="hotel-loc">📍 Ayia Napa, Cyprus</div>
+        <div class="hotel-meta">
+          <span class="meta-pill">📅 Jul 05 – Jul 08, 2026</span>
+          <span class="meta-pill">🍽 Half Board</span>
+          <span class="meta-pill">👤 2 adults</span>
+          <span class="meta-pill">🏖 Beachfront</span>
+        </div>
+      </div>
+      <div class="hotel-info-right">
+        <div class="price-from">From</div>
+        <div class="price-main">194,184 ֏</div>
+        <div class="price-sub">≈ € 432 · 3 nights</div>
+        <button class="btn-select active" onclick="openDrawer()">Select room →</button>
+      </div>
+    </div>
+
+    <div class="hotel-tabs">
+      <div class="tab-item active">Overview</div>
+      <div class="tab-item">Rooms</div>
+      <div class="tab-item">Facilities</div>
+      <div class="tab-item">Location</div>
+      <div class="tab-item">Reviews</div>
+    </div>
+  </div>
+
+  <!-- About (blurred background content) -->
+  <div class="about-section">
+    <div class="about-title">About this hotel</div>
+    <div class="about-text">
+      Limanaki Beach Hotel is a stunning 4-star beachfront resort nestled along the turquoise coast of Ayia Napa.
+      Guests enjoy direct beach access, a sprawling pool terrace, and panoramic views of the Mediterranean Sea.
+      The hotel features multiple dining options including a main restaurant, pool bar, and beach café.
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity-item">🏊 Swimming pool</div>
+      <div class="amenity-item">🏖 Private beach</div>
+      <div class="amenity-item">📶 Free WiFi</div>
+      <div class="amenity-item">🍽 Restaurant</div>
+      <div class="amenity-item">🏋️ Fitness center</div>
+      <div class="amenity-item">🅿️ Free parking</div>
+      <div class="amenity-item">💆 Spa &amp; wellness</div>
+      <div class="amenity-item">🌊 Sea view rooms</div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+
+<!-- ═══════════════════════════════════════
+     RIGHT-SIDE DRAWER OVERLAY
+═══════════════════════════════════════ -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="handleOverlayClick(event)">
+  <div class="drawer-panel" onclick="event.stopPropagation()">
+
+    <!-- Drawer header -->
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title">Room &amp; Meal Selection</div>
+        <div class="drawer-hotel-sub">Limanaki Beach Hotel · Ayia Napa</div>
+      </div>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+
+    <!-- Booking details bar -->
+    <div class="drawer-booking-bar">
+      <div class="booking-detail">
+        <span class="booking-detail-lbl">Check-in</span>
+        <span class="booking-detail-val">Jul 05, 2026</span>
+      </div>
+      <div class="booking-detail-sep"></div>
+      <div class="booking-detail">
+        <span class="booking-detail-lbl">Check-out</span>
+        <span class="booking-detail-val">Jul 08, 2026</span>
+      </div>
+      <div class="booking-detail-sep"></div>
+      <div class="booking-detail">
+        <span class="booking-detail-lbl">Duration</span>
+        <span class="booking-detail-val">3 nights</span>
+      </div>
+      <div class="booking-detail-sep"></div>
+      <div class="booking-detail">
+        <span class="booking-detail-lbl">Guests</span>
+        <span class="booking-detail-val">2 adults</span>
+      </div>
+    </div>
+
+    <!-- Pill tabs -->
+    <div class="drawer-tabs">
+      <div class="pill-tabs">
+        <button class="pill-tab active" onclick="selectTab(this,'hb')">🍳 Half Board</button>
+        <button class="pill-tab" onclick="selectTab(this,'fb')">🍽 Full Board</button>
+        <button class="pill-tab" onclick="selectTab(this,'ai')">🌟 All Inclusive</button>
+      </div>
+    </div>
+
+    <!-- Scrollable body -->
+    <div class="drawer-body">
+
+      <!-- Room group 1 -->
+      <div class="room-group">
+        <div class="room-group-title">Standard Sea View Room</div>
+
+        <div class="room-card">
+          <div class="room-card-top">
+            <div class="room-img-strip">
+              <img src="https://dinnotravel.blob.core.windows.net/limanaki-beach-hotel-ayia-napa-images/limanaki-beach-hotel_5646.jpg"
+                   alt="Room" onerror="this.style.background='#edf2f7'"/>
+              <img src="https://dinnotravel.blob.core.windows.net/limanaki-beach-hotel-ayia-napa-images/limanaki-beach-hotel_7628.jpg"
+                   alt="View" onerror="this.style.background='#e2e8f0'"/>
+              <img src="https://dinnotravel.blob.core.windows.net/limanaki-beach-hotel-ayia-napa-images/limanaki-beach-hotel_5640.jpg"
+                   alt="Balcony" onerror="this.style.background='#cbd5e0'"/>
+            </div>
+            <div class="room-card-provider">
+              <div class="provider-logo">A</div>
+              <span class="provider-name">Armadventures</span>
+              <span class="provider-tag">✓ Verified</span>
+            </div>
+            <div class="room-card-features">
+              <span class="room-feat">🌊 Sea view</span>
+              <span class="room-feat">🛏 Double bed</span>
+              <span class="room-feat">📶 WiFi</span>
+              <span class="room-feat">❄️ AC</span>
+              <span class="room-feat">🚿 Shower</span>
+            </div>
+          </div>
+          <div class="room-card-footer">
+            <div class="room-price-block">
+              <div class="room-price">194,184 ֏</div>
+              <div class="room-price-eur">≈ € 432 · 3 nights</div>
+              <div class="room-pay-note">💳 Book without payment</div>
+            </div>
+            <button class="btn-book-room" onclick="selectRoom(this)">Book</button>
+          </div>
+        </div>
+
+        <div class="room-card">
+          <div class="room-card-top">
+            <div class="room-card-provider">
+              <div class="provider-logo" style="background:linear-gradient(135deg,#f093fb,#f5576c)">T</div>
+              <span class="provider-name">TourEast</span>
+            </div>
+            <div class="room-card-features">
+              <span class="room-feat">🌊 Sea view</span>
+              <span class="room-feat">🛏 Double bed</span>
+              <span class="room-feat">📶 WiFi</span>
+              <span class="room-feat">❄️ AC</span>
+            </div>
+          </div>
+          <div class="room-card-footer">
+            <div class="room-price-block">
+              <div class="room-price">188,900 ֏</div>
+              <div class="room-price-eur">≈ € 420 · 3 nights</div>
+              <div class="room-pay-note">💳 Book without payment</div>
+            </div>
+            <button class="btn-book-room" onclick="selectRoom(this)">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="more-rooms-row">
+        <button class="more-rooms-btn">+ Show 3 more options for this room</button>
+      </div>
+
+      <!-- Room group 2 -->
+      <div class="room-group" style="padding-top:8px;">
+        <div class="room-card-top" style="background:var(--gray-50);border-radius:10px;margin-bottom:8px;padding:10px 14px;">
+          <div style="font-size:13px;font-weight:700;color:var(--gray-700);margin-bottom:4px;">🛏 Superior Room with Balcony</div>
+          <div style="font-size:11px;color:var(--gray-500);">Larger room with private balcony · 28m²</div>
+        </div>
+        <div class="room-card">
+          <div class="room-card-top">
+            <div class="room-card-provider">
+              <div class="provider-logo">A</div>
+              <span class="provider-name">Armadventures</span>
+              <span class="provider-tag">✓ Verified</span>
+            </div>
+            <div class="room-card-features">
+              <span class="room-feat">🏖 Sea view</span>
+              <span class="room-feat">🛋 Balcony</span>
+              <span class="room-feat">🛏 King bed</span>
+              <span class="room-feat">📶 WiFi</span>
+              <span class="room-feat">☕ Minibar</span>
+            </div>
+          </div>
+          <div class="room-card-footer">
+            <div class="room-price-block">
+              <div class="room-price">224,640 ֏</div>
+              <div class="room-price-eur">≈ € 499 · 3 nights</div>
+              <div class="room-pay-note">💳 Book without payment</div>
+            </div>
+            <button class="btn-book-room" onclick="selectRoom(this)">Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── TRANSFER NEW FEATURE ─── -->
+      <div class="transfer-section">
+        <div class="transfer-section-header">
+          <div class="transfer-section-title">
+            🚐 Add Transfer
+            <span class="new-badge">NEW</span>
+          </div>
+        </div>
+
+        <div class="transfer-toggle-row">
+          <div class="toggle-label">Include airport transfer with this booking</div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="transfer-toggle" checked onchange="toggleTransferDetail()"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div id="transfer-detail">
+          <!-- Transfer type pills -->
+          <div class="transfer-type-row">
+            <button class="transfer-type-pill active" onclick="selectTransferType(this)">
+              <span class="transfer-pill-icon">🚐</span>
+              Shared
+            </button>
+            <button class="transfer-type-pill" onclick="selectTransferType(this)">
+              <span class="transfer-pill-icon">🚗</span>
+              Private
+            </button>
+            <button class="transfer-type-pill" onclick="selectTransferType(this)">
+              <span class="transfer-pill-icon">🚌</span>
+              Group bus
+            </button>
+          </div>
+
+          <!-- Route -->
+          <div class="transfer-route-row">
+            <select class="transfer-select">
+              <option>✈️ Larnaca Airport (LCA)</option>
+              <option>✈️ Paphos Airport (PFO)</option>
+            </select>
+            <span class="transfer-arrow">⇄</span>
+            <select class="transfer-select">
+              <option>🏨 Limanaki Beach Hotel</option>
+              <option>📍 Ayia Napa Center</option>
+            </select>
+          </div>
+
+          <div class="transfer-divider"></div>
+
+          <!-- Price -->
+          <div class="transfer-price-row">
+            <div class="transfer-price-info">
+              <div class="transfer-price-title">Shared transfer · 2 passengers</div>
+              <div class="transfer-price-sub">LCA Airport → Limanaki Beach Hotel · ~50 min</div>
+            </div>
+            <div class="transfer-price-val">13,500 ֏</div>
+          </div>
+
+          <div class="transfer-note">
+            ℹ️ Transfer is confirmed with your booking. Driver will meet you at arrivals with a name sign.
+            Free cancellation up to 24 hours before pickup.
+          </div>
+
+          <div class="transfer-add-row">
+            <button class="btn-add-transfer" onclick="addTransfer()">
+              ✓ Add transfer to booking
+            </button>
+            <button class="btn-skip-transfer" onclick="skipTransfer()">Skip</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /drawer-body -->
+  </div><!-- /drawer-panel -->
+</div><!-- /drawer-overlay -->
+
+
+<!-- ─── PROTOTYPE BANNER ─── -->
+<div class="proto-banner">
+  <span class="proto-badge">PROTOTYPE</span>
+  <span class="proto-text"><strong>Transfer Feature</strong> — Right-side drawer with room selection + transfer add-on</span>
+  <div class="proto-spacer"></div>
+  <a class="proto-link" href="mytour-q2-roadmap.html">← Roadmap</a>
+</div>
+
+
+<script>
+// Open/close drawer
+function openDrawer(){
+  document.getElementById('drawer-overlay').style.display='flex';
+}
+function closeDrawer(){
+  document.getElementById('drawer-overlay').style.display='none';
+}
+function handleOverlayClick(e){
+  if(e.target === document.getElementById('drawer-overlay')) closeDrawer();
+}
+
+// Pill tab selection
+function selectTab(el, type){
+  document.querySelectorAll('.pill-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Room selection
+function selectRoom(btn){
+  const prevSelected = document.querySelector('.btn-book-room.selected');
+  if(prevSelected && prevSelected !== btn){
+    prevSelected.classList.remove('selected');
+    prevSelected.textContent = 'Book';
+    prevSelected.style.background = '';
+  }
+  btn.classList.add('selected');
+  btn.textContent = '✓ Selected';
+  btn.style.background = 'var(--green-700)';
+  // Scroll to transfer section
+  setTimeout(()=>{
+    document.querySelector('.transfer-section').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }, 300);
+}
+
+// Toggle transfer section
+function toggleTransferDetail(){
+  const checked = document.getElementById('transfer-toggle').checked;
+  document.getElementById('transfer-detail').style.display = checked ? 'block' : 'none';
+}
+
+// Transfer type pill selection
+function selectTransferType(el){
+  document.querySelectorAll('.transfer-type-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  // Update price based on type
+  const prices = {'🚐\nShared':'13,500 ֏','🚗\nPrivate':'27,000 ֏','🚌\nGroup bus':'8,200 ֏'};
+  const label = el.querySelector('.transfer-pill-icon').textContent + '\n' + el.textContent.trim().split('\n').pop().trim();
+  const priceEl = document.querySelector('.transfer-price-val');
+  if(el.textContent.includes('Private')){
+    priceEl.textContent = '27,000 ֏';
+    document.querySelector('.transfer-price-title').textContent = 'Private transfer · 2 passengers';
+  } else if(el.textContent.includes('Group')){
+    priceEl.textContent = '8,200 ֏';
+    document.querySelector('.transfer-price-title').textContent = 'Group bus transfer · per person';
+  } else {
+    priceEl.textContent = '13,500 ֏';
+    document.querySelector('.transfer-price-title').textContent = 'Shared transfer · 2 passengers';
+  }
+}
+
+// Add transfer
+function addTransfer(){
+  const btn = document.querySelector('.btn-add-transfer');
+  btn.textContent = '✓ Transfer added!';
+  btn.style.background = 'var(--green-700)';
+  setTimeout(()=>{
+    alert('Booking with transfer confirmed!\n\nRoom: Standard Sea View Room – Half Board\nTransfer: Shared · LCA → Limanaki Beach Hotel\n\nTotal: 207,684 ֏ (≈ €462)');
+    closeDrawer();
+  }, 800);
+}
+
+// Skip transfer
+function skipTransfer(){
+  document.getElementById('transfer-toggle').checked = false;
+  toggleTransferDetail();
+}
+</script>
+
+</body>
+</html>

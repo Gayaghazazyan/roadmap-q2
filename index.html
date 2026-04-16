@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MyTour · Q2 2026 Product Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --brand:#0b69ff; --brand-dark:#0050e5; --brand-darker:#0036cc;
+  --brand-50:#e7f0ff; --brand-100:#cee1ff; --brand-200:#9dc3ff;
+  --green-50:#e5f9f0; --green-500:#05ca6c; --green-600:#00ae4e; --green-700:#009435;
+  --orange-50:#fff4e9; --orange-500:#ff8f27; --orange-700:#cc5c00;
+  --red-50:#ffe9ed; --red-500:#ff254c; --red-700:#b20000;
+  --purple-50:#faf5ff; --purple-500:#805ad5; --purple-700:#553c9a;
+  --gray-50:#f7fafc; --gray-100:#edf2f7; --gray-200:#e2e8f0;
+  --gray-300:#cbd5e0; --gray-400:#a0aec0; --gray-500:#718096;
+  --gray-600:#4a5568; --gray-700:#2d3748; --gray-800:#1a202c; --gray-900:#171923;
+  --sh-sm:0 1px 2px 0 rgba(0,0,0,.05);
+  --sh-base:0 1px 2px 0 rgba(0,0,0,.06),0 1px 3px 0 rgba(0,0,0,.1);
+  --sh-md:0 2px 4px -1px rgba(0,0,0,.06),0 4px 6px -1px rgba(0,0,0,.1);
+  --sh-lg:0 4px 6px -2px rgba(0,0,0,.05),0 10px 15px -3px rgba(0,0,0,.1);
+  --font:'Noto Sans Armenian','Inter',sans-serif;
+  --grad-hotel:linear-gradient(178deg,#8408ff 0%,#93c5ff 100%);
+  --grad-pkg:linear-gradient(178deg,#017bfe 0%,#00cfff 100%);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height:100vh;}
+
+/* ── TOP NAV ── */
+.top-nav {
+  position:sticky;top:0;z-index:100;
+  background:var(--gray-900);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  height:56px;display:flex;align-items:center;padding:0 32px;gap:0;
+  box-shadow:0 2px 12px rgba(0,0,0,.3);
+}
+.nav-logo { display:flex;align-items:center;margin-right:32px; }
+.nav-badge {
+  background:rgba(11,105,255,.3);color:#7bb3ff;border:1px solid rgba(11,105,255,.4);
+  font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;
+  margin-left:12px;letter-spacing:.04em;
+}
+.nav-links { display:flex;gap:4px;flex:1; }
+.nav-link {
+  padding:6px 14px;border-radius:6px;font-size:13px;font-weight:500;
+  color:rgba(255,255,255,.6);cursor:pointer;transition:all .15s;
+  text-decoration:none;white-space:nowrap;
+}
+.nav-link:hover { background:rgba(255,255,255,.08);color:#fff; }
+.nav-link.active { background:rgba(11,105,255,.25);color:#7bb3ff; }
+.nav-link .dot { display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle; }
+.nav-right { display:flex;align-items:center;gap:8px; }
+.nav-date { font-size:12px;color:rgba(255,255,255,.4); }
+
+/* ── PAGE LAYOUT ── */
+.page { max-width:1100px;margin:0 auto;padding:40px 24px 80px; }
+
+/* ── SECTION HEADERS ── */
+.section-eyebrow {
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gray-500);margin-bottom:8px;
+}
+.section-title {
+  font-size:28px;font-weight:700;color:var(--gray-800);margin-bottom:4px;
+}
+.section-sub {
+  font-size:14px;color:var(--gray-500);margin-bottom:28px;line-height:1.5;
+}
+.section-divider {
+  height:1px;background:var(--gray-200);margin:48px 0;
+}
+
+/* ── METRIC CARDS ── */
+.metric-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px; }
+.metric-card {
+  background:#fff;border:1px solid var(--gray-200);border-radius:12px;
+  padding:18px 20px;box-shadow:var(--sh-sm);
+}
+.metric-card.warn { background:#fffbeb;border-color:#fcd34d; }
+.metric-card.danger { background:var(--red-50);border-color:#ff7c94; }
+.metric-card.success { background:var(--green-50);border-color:var(--green-500); }
+.metric-card.brand { background:var(--brand-50);border-color:var(--brand-200); }
+.metric-lbl { font-size:11px;color:var(--gray-500);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px; }
+.metric-val { font-size:24px;font-weight:700;color:var(--gray-800);margin-bottom:4px; }
+.metric-note { font-size:12px;color:var(--red-700);font-weight:500; }
+.metric-note.ok { color:var(--green-700); }
+.metric-note.muted { color:var(--gray-500); }
+
+/* ── TABLES ── */
+.data-table { width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;box-shadow:var(--sh-sm);margin-bottom:16px; }
+.data-table th {
+  background:var(--gray-800);color:var(--gray-300);
+  font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  padding:10px 14px;text-align:left;
+}
+.data-table th.new { color:#f1efe8; }
+.data-table td { padding:10px 14px;font-size:13px;border-bottom:1px solid var(--gray-100);background:#fff; }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:nth-child(odd) td { background:var(--gray-50); }
+.data-table .val-new { font-size:15px;font-weight:700;color:var(--gray-800); }
+.data-table .val-old { font-size:12px;color:var(--gray-400); }
+.data-table .lbl { font-weight:600;color:var(--gray-700); }
+
+.agent-table { width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;box-shadow:var(--sh-sm); }
+.agent-table th { background:#1D9E75;color:#e1f5ee;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:10px 14px;text-align:left; }
+.agent-table td { padding:12px 14px;font-size:13px;border-bottom:1px solid var(--gray-100);background:#fff; }
+.agent-table tr:last-child td { border-bottom:none; }
+.agent-table tr:nth-child(odd) td { background:var(--gray-50); }
+.agent-table .bold { font-size:15px;font-weight:700;color:var(--gray-800); }
+.agent-table .green-bold { font-size:15px;font-weight:700;color:#085041; }
+.total-row-table { background:var(--brand-50)!important;border:1px solid var(--brand-200); border-radius:10px;padding:16px 20px; margin-top:12px; }
+
+/* ── PILLAR HEADER BANDS ── */
+.pillar-band {
+  border-radius:10px;padding:18px 24px;margin-bottom:24px;
+  display:flex;align-items:center;gap:16px;
+}
+.pillar-band.p1 { background:var(--gray-800); }
+.pillar-band.p2 { background:#2C2C2A; }
+.pillar-band.p3 { background:#2C2C2A; }
+.pillar-band.p4 { background:#2C2C2A; }
+.pillar-num { font-size:11px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.5);text-transform:uppercase; }
+.pillar-name { font-size:22px;font-weight:700;color:#fff; }
+
+/* ── SECTION BANDS (within pillars) ── */
+.section-band {
+  border-radius:8px;padding:9px 16px;margin-bottom:14px;margin-top:24px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-band.main { background:var(--brand); }
+.section-band.supp { background:var(--gray-600); }
+.section-band.opt  { background:var(--gray-500); }
+.section-band.ai   { background:#0F6E56; }
+.section-band.transfer { background:#185FA5; }
+.section-band.sales-lead { background:#e97b16; }
+.section-band.sales-perf { background:#c24016; }
+.section-band.social-content { background:#b83280; }
+.section-band.social-engage { background:#553c9a; }
+.section-band.mkt-ads { background:#1D9E75; }
+.section-band.mkt-campaign { background:#2563eb; }
+.section-band.mkt-channels { background:#0f766e; }
+.section-band.mkt-ameria { background:#7c3aed; }
+.section-band-title { font-size:13px;font-weight:700;color:#fff; }
+.section-band-sub { font-size:11px;color:rgba(255,255,255,.7); }
+
+/* ── ITEM CARDS ── */
+.items-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px; }
+.items-grid.single { grid-template-columns:1fr; }
+.item-card {
+  background:#fff;border:1px solid var(--gray-200);border-radius:10px;
+  padding:14px 16px;box-shadow:var(--sh-sm);
+  display:flex;flex-direction:column;gap:8px;
+  transition:box-shadow .15s,border-color .15s;
+}
+.item-card:hover { box-shadow:var(--sh-md);border-color:var(--brand-200); }
+.item-card.has-mockup { border-left:3px solid var(--brand); }
+.item-card.has-scope { border-left:3px solid var(--green-500); }
+.item-card.has-mockup.has-scope { border-left:4px solid; border-image:linear-gradient(to bottom, var(--brand) 50%, var(--green-500) 50%) 1; }
+.item-name { font-size:14px;font-weight:700;color:var(--gray-800);line-height:1.35; }
+.item-sub { font-size:12px;color:var(--gray-500);line-height:1.4; }
+.item-tags { display:flex;flex-wrap:wrap;gap:5px;margin-top:2px; }
+.tag {
+  display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;
+  font-size:10px;font-weight:600;letter-spacing:.02em;
+}
+.tag.front { background:var(--brand-50);color:var(--brand-dark);border:1px solid var(--brand-200); }
+.tag.back  { background:var(--green-50);color:var(--green-700);border:1px solid var(--green-500); }
+.tag.ios   { background:var(--orange-50);color:var(--orange-700);border:1px solid #ffc793; }
+.tag.and   { background:var(--orange-50);color:var(--orange-700);border:1px solid #ffc793; }
+.tag.vibe  { background:var(--purple-50);color:var(--purple-700);border:1px solid #d6bcfa; }
+.tag.web   { background:var(--gray-100);color:var(--gray-600);border:1px solid var(--gray-300); }
+.item-actions { display:flex;gap:8px;margin-top:4px; }
+.btn-mockup {
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--brand);color:#fff;border:none;
+  border-radius:6px;padding:5px 12px;font-size:11px;font-weight:700;
+  cursor:pointer;font-family:var(--font);text-decoration:none;
+  transition:background .15s;
+}
+.btn-mockup:hover { background:var(--brand-dark); }
+.btn-scope {
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--green-50);color:var(--green-700);
+  border:1px solid var(--green-500);
+  border-radius:6px;padding:5px 12px;font-size:11px;font-weight:700;
+  cursor:pointer;font-family:var(--font);
+  transition:all .15s;
+}
+.btn-scope:hover { background:var(--green-500);color:#fff; }
+.item-card.done { border-left:4px solid var(--green-500);opacity:.85; }
+
+/* ── SCOPE PANELS (expandable) ── */
+.scope-panel {
+  display:none;background:var(--gray-50);border:1px solid var(--gray-200);
+  border-radius:10px;padding:20px;margin-top:8px;
+  grid-column:1/-1;
+}
+.scope-panel.open { display:block; }
+.scope-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px; }
+.scope-box { background:#fff;border:1px solid var(--gray-200);border-radius:8px;overflow:hidden; }
+.scope-box-head { padding:10px 14px;font-size:12px;font-weight:700;color:#085041;background:#E1F5EE;border-bottom:1px solid var(--gray-200); }
+.scope-box-head.blue { color:#0C447C;background:#E6F1FB; }
+.scope-table { width:100%;border-collapse:collapse; }
+.scope-table td { padding:7px 14px;font-size:12px;border-bottom:1px solid var(--gray-100); }
+.scope-table td:first-child { color:var(--gray-500);font-weight:600;width:90px; }
+.scope-table td:last-child { color:var(--gray-700); }
+.scope-table tr:last-child td { border-bottom:none; }
+.scope-info { font-size:13px;color:var(--gray-600);line-height:1.6;margin-top:8px; }
+.scope-badge {
+  display:inline-block;background:#E6F1FB;color:#0C447C;border:1px solid #B5D4F4;
+  font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-top:12px;
+}
+.scope-removed {
+  background:var(--red-50);border:1px solid #ff7c94;border-radius:8px;
+  padding:10px 14px;font-size:12px;color:var(--red-700);margin-top:12px;
+  line-height:1.6;
+}
+
+/* ── WHAT WENT WRONG ── */
+.wwwrong {
+  background:#fcebeb;border:1px solid #f09595;border-radius:10px;
+  padding:16px 20px;
+}
+.wwwrong-title { font-size:12px;font-weight:700;color:#791f1f;margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase; }
+.wwwrong-item { font-size:13px;color:#a32d2d;padding:3px 0;display:flex;align-items:center;gap:8px; }
+.wwwrong-item::before { content:'·';font-size:20px;line-height:0; }
+
+/* ── TOTAL SUMMARY BAND ── */
+.q2-total {
+  background:var(--brand-50);border:1px solid var(--brand-200);
+  border-radius:12px;padding:20px 24px;margin-top:16px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.q2-total-item { text-align:center; }
+.q2-total-lbl { font-size:12px;color:#534AB7;font-weight:600;margin-bottom:4px; }
+.q2-total-val { font-size:20px;font-weight:700;color:#26215C; }
+
+/* ── CHANNEL CARDS ── */
+.channel-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px; }
+.channel-card {
+  background:#fff;border:1px solid var(--gray-200);border-radius:10px;
+  padding:14px 16px;box-shadow:var(--sh-sm);
+}
+.channel-card:hover { box-shadow:var(--sh-md);border-color:var(--brand-200); }
+.channel-card-header { display:flex;align-items:center;gap:10px;margin-bottom:8px; }
+.channel-icon { font-size:22px;flex-shrink:0; }
+.channel-name { font-size:14px;font-weight:700;color:var(--gray-800); }
+.channel-type {
+  margin-left:auto;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;
+  background:var(--brand-50);color:var(--brand-dark);border:1px solid var(--brand-200);
+  white-space:nowrap;
+}
+.channel-type.awareness { background:#fdf4ff;color:#6b21a8;border-color:#e9d5ff; }
+.channel-type.brand { background:#fef3c7;color:#92400e;border-color:#fde68a; }
+.channel-bullets { list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px; }
+.channel-bullets li {
+  font-size:12px;color:var(--gray-600);line-height:1.45;
+  padding-left:14px;position:relative;
+}
+.channel-bullets li::before { content:'›';position:absolute;left:0;color:var(--brand);font-weight:700; }
+
+/* ── CAMPAIGN CARDS ── */
+.campaign-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px; }
+.campaign-card {
+  background:#fff;border:1px solid var(--gray-200);border-radius:10px;
+  padding:14px 16px;box-shadow:var(--sh-sm);
+  display:flex;flex-direction:column;gap:6px;
+}
+.campaign-card:hover { box-shadow:var(--sh-md);border-color:#0f766e44; }
+.campaign-flag { font-size:18px; }
+.campaign-name { font-size:13px;font-weight:700;color:var(--gray-800);line-height:1.3; }
+.campaign-detail { font-size:11px;color:var(--gray-500);line-height:1.5; }
+.campaign-ongoing {
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;
+  background:var(--green-50);color:var(--green-700);border:1px solid var(--green-500);
+  width:fit-content;
+}
+
+/* ── AMERIABANK SECTION ── */
+.ameria-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px; }
+.ameria-card {
+  background:#fff;border:1px solid var(--gray-200);border-radius:10px;
+  padding:14px 16px;box-shadow:var(--sh-sm);
+}
+.ameria-card.full { grid-column:1/-1; }
+.ameria-card-title {
+  font-size:13px;font-weight:700;color:var(--gray-800);margin-bottom:10px;
+  display:flex;align-items:center;gap:7px;
+}
+.ameria-sub { font-size:11px;color:var(--gray-500);line-height:1.5;margin-bottom:6px; }
+
+/* Persona items */
+.persona-list { display:flex;flex-direction:column;gap:7px; }
+.persona-item {
+  display:flex;align-items:flex-start;gap:8px;
+  padding:8px 10px;border-radius:8px;
+  background:var(--gray-50);border:1px solid var(--gray-100);
+}
+.persona-dot { width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px; }
+.persona-dot.active { background:var(--brand); }
+.persona-dot.soon { background:var(--orange-500); }
+.persona-dot.pending { background:var(--gray-300); }
+.persona-text { font-size:12px;color:var(--gray-700);line-height:1.45; }
+.persona-text strong { color:var(--gray-800);font-weight:700; }
+.status-pill {
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px;
+  vertical-align:middle;margin-left:4px;
+}
+.status-pill.ongoing { background:var(--green-50);color:var(--green-700);border:1px solid var(--green-500); }
+.status-pill.process { background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe; }
+.status-pill.pending { background:var(--gray-100);color:var(--gray-600);border:1px solid var(--gray-300); }
+
+/* Ameriabank calendar timeline */
+.ameria-calendar { display:flex;flex-direction:column;gap:0; }
+.cal-item {
+  display:grid;grid-template-columns:90px 1fr;gap:12px;
+  padding:9px 0;border-bottom:1px solid var(--gray-100);align-items:center;
+}
+.cal-item:last-child { border-bottom:none; }
+.cal-date {
+  font-size:11px;font-weight:700;color:var(--brand);white-space:nowrap;
+  display:flex;align-items:center;gap:5px;
+}
+.cal-date.now { color:var(--green-700); }
+.cal-date.pending-date { color:var(--gray-400); }
+.cal-dot { width:7px;height:7px;border-radius:50%;flex-shrink:0; }
+.cal-dot.green { background:var(--green-500); }
+.cal-dot.blue { background:var(--brand); }
+.cal-dot.gray { background:var(--gray-300); }
+.cal-body {}
+.cal-event-name { font-size:12px;font-weight:700;color:var(--gray-800);margin-bottom:1px; }
+.cal-event-detail { font-size:11px;color:var(--gray-500); }
+
+/* ── SCROLL ANCHOR OFFSET ── */
+[id] { scroll-margin-top:72px; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px) {
+  .metric-grid { grid-template-columns:1fr 1fr; }
+  .items-grid { grid-template-columns:1fr; }
+  .scope-grid { grid-template-columns:1fr; }
+  .q2-total { grid-template-columns:1fr 1fr; }
+  .top-nav { padding:0 16px; }
+  .page { padding:24px 16px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOP NAV ══ -->
+<nav class="top-nav">
+  <div class="nav-logo">
+    <svg width="80" height="11" viewBox="0 0 298 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M80.1945 24.076C80.5363 24.8189 80.8543 25.5805 81.1676 26.3562C81.4762 25.557 81.8037 24.7859 82.1502 24.0337C82.4967 23.2815 82.8527 22.5528 83.2183 21.8475L93.4574 1.86164C93.6425 1.51843 93.8276 1.25045 94.0175 1.06239C94.2074 0.874333 94.4257 0.73329 94.6631 0.639261C94.9004 0.549933 95.171 0.502918 95.4701 0.502918C95.7691 0.502918 96.1251 0.502918 96.5239 0.502918H103.587V39.9952H95.4273V17.2683C95.4273 16.1635 95.4796 14.974 95.5887 13.6858L85.0221 34.0008C84.6946 34.6355 84.2531 35.1103 83.693 35.4394C83.1376 35.7685 82.5015 35.9284 81.7894 35.9284H80.5268C79.8147 35.9284 79.1786 35.7685 78.6232 35.4394C78.0631 35.115 77.6264 34.6402 77.2941 34.0008L66.6705 13.6623C66.7464 14.2923 66.7987 14.9223 66.8366 15.5476C66.8699 16.1729 66.8889 16.7465 66.8889 17.273V39.9999H58.7289V0.50762H65.7923C66.1958 0.50762 66.5471 0.50762 66.8461 0.50762C67.1452 0.50762 67.4205 0.554634 67.6531 0.643962C67.8857 0.73329 68.1041 0.874334 68.2987 1.06709C68.4886 1.25515 68.6784 1.52313 68.8588 1.86634L79.1312 21.9322C79.5062 22.6186 79.8574 23.3332 80.1945 24.076ZM130.047 24.9082V39.934H120.795V24.9082L106.331 0.413591H114.491C115.293 0.413591 115.934 0.596947 116.409 0.968363C116.883 1.33978 117.268 1.81463 117.562 2.3929L123.202 13.8927C123.657 14.8142 124.075 15.6651 124.46 16.4409C124.844 17.2213 125.181 17.9876 125.471 18.7446C125.746 17.9688 126.073 17.1931 126.458 16.4126C126.842 15.6322 127.251 14.7953 127.687 13.8927L133.275 2.3929C133.384 2.15783 133.536 1.92276 133.726 1.68769C133.915 1.45261 134.134 1.24105 134.385 1.04829C134.632 0.860229 134.912 0.705081 135.235 0.587545C135.558 0.470008 135.904 0.413591 136.289 0.413591H144.506L130.047 24.9082ZM179.068 5.76385H166.774V39.9858H160.394V5.76385H148.071V0.479411H179.068V5.76385ZM219.797 20.2678C219.797 23.1216 219.327 25.7544 218.392 28.1616C217.456 30.5687 216.137 32.6468 214.433 34.3816C212.729 36.1212 210.683 37.4846 208.295 38.4625C205.907 39.4404 203.254 39.934 200.339 39.934C197.439 39.934 194.795 39.4451 192.407 38.4625C190.019 37.4799 187.969 36.1212 186.26 34.3816C184.546 32.6421 183.222 30.5687 182.287 28.1616C181.347 25.7497 180.881 23.1216 180.881 20.2678C180.881 17.4141 181.347 14.7812 182.287 12.3741C183.222 9.96225 184.546 7.88421 186.26 6.13997C187.969 4.39102 190.019 3.0229 192.407 2.045C194.795 1.06709 197.439 0.57344 200.339 0.57344C203.258 0.57344 205.907 1.06239 208.295 2.045C210.683 3.0276 212.729 4.39102 214.433 6.13997C216.137 7.88891 217.456 9.96695 218.392 12.3741C219.332 14.7812 219.797 17.4141 219.797 20.2678ZM242.62 34.4098C244.134 34.4098 245.492 34.156 246.688 33.6482C247.884 33.1404 248.895 32.4352 249.726 31.5325C250.557 30.6299 251.193 29.5391 251.63 28.265C252.066 26.9909 252.285 25.5758 252.285 24.0196V0.479411H258.664V24.0196C258.664 26.3139 258.294 28.439 257.558 30.3948C256.818 32.3459 255.755 34.0337 254.369 35.4536C252.982 36.8734 251.297 37.9829 249.313 38.7869C247.329 39.5908 245.103 39.9952 242.615 39.9952C240.133 39.9952 237.901 39.5908 235.922 38.7869C233.938 37.9829 232.257 36.8687 230.867 35.4536C229.48 34.0337 228.417 32.3459 227.677 30.3948C226.936 28.439 226.566 26.3186 226.566 24.0196V0.479411H232.974V23.9961C232.974 25.5476 233.193 26.9674 233.629 28.2415C234.071 29.5156 234.697 30.6064 235.518 31.5231C236.34 32.4399 237.351 33.1451 238.547 33.6529C239.753 34.156 241.106 34.4098 242.62 34.4098ZM297.931 39.9811H292.14C290.996 39.9811 290.16 39.5438 289.643 38.6646L280.334 25.3595C280.021 24.9035 279.679 24.5744 279.309 24.3722C278.943 24.1701 278.388 24.0713 277.647 24.0713H274.049V39.9811H267.565V0.479411H279.309C281.934 0.479411 284.189 0.742693 286.083 1.27396C287.977 1.80522 289.529 2.56216 290.749 3.53536C291.969 4.51326 292.871 5.68863 293.45 7.06145C294.034 8.42958 294.323 9.95755 294.323 11.6407C294.323 13.0088 294.119 14.2923 293.701 15.4818C293.289 16.6712 292.686 17.7479 291.898 18.7211C291.11 19.6896 290.146 20.5311 289.002 21.2457C287.858 21.9604 286.557 22.5151 285.095 22.9195C285.888 23.3943 286.572 24.0666 287.146 24.9223L297.931 39.9811ZM279.152 19.4075C280.628 19.4075 281.92 19.2288 283.03 18.8715C284.141 18.5142 285.057 18.0158 285.798 17.3764C286.534 16.7323 287.089 15.9707 287.459 15.0821C287.83 14.1983 288.01 13.2157 288.01 12.1343C288.01 9.97636 287.288 8.33085 285.85 7.19779C284.412 6.06474 282.233 5.49587 279.314 5.49587H274.054V19.4075H279.152ZM11.9432 8.53771C10.6663 7.226 8.459 4.90348 6.73113 2.96178C5.76275 1.86634 9.51282 0.216129 10.6853 0.742693C12.1996 1.415 15.7883 3.09342 18.0858 4.17006C18.7931 4.50386 19.3817 4.77654 19.7472 4.9458C21.8833 3.9773 23.5115 3.24387 23.9482 3.06991C24.328 2.84424 24.6697 3.38961 24.309 3.61528C23.6871 4.03371 22.8707 4.55087 21.945 5.13856C20.7488 5.89549 19.3674 6.77466 17.9481 7.72436C17.9481 7.72436 9.65998 12.8395 6.61245 14.7389C5.09818 15.6792 3.42252 19.4968 6.60296 21.8334C6.60296 21.8334 24.9688 31.4056 26.8438 32.1672C29.635 33.3097 31.7332 31.9228 32.5639 30.2961C32.8724 29.6849 32.9769 28.7916 32.9769 28.3685C32.9864 27.7573 32.0939 6.80757 32.0037 5.95191C31.6715 3.18275 28.6666 1.60776 26.2505 2.55275C25.8137 2.72671 25.4767 2.27067 25.8897 2.00738C26.0796 1.87574 26.4641 1.65007 26.7347 1.49493C26.8106 1.45261 26.8771 1.415 26.9245 1.38209C30.4373 -0.747669 32.9436 -0.0847636 34.306 1.11881C35.45 2.14373 35.7918 3.54476 36.1003 4.80005C36.1336 4.93639 36.1668 5.07273 36.2 5.20438C36.4801 6.31392 39.6558 22.8725 40.3583 28.8339C40.4722 29.793 40.496 31.1376 40.3963 32.1061C39.7697 38.4907 33.1193 40.108 28.1825 39.1959C25.0258 38.6364 8.9337 29.652 3.9874 26.1682C-0.598122 23.2627 -1.48105 16.6806 2.66301 13.211C3.24214 12.6938 3.9162 12.3506 4.59026 12.0074C5.59661 11.5043 8.59667 10.0845 11.9432 8.53771ZM14.1553 11.4902C14.1553 11.4902 16.0161 17.6632 17.5873 22.1531C18.1902 23.8457 21.57 21.0201 21.627 19.4592C21.7219 16.3891 21.7029 6.54429 21.7029 6.54429L14.1553 11.4902Z" fill="#0b69ff"/>
+    </svg>
+    <span class="nav-badge">Q2 2026</span>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link" href="#metrics"><span class="dot" style="background:#a0aec0;"></span>Metrics</a>
+    <a class="nav-link" href="#pillar1"><span class="dot" style="background:#0b69ff;"></span>Product</a>
+    <a class="nav-link" href="#pillar2"><span class="dot" style="background:#e97b16;"></span>Sales</a>
+    <a class="nav-link" href="#pillar3"><span class="dot" style="background:#b83280;"></span>Social</a>
+    <a class="nav-link" href="#pillar4"><span class="dot" style="background:#1D9E75;"></span>Marketing</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-date">April – June 2026</span>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ══ METRICS ══ -->
+  <section id="metrics">
+    <div class="section-eyebrow">Overview</div>
+    <div class="section-title">Q1 Results & Q2 Targets</div>
+    <div class="section-sub">Q1 was significantly impacted by the Iran/UAE crisis. Q2 targets have been recalculated to be realistic and achievable.</div>
+
+    <!-- Q1 Results -->
+    <div style="font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Q1 2026 Results</div>
+    <div class="metric-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+      <div class="metric-card danger">
+        <div class="metric-lbl">Actual Turnover</div>
+        <div class="metric-val">122.4M</div>
+        <div class="metric-note">plan: 212.0M AMD</div>
+      </div>
+      <div class="metric-card danger">
+        <div class="metric-lbl">Actual Fee</div>
+        <div class="metric-val">~6.1M</div>
+        <div class="metric-note">plan: 10.2M AMD</div>
+      </div>
+      <div class="metric-card danger">
+        <div class="metric-lbl">Packages Sold</div>
+        <div class="metric-val">~95 units</div>
+        <div class="metric-note">plan: 141 units</div>
+      </div>
+      <div class="wwwrong">
+        <div class="wwwrong-title">What went wrong</div>
+        <div class="wwwrong-item">Iran conflict → UAE crisis</div>
+        <div class="wwwrong-item">AMD 59.3M in cancellations</div>
+        <div class="wwwrong-item">Agent inconsistency</div>
+        <div class="wwwrong-item">No daily discipline / tracking</div>
+      </div>
+    </div>
+
+    <!-- Q2 Targets -->
+    <div style="font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Q2 2026 Targets · Recalculated</div>
+    <div class="metric-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;">
+      <div class="metric-card brand">
+        <div class="metric-lbl">Total Turnover</div>
+        <div class="metric-val" style="color:#26215C;">233.5M</div>
+        <div class="metric-note muted">old plan: 400.5M AMD</div>
+      </div>
+      <div class="metric-card brand">
+        <div class="metric-lbl">Total Fee</div>
+        <div class="metric-val" style="color:#26215C;">14.6M</div>
+        <div class="metric-note muted">old plan: 19.2M AMD</div>
+      </div>
+      <div class="metric-card brand">
+        <div class="metric-lbl">Total Packages</div>
+        <div class="metric-val" style="color:#26215C;">258 units</div>
+        <div class="metric-note muted">old plan: 267 units</div>
+      </div>
+    </div>
+
+    <!-- Monthly Breakdown Table -->
+    <div style="font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Monthly Breakdown</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Old Apr</th><th class="new">New Apr</th>
+          <th>Old May</th><th class="new">New May</th>
+          <th>Old Jun</th><th class="new">New Jun</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="lbl">Turnover (AMD)</td>
+          <td class="val-old">109.9M</td><td class="val-new">58.7M</td>
+          <td class="val-old">133.5M</td><td class="val-new">113.8M</td>
+          <td class="val-old">157.1M</td><td class="val-new">163.6M</td>
+        </tr>
+        <tr>
+          <td class="lbl">Fee (AMD)</td>
+          <td class="val-old">5.3M</td><td class="val-new">3.6M</td>
+          <td class="val-old">6.4M</td><td class="val-new">4.8M</td>
+          <td class="val-old">7.5M</td><td class="val-new">6.2M</td>
+        </tr>
+        <tr>
+          <td class="lbl">Packages (units)</td>
+          <td class="val-old">73</td><td class="val-new">48</td>
+          <td class="val-old">89</td><td class="val-new">91</td>
+          <td class="val-old">105</td><td class="val-new">119</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Agent Breakdown Table -->
+    <div style="font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:.08em;text-transform:uppercase;margin:24px 0 10px;">Sales Targets · 4 Agents · 5 Days/Week</div>
+    <table class="agent-table">
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th>Weekly team</th>
+          <th>Daily team</th>
+          <th>Daily / agent</th>
+          <th>Pkgs / agent / wk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>April</strong><br><span style="font-size:11px;color:var(--gray-400);">AMD · 4 wks</span></td>
+          <td class="bold">14.7M</td>
+          <td class="bold">2.9M</td>
+          <td class="green-bold">735K</td>
+          <td class="bold">3 pkgs</td>
+        </tr>
+        <tr>
+          <td><strong>May</strong><br><span style="font-size:11px;color:var(--gray-400);">AMD · 4 wks</span></td>
+          <td class="bold">28.5M</td>
+          <td class="bold">5.7M</td>
+          <td class="green-bold">1.4M</td>
+          <td class="bold">6 pkgs</td>
+        </tr>
+        <tr>
+          <td><strong>June</strong><br><span style="font-size:11px;color:var(--gray-400);">AMD · 4 wks</span></td>
+          <td class="bold">40.9M</td>
+          <td class="bold">8.2M</td>
+          <td class="green-bold">2.0M</td>
+          <td class="bold">7 pkgs</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Q2 Total -->
+    <div class="q2-total">
+      <div class="q2-total-item">
+        <div class="q2-total-lbl">Avg weekly</div>
+        <div class="q2-total-val">19.5M</div>
+      </div>
+      <div class="q2-total-item">
+        <div class="q2-total-lbl">Avg daily team</div>
+        <div class="q2-total-val">3.9M</div>
+      </div>
+      <div class="q2-total-item">
+        <div class="q2-total-lbl">Avg daily / agent</div>
+        <div class="q2-total-val">975K</div>
+      </div>
+      <div class="q2-total-item">
+        <div class="q2-total-lbl">Total packages</div>
+        <div class="q2-total-val">258 units</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--gray-400);margin-top:8px;">Daily targets assume 4 working agents · 5 days/week · ~4 weeks/month</div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══ PILLAR 01 · PRODUCT ══ -->
+  <section id="pillar1">
+    <div class="pillar-band p1">
+      <div>
+        <div class="pillar-num">Pillar 01</div>
+        <div class="pillar-name">Product Enhancement</div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div style="background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--gray-500);">
+      Dependencies:
+      <span class="tag front">front</span>
+      <span class="tag back">back</span>
+      <span class="tag ios">iOS</span>
+      <span class="tag and">Android</span>
+      <span class="tag vibe">vibe coding</span>
+      <span class="tag web">web</span>
+      <span style="margin-left:8px;display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:var(--brand);border-radius:2px;display:inline-block;"></span>has mockup</span>
+      <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:var(--green-500);border-radius:2px;display:inline-block;"></span>has scope</span>
+    </div>
+
+    <!-- MAIN -->
+    <div class="section-band main">
+      <span class="section-band-title">Main</span>
+      <span class="section-band-sub">· high impact · cross-functional · mockup + timeline + business impact</span>
+    </div>
+
+    <div class="items-grid single">
+      <div class="item-card done">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <div class="item-name" style="margin-bottom:0;">Integration with 3 new partners</div>
+          <span style="background:#e5f9f0;color:#009435;border:1px solid #05ca6c;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;white-space:nowrap;">✓ Done</span>
+        </div>
+        <div class="item-sub">Positive Day (Samo · Georgia + EU) · Blackstone (Samo · Spain) · Partner 3 TBD</div>
+        <div class="item-tags">
+          <span class="tag back">back</span><span class="tag front">front</span>
+          <span class="tag ios">iOS</span><span class="tag and">Android</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="items-grid">
+      <div class="item-card has-mockup">
+        <div class="item-name">Visa inquiry</div>
+        <div class="item-sub">Check visa requirements by destination + apply for support — standalone and in-booking</div>
+        <div class="item-tags">
+          <span class="tag vibe">vibe coding</span><span class="tag back">back</span>
+          <span class="tag front">front</span><span class="tag ios">iOS</span><span class="tag and">Android</span>
+        </div>
+        <div class="item-actions">
+          <a class="btn-mockup" href="mytour-visa-prototype-v2.html" target="_blank">🎨 Open mockup →</a>
+        </div>
+      </div>
+
+      <div class="item-card has-mockup has-scope" id="card-transfer">
+        <div class="item-name">Transfer inquiry</div>
+        <div class="item-sub">Toggle in room/meal modal · airport city dropdown · price line item</div>
+        <div class="item-tags">
+          <span class="tag back">back</span><span class="tag front">front</span>
+          <span class="tag ios">iOS</span><span class="tag and">Android</span>
+        </div>
+        <div class="item-actions">
+          <a class="btn-mockup" href="mytour-transfer-prototype.html" target="_blank">🎨 Open mockup →</a>
+          <button class="btn-scope" onclick="toggleScope('scope-transfer')">📋 View scope ↓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transfer scope panel -->
+    <div class="scope-panel" id="scope-transfer">
+      <strong style="font-size:13px;color:var(--gray-700);">Transfer Inquiry — Scope & Flow</strong>
+      <div class="scope-info">Added as a <strong>toggle section</strong> at the bottom of the existing "Select room & meal" modal. When toggled ON, two dropdowns appear: arrival airport city + departure airport city.</div>
+      <div class="scope-grid" style="grid-template-columns:1fr 1fr;margin-top:12px;">
+        <div class="scope-box">
+          <div class="scope-box-head blue">Dropdown options (Cyprus scope)</div>
+          <table class="scope-table">
+            <tr><td>Arrival</td><td>Larnaka (LCA) · Paphos (PFO)</td></tr>
+            <tr><td>Departure</td><td>Larnaka (LCA) · Paphos (PFO)</td></tr>
+          </table>
+        </div>
+        <div class="scope-box">
+          <div class="scope-box-head blue">Pricing & UX</div>
+          <table class="scope-table">
+            <tr><td>Line item</td><td>+֏12,000 shown before Book button</td></tr>
+            <tr><td>Mockup</td><td>Completed · ready for dev handoff</td></tr>
+            <tr><td>Toggle UI</td><td>Dropdowns + price line item all designed</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="items-grid">
+      <div class="item-card">
+        <div class="item-name">UGC &amp; videos in hotel photo section</div>
+        <div class="item-sub" style="font-size:11px;color:var(--gray-500);margin-top:3px;">Logic follows the <strong style="color:var(--gray-700);">Eventhub reviews solution</strong> — same upload, moderation &amp; display flow · Design ref: <a href="https://www.figma.com/design/rm1TyiNlp9kGK630Oa7GUC/Web_Mobile-first?node-id=4376-59388" target="_blank" style="color:var(--brand);text-decoration:none;">Figma →</a></div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span><span class="tag back">back</span><span class="tag front">front</span></div>
+      </div>
+      <div class="item-card has-mockup has-scope" id="card-points">
+        <div class="item-name">MyTour points (loyalty program)</div>
+        <div class="item-sub">Earn pts on bookings · 100 pts = 1,000 ֏ · redeem at checkout</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span><span class="tag back">back</span><span class="tag front">front</span></div>
+        <div class="item-actions">
+          <a class="btn-mockup" href="mytour-points-prototype.html" target="_blank">🎨 Open mockup →</a>
+          <button class="btn-scope" onclick="toggleScope('scope-points')">📋 View scope ↓</button>
+        </div>
+      </div>
+      <div class="item-card has-mockup">
+        <div class="item-name">MyTour Referral</div>
+        <div class="item-sub">Sub-program of Points · referral link in profile · 5,000 pts when referred user makes first booking · referred users registry per account</div>
+        <div class="item-tags">
+          <span class="tag vibe">vibe coding</span><span class="tag back">back</span>
+          <span class="tag front">front</span><span class="tag ios">iOS</span><span class="tag and">Android</span>
+        </div>
+        <div class="item-actions">
+          <a class="btn-mockup" href="mytour-points-prototype.html#referral" target="_blank" onclick="event.preventDefault();window.open('mytour-points-prototype.html','_blank')">🎨 Open mockup (Referral tab) →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MyTour Points scope panel -->
+    <div class="scope-panel" id="scope-points">
+      <strong style="font-size:13px;color:var(--gray-700);">MyTour Points — Loyalty Program Scope</strong>
+      <div class="scope-grid">
+        <div class="scope-box">
+          <div class="scope-box-head">Earning Rules</div>
+          <table class="scope-table">
+            <tr><td>Bookings</td><td><strong>1% of booking price</strong> → pts (e.g. 400,000 ֏ = 4,000 pts)</td></tr>
+            <tr><td>Referral</td><td><strong>+5,000 pts</strong> when referred friend completes first booking</td></tr>
+            <tr><td>Redemption</td><td>100 pts = 1,000 ֏ · up to 50% of booking value</td></tr>
+            <tr><td>Expiry</td><td>No expiry — pts never expire</td></tr>
+          </table>
+        </div>
+        <div class="scope-box">
+          <div class="scope-box-head">Backend · Data Model</div>
+          <table class="scope-table">
+            <tr><td>points_ledger</td><td>user_id, amount, type (earn/redeem/referral), booking_ref, created_at</td></tr>
+            <tr><td>referral_registry</td><td>referrer_id, referred_user_id, status (registered / awaiting_booking / credited), created_at</td></tr>
+            <tr><td>Checkout API</td><td>POST /bookings with points_to_redeem param · returns pts_earned on confirmation</td></tr>
+            <tr><td>Profile API</td><td>GET /me/points — balance, history · GET /me/referrals — registry list</td></tr>
+          </table>
+        </div>
+        <div class="scope-box">
+          <div class="scope-box-head">Frontend · My Packages page</div>
+          <table class="scope-table">
+            <tr><td>My Points tab</td><td>Balance card · earning summary · redemption table</td></tr>
+            <tr><td>How to Earn tab</td><td>Interactive calculator (slider) + 2 earn rules</td></tr>
+            <tr><td>History tab</td><td>Transaction log with earn/redeem/referral rows</td></tr>
+            <tr><td>At Checkout tab</td><td>Slider in order summary · discount line item · earn note</td></tr>
+          </table>
+        </div>
+        <div class="scope-box">
+          <div class="scope-box-head">Referral Sub-program</div>
+          <table class="scope-table">
+            <tr><td>Referral link</td><td>mytour.am/r/[code] — unique per user, in profile</td></tr>
+            <tr><td>Registry</td><td>Table per account: name · join date · status · pts credited</td></tr>
+            <tr><td>States</td><td>✅ Points credited · ⏳ Awaiting first booking · 📋 Registered</td></tr>
+            <tr><td>Share</td><td>Copy link · WhatsApp · Viber · Telegram</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="items-grid single">
+      <div class="item-card">
+        <div class="item-name">Website speed optimization</div>
+        <div class="item-tags"><span class="tag back">back</span></div>
+      </div>
+    </div>
+
+    <!-- SUPPLEMENTARY -->
+    <div class="section-band supp">
+      <span class="section-band-title">Supplementary</span>
+      <span class="section-band-sub">· meaningful additions · partial stack · no full cross-team mobilisation</span>
+    </div>
+
+    <div class="items-grid">
+      <div class="item-card">
+        <div class="item-name">SEO setup: migration to Next.js</div>
+        <div class="item-sub" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+          <span style="background:#e5f9f0;color:#009435;border:1px solid #b2eed2;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;">✓ Next.js done</span>
+          <span style="background:#fff4e9;color:#cc5c00;border:1px solid #ffb168;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;">⏳ SEO setup in progress</span>
+          <span style="background:#e7f0ff;color:#0b69ff;border:1px solid #9dc3ff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;">🔄 In progress</span>
+        </div>
+        <div class="item-tags"><span class="tag back">back</span><span class="tag front">front</span></div>
+      </div>
+      <div class="item-card has-mockup has-scope" id="card-ai">
+        <div class="item-name">AI trip planner</div>
+        <div class="item-sub">Round 1: Telegram bot · Round 2: Website plugin</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span><span class="tag back">back</span><span class="tag front">front</span></div>
+        <div class="item-actions">
+          <a class="btn-mockup" href="mytour-ai-planner-prototype.html" target="_blank">🎨 Open mockup →</a>
+          <button class="btn-scope" onclick="toggleScope('scope-ai')">📋 Hide scope ↑</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI trip planner scope panel -->
+    <div class="scope-panel open" id="scope-ai">
+      <strong style="font-size:13px;color:var(--gray-700);">AI Trip Planner — 2 Rounds · CRM lead on booking intent</strong>
+      <div class="scope-grid">
+        <div class="scope-box">
+          <div class="scope-box-head">Round 1 · Telegram bot — MVP · Week 4</div>
+          <table class="scope-table">
+            <tr><td>1 · Greeting</td><td>Welcome + offer to plan trip 🌍</td></tr>
+            <tr><td>2 · Month</td><td>Apr · May · Jun · Jul · Aug chips</td></tr>
+            <tr><td>3 · Duration</td><td>7 days · 14 days · Other (free input)</td></tr>
+            <tr><td>4 · Budget</td><td>≤200K · 200–400K · 400–700K · 700K+</td></tr>
+            <tr><td>5 · Who</td><td>Solo · Couple · Family · Friends</td></tr>
+            <tr><td>6 · Visa</td><td>Yes / No / If support included</td></tr>
+            <tr><td>7 · Results</td><td>2–3 destinations · price from · visa tag · meal plan</td></tr>
+            <tr><td>→ CRM</td><td style="color:#0F6E56;font-weight:700;">Lead on "View this direction"</td></tr>
+          </table>
+        </div>
+        <div class="scope-box">
+          <div class="scope-box-head">Round 2 · Website plugin — hotel filtering</div>
+          <table class="scope-table">
+            <tr><td>Header</td><td>Going to [Dest] · find best hotel</td></tr>
+            <tr><td>Travelers</td><td>Adults stepper + children + ages</td></tr>
+            <tr><td>Beach</td><td>Coral · Sandy · Doesn't matter</td></tr>
+            <tr><td>Hotel line</td><td>1st line · 2nd line · Doesn't matter</td></tr>
+            <tr><td>Amenities</td><td>Waterpark · Heated pool · Kids club (max 3)</td></tr>
+            <tr><td>Stars</td><td>4★ · 5★ · Doesn't matter</td></tr>
+            <tr><td>Results</td><td>Filtered hotel cards with price</td></tr>
+            <tr><td>→ CRM</td><td style="color:#0F6E56;font-weight:700;">Lead on "Reserve this option"</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="items-grid">
+      <div class="item-card has-mockup">
+        <div class="item-name">Advanced filtering</div>
+        <div class="item-sub">+2 new filter groups: Preferences (beach front, WiFi, sandy beach, near metro) · Travel type (family, honeymoon, with kids)</div>
+        <div class="item-tags"><span class="tag back">back</span><span class="tag front">front</span></div>
+        <div class="item-actions">
+          <a class="btn-mockup" href="mytour-filters-prototype.html" target="_blank">🎨 Open mockup →</a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Favorites</div>
+        <div class="item-tags"><span class="tag back">back</span><span class="tag front">front</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Customer categorization</div>
+        <div class="item-sub">solo / honeymoon / family / group</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Date change from inner page</div>
+        <div class="item-tags"><span class="tag back">back</span><span class="tag front">front</span></div>
+      </div>
+      <div class="item-card has-mockup">
+        <div class="item-name">Hot / limited offers</div>
+        <div class="item-sub">"Special Price" tag on selected hotels · original price struck through · 10% discount displayed</div>
+        <div class="item-tags"><span class="tag back">back</span><span class="tag front">front</span></div>
+        <div class="item-actions">
+          <a class="btn-mockup" href="mytour-hot-offers-prototype.html" target="_blank">🎨 Open mockup →</a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">WhatsApp / Viber contact button</div>
+        <div class="item-tags"><span class="tag front">front</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Gallery: room type categorization</div>
+        <div class="item-sub" style="font-size:11px;color:var(--gray-500);margin-top:2px;">📝 Same experience as for group tours</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span><span class="tag front">front</span></div>
+      </div>
+      <div class="item-card has-mockup">
+        <div class="item-name">You may also like (hotels inner page)</div>
+        <div class="item-sub">"You may also like these offers" · 3 hotel cards below hotel detail</div>
+        <div class="item-tags"><span class="tag back">back</span><span class="tag front">front</span></div>
+        <div class="item-actions">
+          <a class="btn-mockup" href="mytour-you-may-also-like-prototype.html" target="_blank">🎨 Open mockup →</a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Hotel / offer sharing</div>
+        <div class="item-tags"><span class="tag front">front</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Flex deposit: lock now, decide later</div>
+        <div class="item-tags"><span class="tag back">back</span><span class="tag front">front</span><span class="tag ios">iOS</span><span class="tag and">Android</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Personal page on iOS / Android</div>
+        <div class="item-tags"><span class="tag back">back</span><span class="tag ios">iOS</span><span class="tag and">Android</span></div>
+      </div>
+      <div class="item-card has-mockup">
+        <div class="item-name">Document submission</div>
+        <div class="item-sub">My Documents tab + Travelers list with per-traveler doc management · add doc modal</div>
+        <div class="item-tags"><span class="tag back">back</span><span class="tag front">front</span><span class="tag ios">iOS</span><span class="tag and">Android</span></div>
+        <div class="item-actions">
+          <a class="btn-mockup" href="mytour-documents-prototype.html" target="_blank">🎨 Open mockup →</a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Photo management improved experience</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span><span class="tag back">back</span></div>
+      </div>
+    </div>
+
+    <!-- ONE PERSON THEATRE -->
+    <div class="section-band opt">
+      <span class="section-band-title">One Person Theatre 🎭</span>
+      <span class="section-band-sub">· single owner · fast to ship · no cross-team dependency</span>
+    </div>
+
+    <div class="items-grid">
+      <div class="item-card">
+        <div class="item-name">TikTok-based recommendations</div>
+        <div class="item-sub">Recommendations based on previous user requests · served via TikTok-style feed</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">What did people from Armenia search?</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Top hotels (MyTour recommended)</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span><span class="tag web">web</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Social proof indicators</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Traveler profile</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Voucher sending automation</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Telegram post-trip survey</div>
+        <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══ PILLAR 02 · SALES ══ -->
+  <section id="pillar2">
+    <div class="pillar-band p2">
+      <div>
+        <div class="pillar-num">Pillar 02</div>
+        <div class="pillar-name">Sales Excellence</div>
+      </div>
+    </div>
+
+    <div class="section-band sales-lead">
+      <span class="section-band-title">Lead management</span>
+    </div>
+    <div class="items-grid">
+      <div class="item-card">
+        <div class="item-name">Leads prioritization logic</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Live tracking on leads management</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Price comparison: multi-vendor</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Cheapest dates finder</div>
+      </div>
+    </div>
+
+    <div class="section-band sales-perf">
+      <span class="section-band-title">Agent performance</span>
+      <span class="section-band-sub">· powered by Nyusha</span>
+    </div>
+    <div class="items-grid">
+      <div class="item-card">
+        <div class="item-name">Agent performance qualitative analytics</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Agents personal growth plan development</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Peer benchmarking system</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Win / loss pattern detection &amp; playbook</div>
+      </div>
+    </div>
+    <div class="items-grid single">
+      <div class="item-card">
+        <div class="item-name">100% call analysis</div>
+        <div class="item-sub">Objections · closing patterns · competitor mentions</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══ PILLAR 03 · SOCIAL ══ -->
+  <section id="pillar3">
+    <div class="pillar-band p3">
+      <div>
+        <div class="pillar-num">Pillar 03</div>
+        <div class="pillar-name">Social Media Presence</div>
+      </div>
+    </div>
+
+    <div class="section-band social-content">
+      <span class="section-band-title">Content creation</span>
+      <span class="section-band-sub">· powered by Luse</span>
+    </div>
+    <div class="items-grid">
+      <div class="item-card">
+        <div class="item-name">TikTok content creator</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Visuals creation automation</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Video generation AI</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Automatic posting: TikTok, IG, FB, website</div>
+      </div>
+    </div>
+    <div class="items-grid single">
+      <div class="item-card">
+        <div class="item-name">LinkedIn posting automation</div>
+      </div>
+    </div>
+
+    <div class="section-band social-engage">
+      <span class="section-band-title">Engagement &amp; monitoring</span>
+      <span class="section-band-sub">· powered by Anahit &amp; Gor</span>
+    </div>
+    <div class="items-grid">
+      <div class="item-card">
+        <div class="item-name">Message responding / lead creation automation</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Social media groups monitoring</div>
+      </div>
+    </div>
+    <div class="items-grid single">
+      <div class="item-card">
+        <div class="item-name">Competitor monitoring</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══ PILLAR 04 · MARKETING ══ -->
+  <section id="pillar4">
+    <div class="pillar-band p4">
+      <div>
+        <div class="pillar-num">Pillar 04</div>
+        <div class="pillar-name">Marketing Excellence</div>
+      </div>
+    </div>
+
+    <!-- Ads management -->
+    <div class="section-band mkt-ads">
+      <span class="section-band-title">Ads management</span>
+      <span class="section-band-sub">· powered by Garnik</span>
+    </div>
+    <div class="items-grid">
+      <div class="item-card">
+        <div class="item-name">Real-time CPA anomaly detection &amp; alerting</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Weekly budget reallocation recommendations</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Creative fatigue monitoring system</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Dynamic ad catalog creation &amp; maintenance</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Price-change triggered ad copy updates</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">Weekly automated performance reporting</div>
+      </div>
+    </div>
+
+    <!-- New Channels -->
+    <div class="section-band mkt-channels">
+      <span class="section-band-title">New channels &amp; what to do</span>
+      <span class="section-band-sub">· performance marketing · awareness · brand &amp; trust</span>
+    </div>
+    <div class="channel-grid">
+
+      <div class="channel-card">
+        <div class="channel-card-header">
+          <span class="channel-icon">🔍</span>
+          <span class="channel-name">Google Ads</span>
+          <span class="channel-type">Performance Marketing</span>
+        </div>
+        <ul class="channel-bullets">
+          <li>Google Search — capture high-intent travel queries</li>
+          <li>Google Display Network (GDN) — awareness &amp; retargeting across the web</li>
+        </ul>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-card-header">
+          <span class="channel-icon">🎯</span>
+          <span class="channel-name">Meta Pixel Retargeting</span>
+          <span class="channel-type">Performance Marketing</span>
+        </div>
+        <ul class="channel-bullets">
+          <li>Install pixel and build audiences: hotel pages, offer pages, destination pages</li>
+          <li>Run personalized retargeting ads with urgency messaging: "Only 2 rooms left", countdown timers</li>
+        </ul>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-card-header">
+          <span class="channel-icon">🎵</span>
+          <span class="channel-name">TikTok</span>
+          <span class="channel-type awareness">Awareness &amp; Traffic</span>
+        </div>
+        <ul class="channel-bullets">
+          <li>Regular posting to increase brand visibility</li>
+          <li>Low-budget TikTok Ads to drive extra leads</li>
+        </ul>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-card-header">
+          <span class="channel-icon">🤝</span>
+          <span class="channel-name">Travel Influencer Collaboration</span>
+          <span class="channel-type brand">Brand &amp; Trust</span>
+        </div>
+        <ul class="channel-bullets">
+          <li>Partner with niche Armenian and regional travel influencers</li>
+          <li>Focus on authenticity, not follower count</li>
+          <li>TikTok-first content partnerships</li>
+        </ul>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-card-header">
+          <span class="channel-icon">✈️</span>
+          <span class="channel-name">Telegram Ads</span>
+          <span class="channel-type awareness">Awareness &amp; Traffic</span>
+        </div>
+        <ul class="channel-bullets">
+          <li>Ads inside Telegram channels and mini-apps</li>
+          <li>Target Armenian travel-interested audiences</li>
+          <li>Low CPM, high engagement for CIS &amp; Armenian market</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Campaign operations -->
+    <div class="section-band mkt-campaign">
+      <span class="section-band-title">Campaign operations</span>
+    </div>
+    <div class="items-grid">
+      <div class="item-card">
+        <div class="item-name">Email marketing pipeline</div>
+      </div>
+      <div class="item-card">
+        <div class="item-name">New ads sources (beyond Meta)</div>
+      </div>
+    </div>
+    <div class="items-grid single">
+      <div class="item-card">
+        <div class="item-name">Smart AI inquiry form for mytour.am</div>
+        <div class="item-sub">Lead generation — replaces static contact form</div>
+      </div>
+    </div>
+
+    <!-- Marketing campaigns & initiatives -->
+    <div class="section-band mkt-campaign" style="margin-top:4px;">
+      <span class="section-band-title">Marketing campaigns &amp; initiatives</span>
+    </div>
+    <div class="campaign-grid">
+
+      <div class="campaign-card">
+        <div class="campaign-flag">🏖</div>
+        <div class="campaign-name">Destination-specific ongoing ads</div>
+        <div class="campaign-detail">Lowest price dates · Summer vacation dates · Cyprus — no downpayment</div>
+        <div class="campaign-ongoing">● Ongoing</div>
+      </div>
+
+      <div class="campaign-card">
+        <div class="campaign-flag">🇪🇬</div>
+        <div class="campaign-name">Hurghada activation ad</div>
+        <div class="campaign-detail">Targeted activation campaign to drive bookings to Hurghada</div>
+      </div>
+
+      <div class="campaign-card">
+        <div class="campaign-flag">🇱🇰</div>
+        <div class="campaign-name">Sri Lanka — plan now, save up to 30%</div>
+        <div class="campaign-detail">Plan now for autumn travel — early-bird discount up to 30%</div>
+      </div>
+
+      <div class="campaign-card">
+        <div class="campaign-flag">🌍</div>
+        <div class="campaign-name">New destination campaigns</div>
+        <div class="campaign-detail">Launch campaigns triggered per each new destination going live</div>
+      </div>
+
+    </div>
+
+    <!-- Ameriabank joint activities -->
+    <div id="ameria" class="section-band mkt-ameria" style="margin-top:4px;border-left:4px solid #c4b5fd;">
+      <span class="section-band-title">🏦 Ameriabank joint activities</span>
+      <span class="section-band-sub">· part of marketing campaigns &amp; initiatives</span>
+    </div>
+
+    <div class="ameria-grid">
+
+      <!-- Persona offers -->
+      <div class="ameria-card">
+        <div class="ameria-card-title">👤 Persona offers</div>
+        <div class="persona-list">
+          <div class="persona-item">
+            <div class="persona-dot process"></div>
+            <div class="persona-text">
+              <strong>MyTour Premium</strong> — Persona ongoing benefit
+              <span class="status-pill process">In progress</span>
+            </div>
+          </div>
+          <div class="persona-item">
+            <div class="persona-dot soon"></div>
+            <div class="persona-text">
+              <strong>Cyprus transfer special offer</strong> — mid April to mid May
+            </div>
+          </div>
+          <div class="persona-item">
+            <div class="persona-dot soon"></div>
+            <div class="persona-text">
+              <strong>Crete special offer</strong> — visa support included in packages · mid May to June
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Joint campaigns -->
+      <div class="ameria-card">
+        <div class="ameria-card-title">🔗 Joint campaigns</div>
+        <div class="persona-list">
+          <div class="persona-item">
+            <div class="persona-dot pending"></div>
+            <div class="persona-text">
+              <strong>Travelers userbase activation</strong>
+              <span class="status-pill pending">Pending</span>
+            </div>
+          </div>
+          <div class="persona-item">
+            <div class="persona-dot pending"></div>
+            <div class="persona-text">
+              <strong>Ameriabank points joint campaign</strong>
+              <span class="status-pill pending">Pending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ameria special offers calendar — full width -->
+      <div class="ameria-card full">
+        <div class="ameria-card-title">📅 Ameria customers special offers calendar</div>
+        <div class="ameria-calendar">
+
+          <div class="cal-item">
+            <div class="cal-date now"><div class="cal-dot green"></div>Ongoing</div>
+            <div class="cal-body">
+              <div class="cal-event-name">MyPay special offer</div>
+              <div class="cal-event-detail">Active now</div>
+            </div>
+          </div>
+
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-dot blue"></div>Apr 25</div>
+            <div class="cal-body">
+              <div class="cal-event-name">El Alamein launch</div>
+              <div class="cal-event-detail">Free insurance included in packages</div>
+            </div>
+          </div>
+
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-dot blue"></div>May 15</div>
+            <div class="cal-body">
+              <div class="cal-event-name">Crete packages promo code</div>
+              <div class="cal-event-detail">Exclusive promo code for Ameria customers</div>
+            </div>
+          </div>
+
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-dot blue"></div>Jun 5</div>
+            <div class="cal-body">
+              <div class="cal-event-name">Egypt packages — free giveaways</div>
+              <div class="cal-event-detail">Giveaway campaign for Ameria customers</div>
+            </div>
+          </div>
+
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-dot blue"></div>Jun 25</div>
+            <div class="cal-body">
+              <div class="cal-event-name">Cyprus hotels — 50% transfer discount</div>
+              <div class="cal-event-detail">Half-price transfer for Ameria cardholders booking Cyprus hotels</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <div style="margin-top:48px;padding-top:24px;border-top:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;">
+    <div style="font-size:12px;color:var(--gray-400);">MyTour · Q2 2026 Product Roadmap · April – June 2026</div>
+    <div style="font-size:12px;color:var(--gray-400);">4 agents · 12 weeks · 258 packages target</div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+function toggleScope(id) {
+  const panel = document.getElementById(id);
+  panel.classList.toggle('open');
+  // update button text
+  const btn = panel.previousElementSibling
+    ? panel.previousElementSibling.querySelector('.btn-scope')
+    : null;
+  // find the button that triggered this
+  document.querySelectorAll('.btn-scope').forEach(b => {
+    if (b.getAttribute('onclick') === `toggleScope('${id}')`) {
+      b.textContent = panel.classList.contains('open')
+        ? '📋 Hide scope ↑'
+        : '📋 View scope ↓';
+    }
+  });
+}
+
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin:'-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

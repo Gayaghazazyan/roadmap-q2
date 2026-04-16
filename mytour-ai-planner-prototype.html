@@ -1,0 +1,255 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Armenian',sans-serif;background:transparent;color:#1a202c}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:1rem 0;align-items:start}
+.col-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:#718096;margin-bottom:10px}
+
+/* TELEGRAM */
+.tg{background:#fff;border-radius:18px;border:1.5px solid #e2e8f0;overflow:hidden;box-shadow:0 10px 15px -3px #0000001a;max-width:300px;margin:0 auto}
+.tg-top{background:#0b69ff;padding:10px 14px;display:flex;align-items:center;gap:8px}
+.tg-av{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tg-n{font-size:12px;font-weight:600;color:#fff}
+.tg-s{font-size:10px;color:rgba(255,255,255,0.7)}
+.tg-body{background:#e8eef3;padding:10px;display:flex;flex-direction:column;gap:7px}
+.bn{font-size:9px;color:#0b69ff;font-weight:700;margin-bottom:2px}
+.bb{background:#fff;border-radius:3px 12px 12px 12px;padding:7px 10px;font-size:11px;line-height:1.5;color:#1a202c;box-shadow:0 1px 2px #0000000d;max-width:88%}
+.bu{background:#0b69ff;border-radius:12px 3px 12px 12px;padding:7px 10px;font-size:11px;color:#fff;align-self:flex-end;max-width:80%}
+.btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.btn{background:#e7f0ff;border:1px solid #9dc3ff;border-radius:7px;padding:4px 9px;font-size:10px;color:#0050e5;font-weight:500}
+.btn.on{background:#0b69ff;color:#fff;border-color:#0b69ff}
+.btn.alt{background:#f0f4f8;border:1px solid #cbd5e0;color:#4a5568}
+.dc{background:#fff;border-radius:8px;padding:8px;border:1px solid #e2e8f0;margin-top:3px}
+.di{width:100%;height:44px;border-radius:5px;margin-bottom:5px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.dn{font-size:11px;font-weight:700;color:#1a202c}
+.dp{font-size:10px;color:#0b69ff;font-weight:600}
+.dtags{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
+.dtag{font-size:8px;padding:1px 5px;border-radius:8px;background:#f0f4f8;color:#4a5568}
+.dtag.gr{background:#e5f9f0;color:#009435}
+.dtag.or{background:#fff4e9;color:#cc5c00}
+.dcta{background:#0b69ff;color:#fff;border:none;border-radius:6px;padding:5px;font-size:9px;font-weight:600;width:100%;margin-top:5px;cursor:pointer}
+
+/* PLUGIN */
+.pl{background:#fff;border-radius:14px;border:1.5px solid #e2e8f0;overflow:hidden;box-shadow:0 10px 15px -3px #0000001a;max-width:340px;margin:0 auto}
+.pl-head{background:linear-gradient(178deg,#017bfe 0%,#00cfff 100%);padding:14px 16px}
+.pl-ht{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px}
+.pl-hs{font-size:10px;color:rgba(255,255,255,0.85)}
+.pl-body{padding:14px}
+.ps{margin-bottom:13px}
+.pt{font-size:10px;font-weight:700;color:#1a202c;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.ch{padding:5px 10px;border-radius:16px;font-size:10px;font-weight:500;border:1.5px solid #e2e8f0;color:#4a5568;background:#fff}
+.ch.on{background:#0b69ff;color:#fff;border-color:#0b69ff}
+.tr-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tr-box{border:1.5px solid #e2e8f0;border-radius:7px;padding:7px 8px;display:flex;justify-content:space-between;align-items:center}
+.trl{font-size:10px;color:#718096}
+.trc{display:flex;align-items:center;gap:6px}
+.trb{width:20px;height:20px;border-radius:50%;border:1.5px solid #e2e8f0;background:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;color:#4a5568}
+.trv{font-size:12px;font-weight:600;color:#1a202c}
+.age-row{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.age{background:#e7f0ff;border-radius:5px;padding:3px 7px;font-size:10px;color:#0050e5;font-weight:500}
+.beach{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.bo{border:1.5px solid #e2e8f0;border-radius:7px;padding:5px;text-align:center;font-size:9px;color:#4a5568}
+.bo.on{border-color:#0b69ff;background:#e7f0ff;color:#0050e5;font-weight:600}
+.bo-ic{font-size:16px;margin-bottom:1px}
+.am-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.am{display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:7px;border:1.5px solid #e2e8f0;font-size:10px;color:#4a5568}
+.am.on{border-color:#0b69ff;background:#e7f0ff;color:#0050e5}
+.am-cb{width:12px;height:12px;border-radius:2px;border:1.5px solid #cbd5e0;background:#fff;flex-shrink:0}
+.am.on .am-cb{background:#0b69ff;border-color:#0b69ff}
+.hr{border:none;border-top:1px solid #e2e8f0;margin:8px 0}
+.hotel{border:1.5px solid #e2e8f0;border-radius:9px;padding:9px;margin-bottom:7px}
+.hi{width:100%;height:60px;border-radius:5px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.hname{font-size:11px;font-weight:700;color:#1a202c;margin-bottom:1px}
+.hstars{color:#d69e2e;font-size:10px;margin-bottom:3px}
+.htags{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:5px}
+.htag{font-size:8px;padding:2px 5px;border-radius:6px;background:#e5f9f0;color:#009435;font-weight:500}
+.hprice{font-size:13px;font-weight:700;color:#0b69ff}
+.hpsub{font-size:9px;color:#718096}
+.hcta{background:#0b69ff;color:#fff;border:none;border-radius:7px;padding:7px;font-size:10px;font-weight:600;width:100%;cursor:pointer;margin-top:4px}
+</style>
+
+<div class="wrap">
+
+<!-- TELEGRAM BOT -->
+<div>
+  <div class="col-label">Round 1 · Telegram bot</div>
+  <div class="tg">
+    <div class="tg-top">
+      <div class="tg-av">
+        <svg width="16" height="16" viewBox="0 0 41 40" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.9933 8.66411C10.7111 7.33361 8.49456 4.9778 6.7595 3.00827C5.7871 1.89713 9.55276 0.223267 10.7301 0.757377C12.2507 1.43932 15.8543 3.1418 18.1614 4.23386C18.8716 4.57245 19.4626 4.84904 19.8297 5.02072C21.9747 4.03834 23.6096 3.2944 24.0482 3.11795C24.4295 2.88905 24.7727 3.44223 24.4104 3.67114C23.786 4.09556 22.9661 4.62014 22.0366 5.21624C20.8354 5.98403 19.4484 6.8758 18.0231 7.8391C18.0231 7.8391 9.70053 13.0276 6.64033 14.9542C5.11977 15.908 3.43714 19.7803 6.6308 22.1504C6.6308 22.1504 25.073 31.8598 26.9558 32.6323C29.7586 33.7911 31.8655 32.3843 32.6997 30.7343C33.0095 30.1144 33.1144 29.2083 33.1144 28.7791C33.1239 28.1591 32.2278 6.90918 32.1372 6.04125C31.8035 3.23241 28.7862 1.63484 26.36 2.59338C25.9215 2.76983 25.583 2.30725 25.9977 2.04019C26.1884 1.90667 26.5745 1.67776 26.8462 1.52039C26.9225 1.47747 26.9892 1.43932 27.0369 1.40594C30.5642 -0.754346 33.081 -0.081939 34.449 1.13888C35.5978 2.17849 35.941 3.59961 36.2508 4.87289C36.6322 6.40845 39.8211 23.2043 40.5265 29.2512C40.6409 30.224 40.6648 31.5879 40.5647 32.5703C39.9355 39.0464 33.2574 40.6869 28.3 39.7617C25.1302 39.1942 8.97123 30.081 4.00437 26.5473C-0.600226 23.6001 -1.48682 16.9237 2.67447 13.4043C3.256 12.8798 3.93287 12.5316 4.60973 12.1835C5.62027 11.6733 8.6328 10.2331 11.9933 8.66411Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21.7983 6.64212C21.7983 6.64212 21.8174 16.6281 21.7221 19.7421C21.6649 21.3254 18.271 24.1915 17.6656 22.4747C16.0831 17.9252 14.2193 11.6589 14.2193 11.6589L21.7983 6.64212Z" fill="white"/></svg>
+      </div>
+      <div><div class="tg-n">MyTour Bot</div><div class="tg-s">online</div></div>
+    </div>
+    <div class="tg-body">
+
+      <!-- Greeting -->
+      <div><div class="bn">MyTour Bot</div>
+      <div class="bb">Ողջո՜ւյն, ես կօգնեմ պլանավորել ձեր կատարյալ ճամփորդությունը 🌍</div></div>
+
+      <!-- Dates -->
+      <div><div class="bn">MyTour Bot</div>
+      <div class="bb">Ե՞րբ եք պլանավորում մեկնել:<br><br>📅 Ամիս</div>
+      <div class="btns">
+        <div class="btn">Ապրիլ</div><div class="btn on">Մայիս</div><div class="btn">Հունիս</div><div class="btn">Հուլիս</div><div class="btn">Օգոստոս</div>
+      </div>
+      <div class="bb" style="margin-top:5px">⏱ Տևողություն</div>
+      <div class="btns">
+        <div class="btn">7 օր</div><div class="btn on">14 օր</div><div class="btn alt">Այլ</div>
+      </div></div>
+
+      <!-- User -->
+      <div class="bu">Մայիս · 14 օր</div>
+
+      <!-- Budget -->
+      <div><div class="bn">MyTour Bot</div>
+      <div class="bb">Ի՞նչ բյուջե եք նախատեսում մեկ հոգու համար:</div>
+      <div class="btns">
+        <div class="btn">մինչև ֏200K</div><div class="btn on">֏200–400K</div><div class="btn">֏400–700K</div><div class="btn">֏700K+</div>
+      </div></div>
+
+      <!-- User -->
+      <div class="bu">֏200–400K</div>
+
+      <!-- Who -->
+      <div><div class="bn">MyTour Bot</div>
+      <div class="bb">Ո՞ւմ հետ եք ճանապարհորդելու:</div>
+      <div class="btns">
+        <div class="btn">👤 Միայնակ</div><div class="btn on">👫 Զույգ</div><div class="btn">👨‍👩‍👧 Ընտանիք</div><div class="btn">👥 Ընկերներ</div>
+      </div></div>
+
+      <!-- User -->
+      <div class="bu">👫 Զույգ</div>
+
+      <!-- Visa -->
+      <div><div class="bn">MyTour Bot</div>
+      <div class="bb">Կցանկանա՞ք վիզա պահանջող ուղղություն դիտարկել:</div>
+      <div class="btns">
+        <div class="btn">Այո, իհարկե</div>
+        <div class="btn">Ոչ, անպայման ոչ</div>
+        <div class="btn on" style="font-size:9px">Եթե վիզայի աջակցությունն ընդգրկված է, այո</div>
+      </div></div>
+
+      <!-- User -->
+      <div class="bu" style="font-size:9px">Եթե վիզայի աջակցությունն ընդգրկված է, այո</div>
+
+      <!-- Results -->
+      <div><div class="bn">MyTour Bot</div>
+      <div class="bb">Հիանալի! Ձեզ համար գտա 2 ուղղություն 🎉</div>
+      <div class="dc">
+        <div class="di" style="background:linear-gradient(178deg,#017bfe,#00cfff)">🏖️</div>
+        <div class="dn">Եգիպտոս · Հուրղադա</div>
+        <div class="dp">֏280,000-ից / 1 անձը</div>
+        <div class="dtags"><span class="dtag">14 օր</span><span class="dtag">All inclusive</span><span class="dtag gr">Առանց վիզայի</span></div>
+        <button class="dcta">Ընտրել այս ուղղությունը →</button>
+      </div>
+      <div class="dc" style="margin-top:5px">
+        <div class="di" style="background:linear-gradient(178deg,#8408ff,#93c5ff)">🏨</div>
+        <div class="dn">Կիպրոս · Լառնaka</div>
+        <div class="dp">֏320,000-ից / 1 անձը</div>
+        <div class="dtags"><span class="dtag">14 օр</span><span class="dtag">Կիսապանսիոն</span><span class="dtag or">Վիզա պահանջվում է</span></div>
+        <button class="dcta">Ընտրել այս ուղղությունը →</button>
+      </div></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- WEBSITE PLUGIN -->
+<div>
+  <div class="col-label">Round 2 · Website plugin · Egypt selected</div>
+  <div class="pl">
+    <div class="pl-head">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">
+        <svg width="18" height="18" viewBox="0 0 41 40" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.9933 8.66411C10.7111 7.33361 8.49456 4.9778 6.7595 3.00827C5.7871 1.89713 9.55276 0.223267 10.7301 0.757377C12.2507 1.43932 15.8543 3.1418 18.1614 4.23386C18.8716 4.57245 19.4626 4.84904 19.8297 5.02072C21.9747 4.03834 23.6096 3.2944 24.0482 3.11795C24.4295 2.88905 24.7727 3.44223 24.4104 3.67114C23.786 4.09556 22.9661 4.62014 22.0366 5.21624C20.8354 5.98403 19.4484 6.8758 18.0231 7.8391C18.0231 7.8391 9.70053 13.0276 6.64033 14.9542C5.11977 15.908 3.43714 19.7803 6.6308 22.1504C6.6308 22.1504 25.073 31.8598 26.9558 32.6323C29.7586 33.7911 31.8655 32.3843 32.6997 30.7343C33.0095 30.1144 33.1144 29.2083 33.1144 28.7791C33.1239 28.1591 32.2278 6.90918 32.1372 6.04125C31.8035 3.23241 28.7862 1.63484 26.36 2.59338C25.9215 2.76983 25.583 2.30725 25.9977 2.04019C26.1884 1.90667 26.5745 1.67776 26.8462 1.52039C26.9225 1.47747 26.9892 1.43932 27.0369 1.40594C30.5642 -0.754346 33.081 -0.081939 34.449 1.13888C35.5978 2.17849 35.941 3.59961 36.2508 4.87289C36.6322 6.40845 39.8211 23.2043 40.5265 29.2512C40.6409 30.224 40.6648 31.5879 40.5647 32.5703C39.9355 39.0464 33.2574 40.6869 28.3 39.7617C25.1302 39.1942 8.97123 30.081 4.00437 26.5473C-0.600226 23.6001 -1.48682 16.9237 2.67447 13.4043C3.256 12.8798 3.93287 12.5316 4.60973 12.1835C5.62027 11.6733 8.6328 10.2331 11.9933 8.66411Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21.7983 6.64212C21.7983 6.64212 21.8174 16.6281 21.7221 19.7421C21.6649 21.3254 18.271 24.1915 17.6656 22.4747C16.0831 17.9252 14.2193 11.6589 14.2193 11.6589L21.7983 6.64212Z" fill="white"/></svg>
+        <div class="pl-ht">Մեկնում ենք Եգիպտոս</div>
+      </div>
+      <div class="pl-hs">Ընտրեք ձեր նախասիրությունները — կգտնենք լավագույն հյուրանոցը</div>
+    </div>
+    <div class="pl-body">
+
+      <!-- Travelers -->
+      <div class="ps">
+        <div class="pt">Ճամփորդների թիվը</div>
+        <div class="tr-row">
+          <div class="tr-box"><div class="trl">Մեծահասակ</div><div class="trc"><div class="trb">−</div><div class="trv">2</div><div class="trb">+</div></div></div>
+          <div class="tr-box"><div class="trl">Երekhа</div><div class="trc"><div class="trb">−</div><div class="trv">1</div><div class="trb">+</div></div></div>
+        </div>
+        <div class="age-row"><div class="age">Երekhа 1: 6 տ.</div></div>
+      </div>
+      <div class="hr"></div>
+
+      <!-- Beach -->
+      <div class="ps">
+        <div class="pt">Ծovaphи типы</div>
+        <div class="beach">
+          <div class="bo on"><div class="bo-ic">🪸</div>Կorалаyin</div>
+          <div class="bo"><div class="bo-ic">🏖️</div>Аvazot</div>
+          <div class="bo"><div class="bo-ic">✨</div>Карevоr che</div>
+        </div>
+      </div>
+      <div class="hr"></div>
+
+      <!-- Hotel line -->
+      <div class="ps">
+        <div class="pt">Hyuranoci gizh</div>
+        <div class="chips">
+          <div class="ch on">1-in gizh</div>
+          <div class="ch">2-rd gizh</div>
+          <div class="ch">Karevor che</div>
+        </div>
+      </div>
+      <div class="hr"></div>
+
+      <!-- Amenities -->
+      <div class="ps">
+        <div class="pt">Պartatir tsarayutyunner</div>
+        <div class="am-grid">
+          <div class="am on"><div class="am-cb"></div>🎢 Ջrashxarh</div>
+          <div class="am on"><div class="am-cb"></div>🏊 Таgаtsvoch log.</div>
+          <div class="am on"><div class="am-cb"></div>🧒 Мankakan akumb</div>
+        </div>
+      </div>
+      <div class="hr"></div>
+
+      <!-- Stars -->
+      <div class="ps">
+        <div class="pt">Hyuranoci astghner</div>
+        <div class="chips">
+          <div class="ch">4★</div><div class="ch on">5★</div><div class="ch">Karevor che</div>
+        </div>
+      </div>
+      <div class="hr"></div>
+
+      <!-- Results -->
+      <div class="ps">
+        <div class="pt">Arajarkvogh hyuranatsner · 2 ardyunk</div>
+        <div class="hotel">
+          <div class="hi" style="background:linear-gradient(178deg,#017bfe,#00cfff)">🏨</div>
+          <div class="hname">Titanic Beach Lara 5★</div>
+          <div class="hstars">★★★★★</div>
+          <div class="htags">
+            <span class="htag">Ջrashxarh</span><span class="htag">Mankakan akumb</span><span class="htag">Tagatsvoch log.</span><span class="htag">1-in gizh</span>
+          </div>
+          <div class="hprice">֏340,000</div>
+          <div class="hpsub">mek hogu · 14 or</div>
+          <button class="hcta">Stanel arajark →</button>
+        </div>
+        <div class="hotel">
+          <div class="hi" style="background:linear-gradient(178deg,#ff5070,#ffc793)">🌊</div>
+          <div class="hname">Rixos Premium Seagate 5★</div>
+          <div class="hstars">★★★★★</div>
+          <div class="htags">
+            <span class="htag">Ջrashxarh</span><span class="htag">Mankakan akumb</span><span class="htag">Tagatsvoch log.</span>
+          </div>
+          <div class="hprice">֏390,000</div>
+          <div class="hpsub">mek hogu · 14 or</div>
+          <button class="hcta">Stanel arajark →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</div>
