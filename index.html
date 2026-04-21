@@ -278,6 +278,45 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
   background:var(--green-50);color:var(--green-700);border:1px solid var(--green-500);
   width:fit-content;
 }
+/* Campaign channel chips */
+.camp-meta { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap; }
+.channel-chips { display:flex;flex-wrap:wrap;gap:4px; }
+.ch-chip {
+  font-size:10px;font-weight:600;padding:2px 7px;border-radius:6px;
+  background:var(--gray-100);color:var(--gray-700);border:1px solid var(--gray-200);
+  white-space:nowrap;
+}
+.ch-chip.meta    { background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe; }
+.ch-chip.google  { background:#fff4e9;color:var(--orange-700);border-color:#ffc793; }
+.ch-chip.tiktok  { background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe; }
+.ch-chip.telegram{ background:#e0f2fe;color:#0369a1;border-color:#bae6fd; }
+.ch-chip.email   { background:var(--gray-50);color:var(--gray-800);border-color:var(--gray-300); }
+.ch-chip.splash  { background:var(--green-50);color:var(--green-700);border-color:var(--green-500); }
+.ch-chip.stories { background:#fef3c7;color:#92400e;border-color:#fcd34d; }
+.ch-chip.push    { background:var(--brand-50);color:var(--brand);border-color:var(--brand-200); }
+.ch-chip.sms     { background:#fce7f3;color:#9f1239;border-color:#fbcfe8; }
+.ch-chip.ameria  { background:#ede9fe;color:#6d28d9;border-color:#c4b5fd; }
+.camp-spend {
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;
+  background:var(--gray-800);color:#fff;white-space:nowrap;
+}
+.camp-spend.zero { background:var(--gray-300);color:var(--gray-700); }
+.camp-dates { font-size:10px;color:var(--gray-500);font-weight:600;letter-spacing:.02em; }
+
+/* Budget hero card */
+.budget-hero {
+  background:linear-gradient(135deg,#2C2C2A 0%,#1a1a18 100%);
+  color:#fff;border-radius:14px;padding:20px 24px;margin-bottom:14px;
+  display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:22px;align-items:center;
+  box-shadow:var(--sh-md);
+}
+.budget-hero .bh-label { font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#9ca3af;font-weight:700;margin-bottom:6px; }
+.budget-hero .bh-value { font-size:28px;font-weight:800;line-height:1;margin-bottom:4px; }
+.budget-hero .bh-sub { font-size:11px;color:#d1d5db;line-height:1.45; }
+.budget-hero .bh-total .bh-value { font-size:34px; }
+.budget-hero .bh-bar { height:8px;border-radius:99px;background:#3a3a38;overflow:hidden;display:flex;margin-top:8px; }
+.budget-hero .bh-bar-lead { background:var(--brand); }
+.budget-hero .bh-bar-self { background:var(--green-500); }
 
 /* ── AMERIABANK SECTION ── */
 .ameria-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px; }
@@ -347,6 +386,75 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
   .top-nav { padding:0 16px; }
   .page { padding:24px 16px 60px; }
 }
+
+/* ── GANTT ROADMAP (v2) ── */
+.gantt-legend { display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;padding:10px 14px;background:#fff;border:1px solid var(--gray-200);border-radius:8px;font-size:12px;color:var(--gray-600); }
+.gantt-legend-item { display:inline-flex;align-items:center;gap:6px;font-weight:600; }
+.gantt-legend-dot { width:12px;height:12px;border-radius:3px;display:inline-block; }
+
+/* Stage legend (plan → build → launch) */
+.gantt-stage-legend { display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;padding:10px 14px;background:#fff;border:1px solid var(--gray-200);border-radius:8px;font-size:12px; }
+.gantt-stage-pill { display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.01em;border:1px solid transparent; }
+.gantt-stage-pill.stage-plan   { background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe; }
+.gantt-stage-pill.stage-build  { background:#ecfeff;color:#0e7490;border-color:#a5f3fc; }
+.gantt-stage-pill.stage-launch { background:#fffbeb;color:#b45309;border-color:#fde68a; }
+.gantt-stage-arrow { color:var(--gray-400);font-weight:700; }
+
+/* Tab bar for per-track filter */
+.gantt-tabs { display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;padding:6px;background:#fff;border:1px solid var(--gray-200);border-radius:10px; }
+.gantt-tab { display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--gray-600);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s ease;font-family:inherit; }
+.gantt-tab:hover { background:var(--gray-50);color:var(--gray-800); }
+.gantt-tab.active { background:var(--gray-900);color:#fff;border-color:var(--gray-900); }
+.gantt-tab.active .gantt-tab-dot { box-shadow:0 0 0 2px rgba(255,255,255,.3); }
+.gantt-tab-dot { width:10px;height:10px;border-radius:50%;display:inline-block;flex:none; }
+
+.gantt-wrap { background:#fff;border:1px solid var(--gray-200);border-radius:10px;overflow:hidden; }
+.gantt-scroll { overflow-x:auto;overflow-y:visible; }
+.gantt-header { display:flex;position:sticky;top:0;z-index:4;background:var(--gray-800);color:#fff;border-bottom:1px solid var(--gray-200);min-width:max-content; }
+.gantt-week-row { display:flex; }
+.gantt-week-col { display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;border-left:1px solid rgba(255,255,255,.1);box-sizing:border-box; }
+.gantt-week-num { font-size:12px;font-weight:700;color:#fff;letter-spacing:.04em; }
+.gantt-week-date { font-size:11px;color:rgba(255,255,255,.65);margin-top:2px; }
+
+.gantt-body { position:relative;min-width:max-content; }
+.gantt-row { display:flex;align-items:stretch;border-bottom:1px solid var(--gray-100);min-height:140px;min-width:max-content; }
+.gantt-row:hover { background:var(--gray-50); }
+.gantt-row-ongoing { background:#fff7ed;border-bottom:2px solid #f59e0b; }
+.gantt-row-ongoing:hover { background:#ffedd5; }
+
+.gantt-init-cell { width:270px;min-width:270px;padding:12px 14px;display:flex;align-items:center;gap:10px;border-right:1px solid var(--gray-200);box-sizing:border-box;background:#fff;position:sticky;left:0;z-index:3; }
+.gantt-row-ongoing .gantt-init-cell { background:#fff7ed; }
+.gantt-init-header { background:var(--gray-800)!important;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px; }
+.gantt-init-order { width:26px;height:26px;min-width:26px;border-radius:6px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center; }
+.gantt-init-body { display:flex;flex-direction:column;gap:2px;min-width:0; }
+.gantt-init-name { font-size:13px;font-weight:700;color:var(--gray-800);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.gantt-init-meta { font-size:11px;color:var(--gray-500);line-height:1.3; }
+
+.gantt-track { position:relative;flex:0 0 auto;width:1066px;padding:0;min-height:140px; }
+.gantt-bar { position:absolute;height:16px;border-radius:4px;color:#fff;font-size:10px;font-weight:700;padding:0 7px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:default;line-height:16px;min-width:8px; }
+.gantt-bar:hover { height:22px;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.25); }
+.gantt-bar span { overflow:hidden;text-overflow:ellipsis; }
+
+/* Per-initiative stage bands — faint horizontal zones grouping tracks (6 lanes total) */
+.gantt-stage-band { position:absolute;left:0;right:0;pointer-events:none;z-index:0; }
+.gantt-stage-band.stage-plan   { top:4px;  height:44px; background:linear-gradient(90deg,rgba(139,92,246,.04),rgba(139,92,246,.08));border-top:1px dashed rgba(139,92,246,.18);border-bottom:1px dashed rgba(139,92,246,.18); }
+.gantt-stage-band.stage-build  { top:50px; height:60px; background:linear-gradient(90deg,rgba(15,118,110,.03),rgba(15,118,110,.07));border-bottom:1px dashed rgba(15,118,110,.18); }
+.gantt-stage-band.stage-launch { top:112px;height:24px; background:linear-gradient(90deg,rgba(245,158,11,.05),rgba(245,158,11,.10));border-top:1px dashed rgba(245,158,11,.22); }
+
+.gantt-group-divider { background:var(--gray-100);color:var(--gray-700);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-bottom:1px solid var(--gray-200);border-top:1px solid var(--gray-200);position:sticky;left:0;z-index:2; }
+
+.gantt-q2-line { position:absolute;top:0;bottom:0;width:2px;background:#dc2626;z-index:2;pointer-events:none; }
+.gantt-q2-label { position:absolute;top:6px;left:6px;background:#dc2626;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap; }
+
+/* Track filter — hide bars not matching the selected data-filter */
+#roadmap[data-filter="design"] .gantt-bar:not([data-track="design"]) { display:none; }
+#roadmap[data-filter="back"]   .gantt-bar:not([data-track="back"])   { display:none; }
+#roadmap[data-filter="front"]  .gantt-bar:not([data-track="front"])  { display:none; }
+#roadmap[data-filter="mobile"] .gantt-bar:not([data-track="mobile"]) { display:none; }
+#roadmap[data-filter="vibe"]   .gantt-bar:not([data-track="vibe"])   { display:none; }
+#roadmap[data-filter="mkt"]    .gantt-bar:not([data-track="mkt"])    { display:none; }
+/* Dim stage bands for off-focus rows when filtering */
+#roadmap:not([data-filter="all"]) .gantt-stage-band { opacity:.35; }
 </style>
 </head>
 <body>
@@ -361,10 +469,12 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
   </div>
   <div class="nav-links">
     <a class="nav-link" href="#metrics"><span class="dot" style="background:#a0aec0;"></span>Metrics</a>
+    <a class="nav-link" href="#strategy"><span class="dot" style="background:#805ad5;"></span>Strategy</a>
     <a class="nav-link" href="#pillar1"><span class="dot" style="background:#0b69ff;"></span>Product</a>
     <a class="nav-link" href="#pillar2"><span class="dot" style="background:#e97b16;"></span>Sales</a>
     <a class="nav-link" href="#pillar3"><span class="dot" style="background:#b83280;"></span>Social</a>
     <a class="nav-link" href="#pillar4"><span class="dot" style="background:#1D9E75;"></span>Marketing</a>
+    <a class="nav-link" href="#roadmap"><span class="dot" style="background:#dc2626;"></span>Roadmap</a>
   </div>
   <div class="nav-right">
     <span class="nav-date">April – June 2026</span>
@@ -520,13 +630,71 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
 
   <div class="section-divider"></div>
 
+  <!-- ══ STRATEGY ══ -->
+  <section id="strategy">
+    <div class="section-eyebrow">Q2 Strategic Approach</div>
+    <div class="section-title">Two goals. Three pillars.</div>
+    <div class="section-sub">Q2 is organised around two north-star goals, delivered through three strategic pillars. Every pillar below has a clear mandate and a measurable target — the execution roadmap that follows is grouped under these pillars.</div>
+
+    <!-- North-star goals -->
+    <div style="font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">North-star goals</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;">
+      <div style="background:#fff;border:1px solid var(--gray-200);border-left:4px solid var(--brand);border-radius:10px;padding:18px 20px;box-shadow:var(--sh-sm);">
+        <div style="font-size:11px;color:var(--gray-500);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px;">Goal 01 · Self-checkout share</div>
+        <div style="font-size:24px;font-weight:700;color:var(--gray-800);margin-bottom:6px;">20% share · ~95 bookings</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.5;">Grow self-checkout to 20% of Q2 bookings. Reduces dependency on agent-handled transactions and frees agent capacity for higher-value cases.</div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--gray-200);border-left:4px solid var(--brand);border-radius:10px;padding:18px 20px;box-shadow:var(--sh-sm);">
+        <div style="font-size:11px;color:var(--gray-500);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px;">Goal 02 · Agent performance</div>
+        <div style="font-size:24px;font-weight:700;color:var(--gray-800);margin-bottom:6px;">+145% sales · same team</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.5;">Keep the same 4-agent team and lift total agent-driven sales by 145% — delivered through process discipline, tooling and coaching rather than headcount.</div>
+      </div>
+    </div>
+
+    <!-- Three strategic pillars -->
+    <div style="font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;">Strategic pillars</div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px;">
+
+      <div style="background:#fff;border:1px solid var(--gray-200);border-top:4px solid #0b69ff;border-radius:10px;padding:18px 20px;box-shadow:var(--sh-sm);">
+        <div style="font-size:11px;font-weight:700;color:#0050e5;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;">Pillar 01</div>
+        <div style="font-size:16px;font-weight:700;color:var(--gray-800);margin-bottom:10px;">Product Enhancement</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.55;margin-bottom:8px;"><strong style="color:var(--gray-700);">Goal:</strong> Increase user value of the product.</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.55;"><strong style="color:var(--gray-700);">Main focus:</strong> self-checkouts. Every product bet is judged on its ability to move a user from inquiry to a completed self-serve booking.</div>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--gray-200);border-top:4px solid #e97b16;border-radius:10px;padding:18px 20px;box-shadow:var(--sh-sm);">
+        <div style="font-size:11px;font-weight:700;color:#c24016;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;">Pillar 02</div>
+        <div style="font-size:16px;font-weight:700;color:var(--gray-800);margin-bottom:10px;">Sales</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.55;margin-bottom:8px;"><strong style="color:var(--gray-700);">Goal:</strong> Sales performance excellence.</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.55;">Raise the floor (discipline, process, tooling) and the ceiling (playbooks, coaching, peer benchmarking) of every agent simultaneously.</div>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--gray-200);border-top:4px solid #1D9E75;border-radius:10px;padding:18px 20px;box-shadow:var(--sh-sm);">
+        <div style="font-size:11px;font-weight:700;color:#0f6e56;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;">Pillar 03</div>
+        <div style="font-size:16px;font-weight:700;color:var(--gray-800);margin-bottom:10px;">Marketing &amp; Social Media</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.55;margin-bottom:8px;"><strong style="color:var(--gray-700);">Goal:</strong> CAC and CPL optimisation.</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.55;">Diversify channels, reduce single-platform dependency, and lower the blended cost of acquiring leads and customers.</div>
+      </div>
+
+    </div>
+
+    <div style="background:#f7fafc;border:1px solid var(--gray-200);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:12px;color:var(--gray-600);line-height:1.55;">
+      <strong style="color:var(--gray-700);">📌 Execution note:</strong> the detailed roadmap below is grouped into four execution tracks (Product, Sales, Social, Marketing) for team ownership and clarity. Social and Marketing both ladder up to the same strategic pillar — CAC/CPL optimisation — but are kept as separate execution tracks because they have distinct owners, cadences and KPIs.
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
   <!-- ══ PILLAR 01 · PRODUCT ══ -->
   <section id="pillar1">
-    <div class="pillar-band p1">
+    <div class="pillar-band p1" style="justify-content:space-between;">
       <div>
         <div class="pillar-num">Pillar 01</div>
         <div class="pillar-name">Product Enhancement</div>
       </div>
+      <a href="mytour-product-initiatives-table.html" target="_blank" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:8px 14px;font-size:12px;font-weight:600;text-decoration:none;transition:all .15s;display:inline-flex;align-items:center;gap:6px;">📊 Open breakdown table →</a>
     </div>
 
     <!-- Legend -->
@@ -835,11 +1003,6 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
 
     <div class="items-grid">
       <div class="item-card">
-        <div class="item-name">Telegram recommendations</div>
-        <div class="item-sub">Based on lead requests, send offers with certain periodicity via Telegram</div>
-        <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
-      </div>
-      <div class="item-card">
         <div class="item-name">What did people from Armenia search?</div>
         <div class="item-sub">Section shown beneath the search block · Opt 1: top searched dates — clicking generates a search · Opt 2: top 3 visited hotels/packages (based on Home / Packages / Group Tours tabs, relevant hotels/packages)</div>
         <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
@@ -855,11 +1018,6 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
         <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
       </div>
       <div class="item-card">
-        <div class="item-name">Traveler profile</div>
-        <div class="item-sub">Build profiling logic based on requested/booked hotels, destinations, requirements and travelers · Used for Telegram recommendations at first stage · Next quarter, if validated, for personal recommendations in app/website</div>
-        <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
-      </div>
-      <div class="item-card">
         <div class="item-name">Voucher sending automation</div>
         <div class="item-sub">Automatically send vouchers to customers based on payment status</div>
         <div class="item-tags"><span class="tag vibe">vibe coding</span></div>
@@ -872,6 +1030,8 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
     </div>
 
   </section>
+
+  <div class="section-divider"></div>
 
   <div class="section-divider"></div>
 
@@ -1000,6 +1160,111 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
       </div>
     </div>
 
+    <!-- ── Q2 Budget allocation ── -->
+    <div class="section-band mkt-campaign" style="margin-top:4px;">
+      <span class="section-band-title">Q2 budget allocation</span>
+      <span class="section-band-sub">· total marketing spend Apr – Jun 2026 · split by channel and by funnel purpose</span>
+    </div>
+
+    <div class="budget-hero">
+      <div class="bh-total">
+        <div class="bh-label">Total Q2 marketing budget</div>
+        <div class="bh-value">֏4,250,000</div>
+        <div class="bh-sub">Covers paid ads, influencer collaborations and campaign production — Apr 1 – Jun 30, 2026</div>
+      </div>
+      <div>
+        <div class="bh-label">Lead generation · 56%</div>
+        <div class="bh-value" style="color:#8bb4ff;">֏2,375,750</div>
+        <div class="bh-sub">Driving qualified inbound leads for sales agents to close</div>
+      </div>
+      <div>
+        <div class="bh-label">Self-checkout · 44%</div>
+        <div class="bh-value" style="color:#3fdc96;">֏1,874,250</div>
+        <div class="bh-sub">Driving direct self-service bookings on mytour.am and in-app</div>
+        <div class="bh-bar">
+          <div class="bh-bar-lead" style="width:56%;"></div>
+          <div class="bh-bar-self" style="width:44%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metric-grid" style="margin-bottom:14px;">
+      <div class="metric-card brand">
+        <div class="metric-label">Monthly lead target</div>
+        <div class="metric-val">1,028</div>
+        <div class="metric-note">qualified leads / month · blended across channels</div>
+      </div>
+      <div class="metric-card brand">
+        <div class="metric-label">Weekly lead target</div>
+        <div class="metric-val">257</div>
+        <div class="metric-note">ads-sourced leads / week · performance pacing rhythm</div>
+      </div>
+      <div class="metric-card success">
+        <div class="metric-label">Self-checkout share goal</div>
+        <div class="metric-val">20%</div>
+        <div class="metric-note ok">≈ 95 bookings in Q2 from self-checkout</div>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th>Share</th>
+          <th>Total budget</th>
+          <th>Lead-gen</th>
+          <th>Self-checkout</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="lbl">🎯 Meta (FB/IG)</td>
+          <td>72%</td>
+          <td class="val-new">֏3,060,000</td>
+          <td>֏2,142,000</td>
+          <td>֏918,000</td>
+          <td>Core performance engine · retargeting + prospecting</td>
+        </tr>
+        <tr>
+          <td class="lbl">🔍 Google Ads</td>
+          <td>10%</td>
+          <td class="val-new">֏425,000</td>
+          <td>֏0</td>
+          <td>֏425,000</td>
+          <td>High-intent demand capture → self-checkout</td>
+        </tr>
+        <tr>
+          <td class="lbl">🎵 TikTok</td>
+          <td>3%</td>
+          <td class="val-new">֏127,500</td>
+          <td>֏127,500</td>
+          <td>֏0</td>
+          <td>Top-of-funnel reach · 18–34 cohort</td>
+        </tr>
+        <tr>
+          <td class="lbl">✈️ Telegram Ads</td>
+          <td>5%</td>
+          <td class="val-new">֏212,500</td>
+          <td>֏106,250</td>
+          <td>֏106,250</td>
+          <td>Mid-funnel · Armenian community channels</td>
+        </tr>
+        <tr>
+          <td class="lbl">🤝 Influencer collab</td>
+          <td>10%</td>
+          <td class="val-new">֏425,000</td>
+          <td>֏0</td>
+          <td>֏425,000</td>
+          <td>Brand &amp; trust · UGC feeding other channels</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="background:#f7fafc;border:1px solid var(--gray-200);border-radius:8px;padding:12px 16px;margin-bottom:22px;font-size:12px;color:var(--gray-600);line-height:1.55;">
+      <strong style="color:var(--gray-700);">📌 Reading the split:</strong> Meta remains the primary lead driver and carries both lead-gen and self-checkout because it works across the full funnel. Google and influencer budget goes entirely to self-checkout (high-intent / brand-trust conversions). TikTok is 100% lead-gen (top-of-funnel discovery). Telegram, Google and Influencer are additive channels layered in to <strong>grow total lead volume</strong> — not to displace Meta.
+    </div>
+
     <!-- Ads management -->
     <div class="section-band mkt-ads">
       <span class="section-band-title">Ads management</span>
@@ -1085,6 +1350,7 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
           <li><strong>Role:</strong> Brand &amp; trust · generate third-party credibility and UGC at scale</li>
           <li><strong>Audience:</strong> Follower bases of niche Armenian and regional travel creators</li>
           <li><strong>Primary KPI:</strong> Attributed bookings via promo codes · UGC assets per partnership · content feeds TikTok + hotel pages</li>
+          <li><strong>Primary metric — Attributed bookings:</strong> ≥ 6 bookings in month 1 via unique promo codes (keeps us on a ~20 bookings/quarter pace)</li>
         </ul>
       </div>
 
@@ -1103,9 +1369,38 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
 
     </div>
 
-    <div style="background:#f7fafc;border:1px solid var(--gray-200);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:12px;color:var(--gray-600);line-height:1.55;">
-      <strong style="color:var(--gray-700);">📌 Budget allocation:</strong> to be defined later based on the actual performance of each channel during initial test periods. Success metric: blended CAC reduction and <strong>&lt;40% of leads from any single channel</strong> to avoid single-platform dependency.
+    <div style="background:var(--brand-50);border:1px solid var(--brand-200);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:12px;color:var(--gray-700);line-height:1.55;">
+      <strong style="color:var(--brand);">↑ Budget per channel</strong> is defined in the <a href="#pillar4" style="color:var(--brand);font-weight:700;text-decoration:none;">Q2 budget allocation</a> block at the top of this pillar. Spend in test periods may shift within the ±10% range per channel as performance data comes in.
     </div>
+
+    <!-- Success metrics & tracking -->
+    <div style="font-size:11px;font-weight:700;color:var(--gray-500);letter-spacing:.08em;text-transform:uppercase;margin:28px 0 10px;">Success metrics · tracking</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th>Benchmark</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="lbl">Google Ads</td>
+          <td><strong>3% conversion rate</strong> (visitor → booking/lead)</td>
+        </tr>
+        <tr>
+          <td class="lbl">TikTok</td>
+          <td><strong>$1 CPL</strong></td>
+        </tr>
+        <tr>
+          <td class="lbl">Telegram Ads</td>
+          <td><em style="color:var(--gray-500);">pending — benchmark to be set</em></td>
+        </tr>
+        <tr>
+          <td class="lbl">Influencer</td>
+          <td><strong>≥ 6 bookings in month 1</strong> via unique promo codes <span style="color:var(--gray-500);">(~20 bookings/quarter pace)</span></td>
+        </tr>
+      </tbody>
+    </table>
 
     <!-- Campaign operations -->
     <div class="section-band mkt-campaign">
@@ -1129,44 +1424,102 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
     <!-- Product launch & adoption campaigns -->
     <div class="section-band mkt-campaign" style="margin-top:4px;">
       <span class="section-band-title">Product launch &amp; adoption campaigns</span>
-      <span class="section-band-sub">· driving adoption of new Q2 product features</span>
+      <span class="section-band-sub">· 6 campaigns · total spend ֏891,500 · driving adoption of new Q2 product features</span>
     </div>
     <div class="campaign-grid">
 
       <div class="campaign-card">
         <div class="campaign-flag">🎁</div>
         <div class="campaign-name">MyTour Points launch</div>
-        <div class="campaign-detail">Feature: Loyalty program · Channels: Email, Meta retargeting, Telegram bot, in-app banner · Target: existing CRM list + new visitors</div>
+        <div class="campaign-detail">Loyalty program launch — existing CRM list + new visitors</div>
+        <div class="camp-meta">
+          <div class="channel-chips">
+            <span class="ch-chip splash">Splash (mytour)</span>
+            <span class="ch-chip stories">Stories (mytour)</span>
+            <span class="ch-chip email">Email</span>
+            <span class="ch-chip meta">Meta</span>
+          </div>
+          <span class="camp-spend">֏114,750</span>
+        </div>
       </div>
 
       <div class="campaign-card">
         <div class="campaign-flag">🤝</div>
         <div class="campaign-name">Refer-a-friend</div>
-        <div class="campaign-detail">Feature: Referral sub-program · Channels: Email, Telegram, in-app share · Target: past bookers (highest-LTV cohort)</div>
+        <div class="campaign-detail">Referral sub-program — past bookers (highest-LTV cohort)</div>
+        <div class="camp-meta">
+          <div class="channel-chips">
+            <span class="ch-chip splash">Splash (mytour)</span>
+            <span class="ch-chip stories">Stories (mytour)</span>
+            <span class="ch-chip email">Email</span>
+            <span class="ch-chip sms">SMS</span>
+          </div>
+          <span class="camp-spend">֏50,000</span>
+        </div>
       </div>
 
       <div class="campaign-card">
         <div class="campaign-flag">🇨🇾</div>
         <div class="campaign-name">Cyprus visa support</div>
-        <div class="campaign-detail">Feature: Visa inquiry (Cyprus-only at launch) · Channels: Google Search (Cyprus visa keywords), Meta retargeting of Cyprus hotel-page visitors · Target: users researching Cyprus trips</div>
+        <div class="campaign-detail">Visa inquiry (Cyprus-only at launch) — users researching Cyprus trips</div>
+        <div class="camp-meta">
+          <div class="channel-chips">
+            <span class="ch-chip splash">Splash (mytour)</span>
+            <span class="ch-chip stories">Stories (mytour)</span>
+            <span class="ch-chip email">Email</span>
+            <span class="ch-chip google">Google Search</span>
+          </div>
+          <span class="camp-spend">֏114,750</span>
+        </div>
       </div>
 
       <div class="campaign-card">
         <div class="campaign-flag">🤖</div>
         <div class="campaign-name">AI Trip Planner</div>
-        <div class="campaign-detail">Feature: AI planner · Channels: TikTok + Meta — referring users to plan their own trip · Target: Armenians 20–45</div>
+        <div class="campaign-detail">AI planner launch — Armenians 20–45 planning their own trip</div>
+        <div class="camp-meta">
+          <div class="channel-chips">
+            <span class="ch-chip splash">Splash (mytour)</span>
+            <span class="ch-chip stories">Stories (mytour)</span>
+            <span class="ch-chip meta">Meta</span>
+          </div>
+          <span class="camp-spend">֏114,750</span>
+        </div>
       </div>
 
       <div class="campaign-card">
         <div class="campaign-flag">🔒</div>
         <div class="campaign-name">Flex deposit — "Lock now, decide later"</div>
-        <div class="campaign-detail">Feature: Flex deposit · Channels: Meta only · banners in web, app (iOS/Android) · Target: high-intent browsers / cart abandoners</div>
+        <div class="campaign-detail">Flex deposit feature — high-intent browsers / cart abandoners</div>
+        <div class="camp-meta">
+          <div class="channel-chips">
+            <span class="ch-chip splash">Splash (mytour)</span>
+            <span class="ch-chip stories">Stories (mytour)</span>
+            <span class="ch-chip meta">Meta</span>
+            <span class="ch-chip google">Google</span>
+            <span class="ch-chip tiktok">TikTok</span>
+            <span class="ch-chip telegram">Telegram</span>
+            <span class="ch-chip email">Email</span>
+          </div>
+          <span class="camp-spend">֏382,500</span>
+        </div>
       </div>
 
       <div class="campaign-card">
         <div class="campaign-flag">🌍</div>
         <div class="campaign-name">Partner launch — Greece / Spain / Partner 3</div>
-        <div class="campaign-detail">Feature: 3 new partner integrations · Channels: Meta, Google, influencer content · Target: broad + lookalikes of past bookers</div>
+        <div class="campaign-detail">3 new partner integrations — broad + lookalikes of past bookers</div>
+        <div class="camp-meta">
+          <div class="channel-chips">
+            <span class="ch-chip splash">Splash (mytour)</span>
+            <span class="ch-chip stories">Stories (mytour)</span>
+            <span class="ch-chip meta">Meta</span>
+            <span class="ch-chip google">Google</span>
+            <span class="ch-chip tiktok">TikTok</span>
+            <span class="ch-chip email">Email</span>
+          </div>
+          <span class="camp-spend">֏114,750</span>
+        </div>
       </div>
 
     </div>
@@ -1174,6 +1527,7 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
     <!-- Destination & seasonal campaigns -->
     <div class="section-band mkt-campaign" style="margin-top:4px;">
       <span class="section-band-title">Destination &amp; seasonal campaigns</span>
+      <span class="section-band-sub">· 4 campaigns · total spend ֏2,665,750 · the always-on destination engine</span>
     </div>
     <div class="campaign-grid">
 
@@ -1181,25 +1535,70 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
         <div class="campaign-flag">🏖</div>
         <div class="campaign-name">Destination-specific ongoing ads</div>
         <div class="campaign-detail">Lowest price dates · Summer vacation dates · Cyprus — no downpayment</div>
-        <div class="campaign-ongoing">● Ongoing</div>
+        <div class="camp-meta">
+          <div class="channel-chips">
+            <span class="ch-chip splash">Splash (mytour)</span>
+            <span class="ch-chip stories">Stories (mytour)</span>
+            <span class="ch-chip meta">Meta</span>
+            <span class="ch-chip google">Google</span>
+            <span class="ch-chip tiktok">TikTok</span>
+            <span class="ch-chip telegram">Telegram</span>
+          </div>
+          <span class="camp-spend">֏1,977,250</span>
+        </div>
+        <div class="camp-meta">
+          <span class="campaign-ongoing">● Ongoing · Apr 1 – Jun 30</span>
+        </div>
       </div>
 
       <div class="campaign-card">
         <div class="campaign-flag">🇪🇬</div>
         <div class="campaign-name">Hurghada activation ad</div>
         <div class="campaign-detail">Targeted activation campaign to drive bookings to Hurghada</div>
+        <div class="camp-meta">
+          <div class="channel-chips">
+            <span class="ch-chip splash">Splash (mytour)</span>
+            <span class="ch-chip stories">Stories (mytour)</span>
+            <span class="ch-chip meta">Meta</span>
+            <span class="ch-chip tiktok">TikTok</span>
+            <span class="ch-chip telegram">Telegram</span>
+          </div>
+          <span class="camp-spend">֏191,250</span>
+        </div>
       </div>
 
       <div class="campaign-card">
         <div class="campaign-flag">🇱🇰</div>
         <div class="campaign-name">Sri Lanka — plan now, save up to 30%</div>
         <div class="campaign-detail">Plan now for autumn travel — early-bird discount up to 30%</div>
+        <div class="camp-meta">
+          <div class="channel-chips">
+            <span class="ch-chip splash">Splash (mytour)</span>
+            <span class="ch-chip stories">Stories (mytour)</span>
+            <span class="ch-chip meta">Meta</span>
+            <span class="ch-chip google">Google</span>
+            <span class="ch-chip tiktok">TikTok</span>
+            <span class="ch-chip telegram">Telegram</span>
+          </div>
+          <span class="camp-spend">֏191,250</span>
+        </div>
       </div>
 
       <div class="campaign-card">
         <div class="campaign-flag">🌍</div>
         <div class="campaign-name">New destination campaigns</div>
         <div class="campaign-detail">Launch campaigns triggered per each new destination going live</div>
+        <div class="camp-meta">
+          <div class="channel-chips">
+            <span class="ch-chip splash">Splash (mytour)</span>
+            <span class="ch-chip stories">Stories (mytour)</span>
+            <span class="ch-chip meta">Meta</span>
+            <span class="ch-chip google">Google</span>
+            <span class="ch-chip tiktok">TikTok</span>
+            <span class="ch-chip telegram">Telegram</span>
+          </div>
+          <span class="camp-spend">֏306,000</span>
+        </div>
       </div>
 
     </div>
@@ -1207,7 +1606,7 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
     <!-- Ameriabank joint activities -->
     <div id="ameria" class="section-band mkt-ameria" style="margin-top:4px;border-left:4px solid #c4b5fd;">
       <span class="section-band-title">🏦 Ameriabank joint activities</span>
-      <span class="section-band-sub">· part of marketing campaigns &amp; initiatives</span>
+      <span class="section-band-sub">· 14 items · direct spend ֏267,750 · other items run on Ameria-owned channels (email, persona &amp; staff Telegram) at zero incremental spend</span>
     </div>
 
     <div class="ameria-grid">
@@ -1221,18 +1620,39 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
             <div class="persona-text">
               <strong>MyTour Premium</strong> — Persona ongoing benefit
               <span class="status-pill process">In progress</span>
+              <div style="margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip ameria">Email (Ameria)</span>
+                  <span class="ch-chip ameria">Persona Telegram channel</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
             </div>
           </div>
           <div class="persona-item">
             <div class="persona-dot soon"></div>
             <div class="persona-text">
-              <strong>Cyprus transfer special offer</strong> — mid April to mid May
+              <strong>Cyprus transfer special offer</strong> — Apr 15 – May 15
+              <div style="margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip ameria">Email (Ameria)</span>
+                  <span class="ch-chip ameria">Persona Telegram channel</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
             </div>
           </div>
           <div class="persona-item">
             <div class="persona-dot soon"></div>
             <div class="persona-text">
-              <strong>Crete special offer</strong> — visa support included in packages · mid May to June
+              <strong>Crete special offer</strong> — visa support included in packages · May 15 – Jun 30
+              <div style="margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip ameria">Email (Ameria)</span>
+                  <span class="ch-chip ameria">Persona Telegram channel</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1247,6 +1667,12 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
             <div class="persona-text">
               <strong>Travelers userbase activation</strong>
               <span class="status-pill pending">Pending</span>
+              <div style="margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip ameria">Email (Ameria)</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
             </div>
           </div>
           <div class="persona-item">
@@ -1254,6 +1680,15 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
             <div class="persona-text">
               <strong>Ameriabank points joint campaign</strong>
               <span class="status-pill pending">Pending</span>
+              <div style="margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip splash">Splash (MyAmeria, Mytour)</span>
+                  <span class="ch-chip stories">Stories (MyAmeria, Mytour)</span>
+                  <span class="ch-chip push">Push</span>
+                  <span class="ch-chip email">Email (Ameria, MyTour)</span>
+                </div>
+                <span class="camp-spend">֏267,750</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1268,39 +1703,145 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
             <div class="cal-date now"><div class="cal-dot green"></div>Ongoing</div>
             <div class="cal-body">
               <div class="cal-event-name">MyPay special offer</div>
-              <div class="cal-event-detail">Active now</div>
+              <div class="cal-event-detail">Active now · Apr 1 – Jun 30</div>
+              <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip splash">Splash (MyAmeria, Mytour)</span>
+                  <span class="ch-chip stories">Stories (MyAmeria, Mytour)</span>
+                  <span class="ch-chip push">Push</span>
+                  <span class="ch-chip email">Email (Ameria, MyTour)</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
             </div>
           </div>
 
           <div class="cal-item">
-            <div class="cal-date"><div class="cal-dot blue"></div>Apr 25</div>
+            <div class="cal-date"><div class="cal-dot blue"></div>Apr 25 → May 15</div>
             <div class="cal-body">
               <div class="cal-event-name">El Alamein launch</div>
               <div class="cal-event-detail">Free insurance included in packages</div>
+              <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip splash">Splash (Mytour)</span>
+                  <span class="ch-chip stories">Stories (MyAmeria, MyTour)</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
             </div>
           </div>
 
           <div class="cal-item">
-            <div class="cal-date"><div class="cal-dot blue"></div>May 15</div>
+            <div class="cal-date"><div class="cal-dot blue"></div>May 15 → Jun 15</div>
             <div class="cal-body">
               <div class="cal-event-name">Crete packages promo code</div>
               <div class="cal-event-detail">Exclusive promo code for Ameria customers</div>
+              <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip splash">Splash (Mytour)</span>
+                  <span class="ch-chip stories">Stories (MyAmeria, MyTour)</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
             </div>
           </div>
 
           <div class="cal-item">
-            <div class="cal-date"><div class="cal-dot blue"></div>Jun 5</div>
+            <div class="cal-date"><div class="cal-dot blue"></div>Jun 5 → Jun 25</div>
             <div class="cal-body">
               <div class="cal-event-name">Egypt packages — free giveaways</div>
               <div class="cal-event-detail">Giveaway campaign for Ameria customers</div>
+              <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip splash">Splash (Mytour)</span>
+                  <span class="ch-chip stories">Stories (MyAmeria, MyTour)</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
             </div>
           </div>
 
           <div class="cal-item">
-            <div class="cal-date"><div class="cal-dot blue"></div>Jun 25</div>
+            <div class="cal-date"><div class="cal-dot blue"></div>Jun 25 → Jul 15</div>
             <div class="cal-body">
               <div class="cal-event-name">Cyprus hotels — 50% transfer discount</div>
               <div class="cal-event-detail">Half-price transfer for Ameria cardholders booking Cyprus hotels</div>
+              <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip splash">Splash (Mytour)</span>
+                  <span class="ch-chip stories">Stories (MyAmeria, MyTour)</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Ameria staff offers — full width -->
+      <div class="ameria-card full">
+        <div class="ameria-card-title">👥 Ameria staff offers calendar</div>
+
+        <div style="background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #f59e0b;border-radius:8px;padding:11px 14px;margin-bottom:12px;font-size:12px;color:var(--gray-700);line-height:1.55;">
+          <strong style="color:#92400e;">⚠️ Channel challenge:</strong> the main challenge is reaching Ameria staff as a <strong>direct communication channel</strong>. <strong>Workvivo is not performing</strong> — messages aren't landing, engagement is low. <strong>Alternative:</strong> use a dedicated <strong>Telegram group</strong> to push offers directly to staff.
+        </div>
+
+        <div class="ameria-calendar">
+
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-dot blue"></div>Apr 25 → May 15</div>
+            <div class="cal-body">
+              <div class="cal-event-name">El Alamein — staff discount promo code</div>
+              <div class="cal-event-detail">Exclusive promo code for Ameria staff booking El Alamein packages</div>
+              <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip telegram">Telegram (staff group)</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-dot blue"></div>May 15 → Jun 15</div>
+            <div class="cal-body">
+              <div class="cal-event-name">Free Cyprus visa support</div>
+              <div class="cal-event-detail">Complimentary visa support for Ameria staff booking Cyprus packages</div>
+              <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip telegram">Telegram (staff group)</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-dot blue"></div>Jun 5 → Jun 25</div>
+            <div class="cal-body">
+              <div class="cal-event-name">Free giveaways + insurance</div>
+              <div class="cal-event-detail">Giveaways plus free travel insurance for Ameria staff bookings in June</div>
+              <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip telegram">Telegram (staff group)</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cal-item">
+            <div class="cal-date"><div class="cal-dot blue"></div>Jun 25 → Jul 15</div>
+            <div class="cal-body">
+              <div class="cal-event-name">Cyprus — free group transfer</div>
+              <div class="cal-event-detail">Complimentary group transfer for Ameria staff booking Cyprus hotels · <em>limitations apply</em></div>
+              <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div class="channel-chips">
+                  <span class="ch-chip telegram">Telegram (staff group)</span>
+                </div>
+                <span class="camp-spend zero">֏0</span>
+              </div>
             </div>
           </div>
 
@@ -1309,7 +1850,536 @@ body{font-family:var(--font);background:#f0f2f5;color:var(--gray-800);min-height
 
     </div>
 
+    <div style="background:#f7fafc;border:1px solid var(--gray-200);border-radius:8px;padding:12px 16px;margin-top:14px;font-size:12px;color:var(--gray-600);line-height:1.55;">
+      <strong style="color:var(--gray-700);">📌 Campaign timeline</strong> to be finalized once the product development side is locked (product roadmap dates). Dates shown here come from the current marketing plan and are subject to refinement.
+    </div>
+
   </section>
+
+  <!-- ══ ROADMAP · ACTION PLAN ══ -->
+  <section id="roadmap" data-filter="all">
+    <div class="pillar-band p1" style="justify-content:space-between;">
+      <div>
+        <div class="pillar-num">Roadmap</div>
+        <div class="pillar-name">Action plan · weekly delivery timeline</div>
+      </div>
+      <div style="font-size:12px;color:rgba(255,255,255,.75);text-align:right;line-height:1.5;">
+        35 initiatives · 13 weeks · Apr 20 → Jul 17 2026<br/>
+        End of period: Jul 15 · One Person Theatre included (vibe coding only)
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid var(--gray-200);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:12px;color:var(--gray-600);line-height:1.55;">
+      <strong style="color:var(--gray-800);">How to read this:</strong>
+      Each row is one initiative in priority order. <strong>Design runs immediately before development</strong> — Backend, Frontend, Mobile (iOS+Android combined) and Vibe coding start right after design finishes, then Marketing launches at the end (2 wk block). One Person Theatre items sit at the bottom as vibe-coding-only entries — no design, no dev team, shipped solo. Staff reallocated to fit inside 13 weeks ending Jul 15. Hover a bar for its exact window. Use the tabs below to view a single track at a time.
+    </div>
+
+    <div class="gantt-stage-legend">
+      <span class="gantt-stage-pill stage-plan">Design (first)</span>
+      <span class="gantt-stage-arrow">→</span>
+      <span class="gantt-stage-pill stage-build">Development · Backend + Frontend + Mobile + Vibe (parallel)</span>
+      <span class="gantt-stage-arrow">→</span>
+      <span class="gantt-stage-pill stage-launch">Launch · Marketing (1–2 wk per initiative)</span>
+    </div>
+
+    <div class="gantt-tabs"><button class="gantt-tab active" data-filter="all" style="--tab-color:#374151;"><span class="gantt-tab-dot" style="background:#374151;"></span>All tracks</button><button class="gantt-tab" data-filter="design" style="--tab-color:#8b5cf6;"><span class="gantt-tab-dot" style="background:#8b5cf6;"></span>Design</button><button class="gantt-tab" data-filter="back" style="--tab-color:#2563eb;"><span class="gantt-tab-dot" style="background:#2563eb;"></span>Backend</button><button class="gantt-tab" data-filter="front" style="--tab-color:#0f766e;"><span class="gantt-tab-dot" style="background:#0f766e;"></span>Frontend</button><button class="gantt-tab" data-filter="mobile" style="--tab-color:#0ea5e9;"><span class="gantt-tab-dot" style="background:#0ea5e9;"></span>Mobile</button><button class="gantt-tab" data-filter="vibe" style="--tab-color:#db2777;"><span class="gantt-tab-dot" style="background:#db2777;"></span>Vibe coding</button><button class="gantt-tab" data-filter="mkt" style="--tab-color:#f59e0b;"><span class="gantt-tab-dot" style="background:#f59e0b;"></span>Marketing</button></div>
+
+    <div class="gantt-wrap">
+      <div class="gantt-scroll">
+        <div class="gantt-header">
+          <div class="gantt-init-cell gantt-init-header">Initiative</div>
+          <div class="gantt-week-row"><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W1</div><div class="gantt-week-date">Apr 20</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W2</div><div class="gantt-week-date">Apr 27</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W3</div><div class="gantt-week-date">May 04</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W4</div><div class="gantt-week-date">May 11</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W5</div><div class="gantt-week-date">May 18</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W6</div><div class="gantt-week-date">May 25</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W7</div><div class="gantt-week-date">Jun 01</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W8</div><div class="gantt-week-date">Jun 08</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W9</div><div class="gantt-week-date">Jun 15</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W10</div><div class="gantt-week-date">Jun 22</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W11</div><div class="gantt-week-date">Jun 29</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W12</div><div class="gantt-week-date">Jul 06</div></div><div class="gantt-week-col" style="width:82px;"><div class="gantt-week-num">W13</div><div class="gantt-week-date">Jul 13</div></div></div>
+        </div>
+        <div class="gantt-body">
+          <div class="gantt-q2-line" style="left:calc(270px + 902px);"><div class="gantt-q2-label">Q2 ends</div></div>
+          <div class="gantt-row gantt-row-ongoing" data-tracks="mkt" style="min-height:56px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Ongoing ads — destination-specific</div>
+      <div class="gantt-init-meta">Always-on · Meta · destination &amp; seasonal</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:56px;">
+    <div class="gantt-bar" data-track="mkt" style="left:0;width:1060px;top:18px;height:20px;background:repeating-linear-gradient(45deg,#f59e0b,#f59e0b 12px,#fbbf24 12px,#fbbf24 24px);font-size:11px;"><span style="color:#7c2d12;">Always-on · continuous across full window</span></div>
+  </div>
+</div><div class="gantt-group-divider">Priority wave 1 · Apr 20</div><div class="gantt-row" data-tracks="mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Promo codes</div>
+      <div class="gantt-init-meta">Main</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="mobile" style="left:0.0px;width:164.0px;top:74px;background:#0ea5e9;" title="Mobile · W1–W2"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="design front mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Advanced filtering</div>
+      <div class="gantt-init-meta">Supplementary · backend done</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:0.0px;width:41.0px;top:10px;background:#8b5cf6;" title="Design · W1 (2.5d)"></div><div class="gantt-bar" data-track="front" style="left:41.0px;width:41.0px;top:54px;background:#0f766e;" title="Frontend · W1 (2.5d, after design)"></div><div class="gantt-bar" data-track="mobile" style="left:164.0px;width:32.8px;top:74px;background:#0ea5e9;" title="Mobile · W3 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name" style="text-decoration:line-through;color:var(--gray-500);">Integration · Positive day</div>
+      <div class="gantt-init-meta"><span style="background:#fee2e2;color:#991b1b;padding:2px 7px;border-radius:4px;font-weight:700;font-size:10px;">ON HOLD</span> Partner integration</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;display:flex;align-items:center;justify-content:flex-start;"><div style="padding-left:12px;color:#991b1b;font-size:12px;font-style:italic;font-weight:600;">⏸ Initiative paused — timeline removed</div></div>
+</div><div class="gantt-group-divider">Priority wave 2 · Apr 27</div><div class="gantt-row" data-tracks="design front mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Hotel comparison</div>
+      <div class="gantt-init-meta">Main</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:82.0px;width:32.8px;top:10px;background:#8b5cf6;" title="Design · W2 (2d)"></div><div class="gantt-bar" data-track="front" style="left:114.8px;width:90.2px;top:54px;background:#0f766e;" title="Frontend · W2–mid W3 (5.5d, after design)"></div><div class="gantt-bar" data-track="mobile" style="left:114.8px;width:90.2px;top:74px;background:#0ea5e9;" title="Mobile · W2–mid W3 (5.5d, after design)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front mkt vibe" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">UGC &amp; videos in hotel photos</div>
+      <div class="gantt-init-meta">Main · vibe</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:41.0px;width:49.2px;top:10px;background:#8b5cf6;" title="Design · W1 (3d)"></div><div class="gantt-bar" data-track="back" style="left:90.2px;width:49.2px;top:30px;background:#2563eb;" title="Backend · W2 (3d, after design)"></div><div class="gantt-bar" data-track="front" style="left:90.2px;width:41.0px;top:54px;background:#0f766e;" title="Frontend · W2 (2.5d, after design)"></div><div class="gantt-bar" data-track="vibe" style="left:90.2px;width:32.8px;top:94px;background:#db2777;" title="Vibe coding · W2 (2d)"></div><div class="gantt-bar" data-track="mkt" style="left:139.4px;width:155.8px;top:118px;background:#f59e0b;" title="Marketing · ~2wk"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="front" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">SEO setup</div>
+      <div class="gantt-init-meta">Supplementary · front only</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="front" style="left:131.2px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W2 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="front" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">WhatsApp / Viber button</div>
+      <div class="gantt-init-meta">Supplementary · front only</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="front" style="left:164.0px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W3 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back mkt" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Integration · Blackstone</div>
+      <div class="gantt-init-meta">10d total · back then mkt</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="back" style="left:164.0px;width:82.0px;top:30px;background:#2563eb;" title="Backend · W3 (5d)"></div><div class="gantt-bar" data-track="mkt" style="left:246.0px;width:82.0px;top:118px;background:#f59e0b;" title="Marketing · W4 (5d, after backend)"></div>
+  </div>
+</div><div class="gantt-group-divider">Priority wave 3 · May 4</div><div class="gantt-row" data-tracks="back design front mkt mobile vibe" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Visa inquiry</div>
+      <div class="gantt-init-meta">Main · pinch point</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:196.8px;width:49.2px;top:10px;background:#8b5cf6;" title="Design · W3 (3d)"></div><div class="gantt-bar" data-track="back" style="left:246.0px;width:82.0px;top:30px;background:#2563eb;" title="Backend · W4 (5d, immediately after design)"></div><div class="gantt-bar" data-track="front" style="left:328.0px;width:65.6px;top:54px;background:#0f766e;" title="Frontend · W5 (4d)"></div><div class="gantt-bar" data-track="mobile" style="left:328.0px;width:123.0px;top:74px;background:#0ea5e9;" title="Mobile · W5–mid W6 (7.5d = 1.5wk, was 3wk)"></div><div class="gantt-bar" data-track="vibe" style="left:328.0px;width:65.6px;top:94px;background:#db2777;" title="Vibe coding · W5 (4d)"></div><div class="gantt-bar" data-track="mkt" style="left:451.0px;width:164.0px;top:118px;background:#f59e0b;" title="Marketing · 2wk"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back vibe" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Photo management experience</div>
+      <div class="gantt-init-meta">Supplementary · back + vibe parallel</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="back" style="left:278.8px;width:49.2px;top:30px;background:#2563eb;" title="Backend · W4 (3d, simultaneous with vibe)"></div><div class="gantt-bar" data-track="vibe" style="left:278.8px;width:32.8px;top:94px;background:#db2777;" title="Vibe coding · W4 (2d, simultaneous with backend)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back mkt" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Integration · Travel one</div>
+      <div class="gantt-init-meta"></div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="back" style="left:328.0px;width:82.0px;top:30px;background:#2563eb;" title="Backend · W5 (5d)"></div><div class="gantt-bar" data-track="mkt" style="left:410.0px;width:164.0px;top:118px;background:#f59e0b;" title="Marketing · 2wk"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Meal type filter</div>
+      <div class="gantt-init-meta">Supplementary · design→dev tight</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:246.0px;width:32.8px;top:10px;background:#8b5cf6;" title="Design · W4 (2d)"></div><div class="gantt-bar" data-track="back" style="left:278.8px;width:32.8px;top:30px;background:#2563eb;" title="Backend · W4 (2d, immediately after design)"></div><div class="gantt-bar" data-track="front" style="left:278.8px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W4 (2d)"></div><div class="gantt-bar" data-track="mobile" style="left:278.8px;width:32.8px;top:74px;background:#0ea5e9;" title="Mobile · W4 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front mkt mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Transfer inquiry</div>
+      <div class="gantt-init-meta">Main</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:311.6px;width:49.2px;top:10px;background:#8b5cf6;" title="Design · mid W4–W5 (3d)"></div><div class="gantt-bar" data-track="back" style="left:360.8px;width:65.6px;top:30px;background:#2563eb;" title="Backend · W5–W6 (4d, right after design)"></div><div class="gantt-bar" data-track="front" style="left:360.8px;width:49.2px;top:54px;background:#0f766e;" title="Frontend · W5 (3d)"></div><div class="gantt-bar" data-track="mobile" style="left:360.8px;width:82.0px;top:74px;background:#0ea5e9;" title="Mobile · W5–W6 (5d)"></div><div class="gantt-bar" data-track="mkt" style="left:442.8px;width:164.0px;top:118px;background:#f59e0b;" title="Marketing · 2wk"></div>
+  </div>
+</div><div class="gantt-group-divider">Priority wave 4 · May 25</div><div class="gantt-row" data-tracks="back design front mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Hot / limited offers</div>
+      <div class="gantt-init-meta">Supplementary</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:410.0px;width:32.8px;top:10px;background:#8b5cf6;" title="Design · W6 (2d)"></div><div class="gantt-bar" data-track="back" style="left:442.8px;width:32.8px;top:30px;background:#2563eb;" title="Backend · W6 (2d)"></div><div class="gantt-bar" data-track="front" style="left:442.8px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W6 (2d)"></div><div class="gantt-bar" data-track="mobile" style="left:442.8px;width:32.8px;top:74px;background:#0ea5e9;" title="Mobile · W6 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">You may also like</div>
+      <div class="gantt-init-meta">Supplementary</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:442.8px;width:32.8px;top:10px;background:#8b5cf6;" title="Design · W6 (2d)"></div><div class="gantt-bar" data-track="back" style="left:475.6px;width:49.2px;top:30px;background:#2563eb;" title="Backend · W7 (3d)"></div><div class="gantt-bar" data-track="front" style="left:475.6px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W7 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="front" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Hotel / offer sharing</div>
+      <div class="gantt-init-meta">Supplementary</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="front" style="left:508.4px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W7 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front mkt mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Flex deposit: lock now, decide later</div>
+      <div class="gantt-init-meta">Main</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:475.6px;width:49.2px;top:10px;background:#8b5cf6;" title="Design · W7 (3d)"></div><div class="gantt-bar" data-track="back" style="left:524.8px;width:65.6px;top:30px;background:#2563eb;" title="Backend · W7–W8 (4d)"></div><div class="gantt-bar" data-track="front" style="left:524.8px;width:49.2px;top:54px;background:#0f766e;" title="Frontend · W7–W8 (3d)"></div><div class="gantt-bar" data-track="mobile" style="left:524.8px;width:65.6px;top:74px;background:#0ea5e9;" title="Mobile · W7–W8 (4d)"></div><div class="gantt-bar" data-track="mkt" style="left:590.4px;width:164.0px;top:118px;background:#f59e0b;" title="Marketing · 2wk"></div>
+  </div>
+</div><div class="gantt-group-divider">Priority wave 5 · Jun 8</div><div class="gantt-row" data-tracks="back design front mkt mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">eSIM</div>
+      <div class="gantt-init-meta">Supplementary</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:574.0px;width:49.2px;top:10px;background:#8b5cf6;" title="Design · W8 (3d)"></div><div class="gantt-bar" data-track="back" style="left:623.2px;width:65.6px;top:30px;background:#2563eb;" title="Backend · W8–W9 (4d)"></div><div class="gantt-bar" data-track="front" style="left:623.2px;width:49.2px;top:54px;background:#0f766e;" title="Frontend · W8–W9 (3d)"></div><div class="gantt-bar" data-track="mobile" style="left:623.2px;width:65.6px;top:74px;background:#0ea5e9;" title="Mobile · W8–W9 (4d)"></div><div class="gantt-bar" data-track="mkt" style="left:688.8px;width:164.0px;top:118px;background:#f59e0b;" title="Marketing · 2wk"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front mkt mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Air tickets</div>
+      <div class="gantt-init-meta">Main</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:623.2px;width:49.2px;top:10px;background:#8b5cf6;" title="Design · W8–W9 (3d)"></div><div class="gantt-bar" data-track="back" style="left:672.4px;width:82.0px;top:30px;background:#2563eb;" title="Backend · W9–W10 (5d)"></div><div class="gantt-bar" data-track="front" style="left:672.4px;width:65.6px;top:54px;background:#0f766e;" title="Frontend · W9–W10 (4d)"></div><div class="gantt-bar" data-track="mobile" style="left:672.4px;width:82.0px;top:74px;background:#0ea5e9;" title="Mobile · W9–W10 (5d)"></div><div class="gantt-bar" data-track="mkt" style="left:754.4px;width:164.0px;top:118px;background:#f59e0b;" title="Marketing · 2wk"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front mkt mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">MyTour Points (loyalty)</div>
+      <div class="gantt-init-meta">Main</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:672.4px;width:49.2px;top:10px;background:#8b5cf6;" title="Design · W9 (3d)"></div><div class="gantt-bar" data-track="back" style="left:721.6px;width:82.0px;top:30px;background:#2563eb;" title="Backend · W10 (5d)"></div><div class="gantt-bar" data-track="front" style="left:721.6px;width:49.2px;top:54px;background:#0f766e;" title="Frontend · W10 (3d)"></div><div class="gantt-bar" data-track="mobile" style="left:721.6px;width:82.0px;top:74px;background:#0ea5e9;" title="Mobile · W10 (5d)"></div><div class="gantt-bar" data-track="mkt" style="left:803.6px;width:164.0px;top:118px;background:#f59e0b;" title="Marketing · 2wk"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front mkt" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">MyTour Referral</div>
+      <div class="gantt-init-meta">Supplementary</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:721.6px;width:49.2px;top:10px;background:#8b5cf6;" title="Design · W10 (3d)"></div><div class="gantt-bar" data-track="back" style="left:770.8px;width:65.6px;top:30px;background:#2563eb;" title="Backend · W10–W11 (4d)"></div><div class="gantt-bar" data-track="front" style="left:770.8px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W10 (2d)"></div><div class="gantt-bar" data-track="mkt" style="left:803.6px;width:164.0px;top:118px;background:#f59e0b;" title="Marketing · 2wk"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Gallery: room type categorisation</div>
+      <div class="gantt-init-meta">Supplementary</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:770.8px;width:32.8px;top:10px;background:#8b5cf6;" title="Design · W10 (2d)"></div><div class="gantt-bar" data-track="back" style="left:803.6px;width:32.8px;top:30px;background:#2563eb;" title="Backend · W11 (2d)"></div><div class="gantt-bar" data-track="front" style="left:803.6px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W11 (2d)"></div>
+  </div>
+</div><div class="gantt-group-divider">Priority wave 6 · Jun 29</div><div class="gantt-row" data-tracks="back" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Website speed optimisation</div>
+      <div class="gantt-init-meta">Ongoing</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="back" style="left:820.0px;width:82.0px;top:30px;background:#2563eb;" title="Backend · W11 (5d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front mkt vibe" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">AI trip planner</div>
+      <div class="gantt-init-meta">Main · vibe</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:803.6px;width:49.2px;top:10px;background:#8b5cf6;" title="Design · W11 (3d)"></div><div class="gantt-bar" data-track="back" style="left:852.8px;width:65.6px;top:30px;background:#2563eb;" title="Backend · W11–W12 (4d)"></div><div class="gantt-bar" data-track="front" style="left:852.8px;width:49.2px;top:54px;background:#0f766e;" title="Frontend · W11–W12 (3d)"></div><div class="gantt-bar" data-track="vibe" style="left:852.8px;width:49.2px;top:94px;background:#db2777;" title="Vibe coding · W11–W12 (3d)"></div><div class="gantt-bar" data-track="mkt" style="left:902.0px;width:82.0px;top:118px;background:#f59e0b;" title="Marketing · 1wk (tight)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back mkt" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Integration · Air tickets (Travel one)</div>
+      <div class="gantt-init-meta"></div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="back" style="left:902.0px;width:49.2px;top:30px;background:#2563eb;" title="Backend · W12 (3d)"></div><div class="gantt-bar" data-track="mkt" style="left:951.2px;width:82.0px;top:118px;background:#f59e0b;" title="Marketing · 1wk (tight, Q2 end)"></div>
+  </div>
+</div><div class="gantt-group-divider">Priority wave 7 · Jul 6</div><div class="gantt-row" data-tracks="back design front mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Favorites</div>
+      <div class="gantt-init-meta">Supplementary</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:852.8px;width:32.8px;top:10px;background:#8b5cf6;" title="Design · W11–W12 (2d)"></div><div class="gantt-bar" data-track="back" style="left:885.6px;width:32.8px;top:30px;background:#2563eb;" title="Backend · W12 (2d)"></div><div class="gantt-bar" data-track="front" style="left:885.6px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W12 (2d)"></div><div class="gantt-bar" data-track="mobile" style="left:885.6px;width:32.8px;top:74px;background:#0ea5e9;" title="Mobile · W12 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Date change from inner page</div>
+      <div class="gantt-init-meta">Supplementary</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:885.6px;width:32.8px;top:10px;background:#8b5cf6;" title="Design · W12 (2d)"></div><div class="gantt-bar" data-track="back" style="left:918.4px;width:32.8px;top:30px;background:#2563eb;" title="Backend · W12 (2d)"></div><div class="gantt-bar" data-track="front" style="left:918.4px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W12 (2d)"></div><div class="gantt-bar" data-track="mobile" style="left:918.4px;width:32.8px;top:74px;background:#0ea5e9;" title="Mobile · W12 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Personal page on iOS / Android</div>
+      <div class="gantt-init-meta">Main</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:918.4px;width:32.8px;top:10px;background:#8b5cf6;" title="Design · W12 (2d)"></div><div class="gantt-bar" data-track="back" style="left:951.2px;width:32.8px;top:30px;background:#2563eb;" title="Backend · W12–W13 (2d)"></div><div class="gantt-bar" data-track="mobile" style="left:951.2px;width:65.6px;top:74px;background:#0ea5e9;" title="Mobile · W13 (4d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="back design front mkt mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Travel insurance</div>
+      <div class="gantt-init-meta">Supplementary · shifted +4wk to end</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:885.6px;width:32.8px;top:10px;background:#8b5cf6;" title="Design · W12 (2d)"></div><div class="gantt-bar" data-track="back" style="left:918.4px;width:65.6px;top:30px;background:#2563eb;" title="Backend · W12–W13 (4d)"></div><div class="gantt-bar" data-track="front" style="left:918.4px;width:49.2px;top:54px;background:#0f766e;" title="Frontend · W12–W13 (3d)"></div><div class="gantt-bar" data-track="mobile" style="left:918.4px;width:65.6px;top:74px;background:#0ea5e9;" title="Mobile · W12–W13 (4d)"></div><div class="gantt-bar" data-track="mkt" style="left:984.0px;width:82.0px;top:118px;background:#f59e0b;" title="Marketing · W13 (1wk, Jul 13-17)"></div>
+  </div>
+</div><div class="gantt-group-divider">Priority wave 10 · Jul 13</div><div class="gantt-row" data-tracks="back design front mobile" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Document submission</div>
+      <div class="gantt-init-meta">Main · end of period</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="design" style="left:951.2px;width:32.8px;top:10px;background:#8b5cf6;" title="Design · W13 (2d)"></div><div class="gantt-bar" data-track="back" style="left:984.0px;width:65.6px;top:30px;background:#2563eb;" title="Backend · W13 (4d)"></div><div class="gantt-bar" data-track="front" style="left:984.0px;width:32.8px;top:54px;background:#0f766e;" title="Frontend · W13 (2d)"></div><div class="gantt-bar" data-track="mobile" style="left:984.0px;width:65.6px;top:74px;background:#0ea5e9;" title="Mobile · W13 (4d)"></div>
+  </div>
+</div><div class="gantt-group-divider">One Person Theatre · vibe coding only</div><div class="gantt-row" data-tracks="vibe" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">What did people from Armenia search?</div>
+      <div class="gantt-init-meta">OPT · vibe only</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="vibe" style="left:131.2px;width:32.8px;top:94px;background:#db2777;" title="Vibe coding · W2 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="vibe" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Top hotels (MyTour recommended)</div>
+      <div class="gantt-init-meta">OPT · vibe only</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="vibe" style="left:164.0px;width:32.8px;top:94px;background:#db2777;" title="Vibe coding · W3 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="vibe" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Social proof indicators</div>
+      <div class="gantt-init-meta">OPT · vibe only</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="vibe" style="left:410.0px;width:32.8px;top:94px;background:#db2777;" title="Vibe coding · W6 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="vibe" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Voucher sending automation</div>
+      <div class="gantt-init-meta">OPT · vibe only</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="vibe" style="left:442.8px;width:32.8px;top:94px;background:#db2777;" title="Vibe coding · W6–W7 (2d)"></div>
+  </div>
+</div><div class="gantt-row" data-tracks="vibe" style="min-height:140px;">
+  <div class="gantt-init-cell">
+    <div class="gantt-init-body">
+      <div class="gantt-init-name">Telegram post-trip survey</div>
+      <div class="gantt-init-meta">OPT · vibe only</div>
+    </div>
+  </div>
+  <div class="gantt-track" style="min-height:140px;">
+    <div class="gantt-stage-band stage-plan"></div>
+    <div class="gantt-stage-band stage-build"></div>
+    <div class="gantt-stage-band stage-launch"></div>
+    <div class="gantt-bar" data-track="vibe" style="left:902.0px;width:32.8px;top:94px;background:#db2777;" title="Vibe coding · W12 (2d)"></div>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--brand-50);border:1px solid var(--brand-200);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:12px;color:var(--gray-700);line-height:1.55;">
+      <strong style="color:var(--brand);">Capacity flags:</strong>
+      13-week compressed plan ends Jul 15 — staff reallocated so dev tracks run in parallel within each initiative (no design↔back overlap). Late-W12/W13 is the tightest window: Travel insurance (shifted +4 wk), Personal page mobile, and Document submission all complete right at the edge. One Person Theatre adds 5 vibe-only items (2 days each) slotted into slack time. If mobile capacity slips, defer Document submission to Q3 or ship Personal page as iOS-only first.
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      const root = document.getElementById('roadmap');
+      if (!root) return;
+      root.querySelectorAll('.gantt-tab').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          root.querySelectorAll('.gantt-tab').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          const f = btn.getAttribute('data-filter');
+          root.setAttribute('data-filter', f);
+        });
+      });
+    })();
+  </script>
+
+
+
 
   <!-- Footer -->
   <div style="margin-top:48px;padding-top:24px;border-top:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;">
